@@ -33,7 +33,12 @@ def get_asset_url(cdn_url: str) -> str:
 PROXY_BASE = STATIC_ASSETS_PROXY_BASE if STATIC_ASSETS_PROXY_ENABLED else ""
 
 # SEO and common head
-COMMON_HEAD = r'''
+def _render_common_head() -> str:
+    tailwind_src = get_asset_url("cdn.tailwindcss.com")
+    echarts_src = get_asset_url("cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js")
+    chartjs_src = get_asset_url("cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js")
+
+    return f'''
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KiroGate - OpenAI & Anthropic 兼容的 Kiro API 代理网关</title>
@@ -61,9 +66,9 @@ COMMON_HEAD = r'''
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script src="{get_asset_url("cdn.tailwindcss.com")}"></script>
-  <script src="{get_asset_url("cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js")}"></script>
-  <script src="{get_asset_url("cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js")}"></script>
+  <script src="{tailwind_src}"></script>
+  <script src="{echarts_src}"></script>
+  <script src="{chartjs_src}"></script>
   <style>
     :root {{
       --primary: #38bdf8;
@@ -845,9 +850,11 @@ def render_home_page() -> str:
     """Render the home page."""
     models_json = json.dumps(AVAILABLE_MODELS)
 
+    common_head = _render_common_head()
+
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body>
   {COMMON_NAV}
 
@@ -945,11 +952,11 @@ def render_home_page() -> str:
 
   <script>
     // 等待 echarts 加载完成
-    function initModelsChart() {
-      if (typeof echarts === 'undefined') {
+    function initModelsChart() {{
+      if (typeof echarts === 'undefined') {{
         setTimeout(initModelsChart, 100);
         return;
-      }
+      }}
       const modelsChart = echarts.init(document.getElementById('modelsChart'));
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       modelsChart.setOption({{
@@ -996,14 +1003,14 @@ def render_home_page() -> str:
       }}]
     }});
     window.addEventListener('resize', () => modelsChart.resize());
-    }
+    }}
 
     // 页面加载完成后初始化图表
-    if (document.readyState === 'loading') {
+    if (document.readyState === 'loading') {{
       document.addEventListener('DOMContentLoaded', initModelsChart);
-    } else {
+    }} else {{
       initModelsChart();
-    }
+    }}
   </script>
 </body>
 </html>'''
@@ -1011,9 +1018,10 @@ def render_home_page() -> str:
 
 def render_docs_page() -> str:
     """Render the API documentation page."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body>
   {COMMON_NAV}
 
@@ -1210,9 +1218,11 @@ def render_playground_page() -> str:
     """Render the API playground page."""
     models_options = "".join([f'<option value="{m}">{m}</option>' for m in AVAILABLE_MODELS])
 
+    common_head = _render_common_head()
+
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body>
   {COMMON_NAV}
 
@@ -1510,9 +1520,10 @@ def render_playground_page() -> str:
 
 def render_deploy_page() -> str:
     """Render the deployment guide page."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body>
   {COMMON_NAV}
 
@@ -1718,9 +1729,11 @@ def render_status_page(status_data: dict) -> str:
     status_color = "#10b981" if status_data.get("status") == "healthy" else "#ef4444"
     token_color = "#10b981" if status_data.get("token_valid") else "#ef4444"
 
+    common_head = _render_common_head()
+
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}
+<head>{common_head}
   <meta http-equiv="refresh" content="30">
 </head>
 <body>
@@ -1791,9 +1804,10 @@ def render_status_page(status_data: dict) -> str:
 
 def render_dashboard_page() -> str:
     """Render the dashboard page with metrics."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}
+<head>{common_head}
 <style>
 .mc{{background:var(--bg-card);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;text-align:center;transition:all .3s ease}}
 .mc:hover{{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-lg),var(--glow)}}
@@ -2051,10 +2065,11 @@ if (document.readyState === 'loading') {{
 
 def render_swagger_page() -> str:
     """Render the Swagger UI page."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
 <head>
-  {COMMON_HEAD}
+  {common_head}
   <link rel="stylesheet" href="{get_asset_url("cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css")}">
   <style>
     .swagger-ui .topbar {{ display: none; }}
@@ -2178,9 +2193,10 @@ def render_admin_login_page(error: str = "") -> str:
 
 def render_admin_page() -> str:
     """Render the admin dashboard page."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}
+<head>{common_head}
   <meta name="robots" content="noindex, nofollow">
   <style>
     .admin-header {{
@@ -5645,7 +5661,7 @@ def render_user_page(user) -> str:
     # Unescape doubled braces from the original f-string so JS/CSS renders correctly.
     page_template = page_template.replace("{{", "{").replace("}}", "}")
     replacements = {
-        "__COMMON_HEAD__": COMMON_HEAD,
+        "__COMMON_HEAD__": _render_common_head(),
         "__BODY_SELF_USE_ATTR__": body_self_use_attr,
         "__COMMON_NAV__": COMMON_NAV,
         "__AVATAR_HTML__": avatar_html,
@@ -5666,9 +5682,10 @@ def render_tokens_page(user=None) -> str:
     self_use_enabled = metrics.is_self_use_enabled()
     body_self_use_attr = "true" if self_use_enabled else "false"
     login_section = '<a href="/user" class="btn-primary">用户中心</a>' if user else '<a href="/login" class="btn-primary">登录添加</a>'
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body data-self-use="{body_self_use_attr}">
   {COMMON_NAV}
   <main class="max-w-4xl mx-auto px-4 py-8">
@@ -5826,9 +5843,10 @@ def render_login_page() -> str:
           </div>
         '''
 
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}
+<head>{common_head}
   <style>
     .login-card {{
       background: var(--bg-card);
@@ -5907,9 +5925,10 @@ def render_login_page() -> str:
 
 def render_404_page() -> str:
     """Render the 404 Not Found page."""
+    common_head = _render_common_head()
     return f'''<!DOCTYPE html>
 <html lang="zh">
-<head>{COMMON_HEAD}</head>
+<head>{common_head}</head>
 <body>
   {COMMON_NAV}
   <main class="max-w-2xl mx-auto px-4 py-16 text-center">

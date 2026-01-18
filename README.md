@@ -2,201 +2,201 @@
 
 # KiroGate
 
-**OpenAI & Anthropic 兼容的 Kiro IDE API 代理网关**
+**OpenAI & Anthropic Compatible Kiro IDE API Proxy Gateway**
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
 
-*通过任何支持 OpenAI 或 Anthropic API 的工具使用 Claude 模型*
+*Use Claude models through any tool that supports OpenAI or Anthropic API*
 
-[功能特性](#-功能特性) • [快速开始](#-快速开始) • [配置说明](#%EF%B8%8F-配置说明) • [API 参考](#-api-参考) • [许可证](#-许可证)
+[Features](#-features) • [Quick Start](#-quick-start) • [Configuration](#%EF%B8%8F-configuration) • [API Reference](#-api-reference) • [License](#-license)
 
 </div>
 
 ---
 
-> **致谢**: 本项目基于 [kiro-openai-gateway](https://github.com/Jwadow/kiro-openai-gateway) by [@Jwadow](https://github.com/jwadow) 开发
+> **Acknowledgments**: This project is based on [kiro-openai-gateway](https://github.com/Jwadow/kiro-openai-gateway) by [@Jwadow](https://github.com/jwadow)
 
 ---
 
-## ✨ 功能特性
+## ✨ Features
 
-| 功能 | 说明 |
-|------|------|
-| **OpenAI 兼容 API** | 支持任何 OpenAI 客户端开箱即用 |
-| **Anthropic 兼容 API** | 支持 Claude Code CLI 和 Anthropic SDK |
-| **完整消息历史** | 传递完整的对话上下文 |
-| **工具调用** | 支持 OpenAI 和 Anthropic 格式的 Function Calling |
-| **流式传输** | 完整的 SSE 流式传输支持 |
-| **自动重试** | 遇到错误时自动重试 (403, 429, 5xx) |
-| **多模型支持** | 支持多种 Claude 模型版本 |
-| **智能 Token 管理** | 自动在过期前刷新凭证 |
-| **用户系统** | 支持 LinuxDo/GitHub OAuth2 登录 |
-| **Token 捐献** | 用户可捐献 Token 共享使用 |
-| **API Key 生成** | 生成 sk-xxx 格式的 API Key |
-| **Admin 管理后台** | 用户管理、Token 池管理、IP 黑名单等 |
-| **中文日志系统** | 完整的中文日志输出，含时间戳和用户信息 |
-| **数据持久化** | 支持 Docker 卷和 Fly.io 持久卷 |
-| **模块化架构** | 易于扩展新的提供商 |
+| Feature | Description |
+|---------|-------------|
+| **OpenAI Compatible API** | Works out of the box with any OpenAI client |
+| **Anthropic Compatible API** | Supports Claude Code CLI and Anthropic SDK |
+| **Full Message History** | Passes complete conversation context |
+| **Tool Calling** | Supports Function Calling in both OpenAI and Anthropic formats |
+| **Streaming** | Full SSE streaming support |
+| **Auto Retry** | Automatic retry on errors (403, 429, 5xx) |
+| **Multi-Model Support** | Supports multiple Claude model versions |
+| **Smart Token Management** | Automatically refreshes credentials before expiration |
+| **User System** | Supports LinuxDo/GitHub OAuth2 login |
+| **Token Donation** | Users can donate tokens for shared use |
+| **API Key Generation** | Generate sk-xxx format API keys |
+| **Admin Dashboard** | User management, token pool management, IP blacklist, etc. |
+| **Logging System** | Complete log output with timestamps and user info |
+| **Data Persistence** | Supports Docker volumes and Fly.io persistent volumes |
+| **Modular Architecture** | Easy to extend with new providers |
 
 ---
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境要求
+### Requirements
 
 - Python 3.10+
-- [Kiro IDE](https://kiro.dev/) 并已登录账号
+- [Kiro IDE](https://kiro.dev/) with a logged-in account
 
-### 安装步骤
+### Installation
 
 ```bash
-# 克隆仓库
+# Clone the repository
 git clone https://github.com/aliom-v/KiroGate.git
 cd KiroGate
 
-# 安装依赖
+# Install dependencies
 pip install -r requirements.txt
 
-# 配置环境变量
+# Configure environment variables
 cp .env.example .env
-# 编辑 .env 填写你的凭证
+# Edit .env and fill in your credentials
 
-# 启动服务器
+# Start the server
 python main.py
 ```
 
-服务器将在 `http://localhost:8000` 启动
+The server will start at `http://localhost:8000`
 
-### Docker 部署
+### Docker Deployment
 
 ```bash
-# 方式一: 使用预构建镜像（推荐）
+# Option 1: Use pre-built image (recommended)
 docker run -d -p 8000:8000 \
   -e PROXY_API_KEY="your-password" \
   -v kirogate_data:/app/data \
   --name kirogate \
   ghcr.io/dext7r/kirogate:main
 
-# 方式二: 使用 docker-compose
+# Option 2: Use docker-compose
 cp .env.example .env
-# 编辑 .env 填写你的凭证
+# Edit .env and fill in your credentials
 docker-compose up -d
 
-# 方式三: 本地构建运行
+# Option 3: Build and run locally
 docker build -t kirogate .
 docker run -d -p 8000:8000 \
   -e PROXY_API_KEY="your-password" \
   -v kirogate_data:/app/data \
   --name kirogate kirogate
 
-# 查看日志
+# View logs
 docker logs -f kirogate
 ```
 
-**镜像标签说明：**
-| 标签 | 说明 |
-|------|------|
-| `ghcr.io/dext7r/kirogate:main` | 最新 main 分支构建 |
-| `ghcr.io/dext7r/kirogate:v1.0.0` | 指定版本（推荐生产使用） |
-| `ghcr.io/dext7r/kirogate:<sha>` | 指定 commit 构建 |
+**Image Tags:**
+| Tag | Description |
+|-----|-------------|
+| `ghcr.io/dext7r/kirogate:main` | Latest main branch build |
+| `ghcr.io/dext7r/kirogate:v1.0.0` | Specific version (recommended for production) |
+| `ghcr.io/dext7r/kirogate:<sha>` | Specific commit build |
 
-### Fly.io 部署
+### Fly.io Deployment
 
 ```bash
-# 1. 安装 Fly CLI
+# 1. Install Fly CLI
 curl -L https://fly.io/install.sh | sh
 
-# 2. 登录
+# 2. Login
 fly auth login
 
-# 3. 创建应用（首次）
+# 3. Create app (first time)
 fly apps create kirogate
 
-# 4. 创建持久卷（重要！确保数据不丢失）
+# 4. Create persistent volume (important! ensures data is not lost)
 fly volumes create kirogate_data --region nrt --size 1
 
-# 5. 设置 Secrets（环境变量）
+# 5. Set Secrets (environment variables)
 fly secrets set PROXY_API_KEY="your-password"
 fly secrets set ADMIN_PASSWORD="your-admin-password"
 fly secrets set ADMIN_SECRET_KEY="your-random-secret"
 
-# 推荐：关闭静态资源代理（国外服务器直连 CDN 更快）
+# Recommended: Disable static assets proxy (direct CDN is faster for overseas servers)
 fly secrets set STATIC_ASSETS_PROXY_ENABLED=false
 
-# 可选：OAuth2 配置
+# Optional: OAuth2 configuration
 fly secrets set OAUTH_CLIENT_ID="..."
 fly secrets set OAUTH_CLIENT_SECRET="..."
 
-# 6. 部署
+# 6. Deploy
 fly deploy
 
-# 7. 查看状态
+# 7. Check status
 fly status
 fly logs
 ```
 
-### 数据持久化
+### Data Persistence
 
-**⚠️ 重要**: 用户数据（数据库）需要持久化存储，否则每次部署会丢失数据。
+**⚠️ Important**: User data (database) requires persistent storage, otherwise data will be lost on each deployment.
 
-#### Docker Compose（已配置）
+#### Docker Compose (pre-configured)
 
-`docker-compose.yml` 默认使用 Docker 命名卷：
+`docker-compose.yml` uses Docker named volumes by default:
 
 ```yaml
 volumes:
-  - kirogate_data:/app/data   # 用户数据库持久化
+  - kirogate_data:/app/data   # User database persistence
 ```
 
-**注意事项：**
-- ✅ `docker-compose down` — 保留数据
-- ❌ `docker-compose down -v` — 删除数据卷（数据丢失）
+**Notes:**
+- ✅ `docker-compose down` — preserves data
+- ❌ `docker-compose down -v` — deletes volumes (data loss)
 
-#### Fly.io（需手动创建卷）
+#### Fly.io (requires manual volume creation)
 
-`fly.toml` 已配置挂载点，但需要先创建卷：
+`fly.toml` has mount points configured, but you need to create the volume first:
 
 ```bash
-# 查看现有卷
+# List existing volumes
 fly volumes list
 
-# 创建卷（如果不存在）
+# Create volume (if it doesn't exist)
 fly volumes create kirogate_data --region nrt --size 1
 ```
 
-#### 手动 Docker 运行
+#### Manual Docker Run
 
 ```bash
 docker run -d -p 8000:8000 \
-  -v kirogate_data:/app/data \  # 关键：挂载数据卷
+  -v kirogate_data:/app/data \  # Key: mount data volume
   -e PROXY_API_KEY="your-password" \
   --name kirogate kirogate
 ```
 
 ---
 
-## ⚙️ 配置说明
+## ⚙️ Configuration
 
-### 方式一: JSON 凭证文件（推荐）
+### Option 1: JSON Credentials File (Recommended)
 
-在 `.env` 中指定凭证文件路径或远程 URL:
+Specify the credentials file path or remote URL in `.env`:
 
 ```env
-# 本地文件
+# Local file
 KIRO_CREDS_FILE="~/.aws/sso/cache/kiro-auth-token.json"
 
-# 或远程 URL
+# Or remote URL
 KIRO_CREDS_FILE="https://example.com/kiro-credentials.json"
 
-# 用于保护你的代理服务器的密码（自己设置一个安全的字符串）
-# 连接网关时需要使用这个密码作为 api_key
+# Password to protect your proxy server (set a secure string)
+# Use this password as api_key when connecting to the gateway
 PROXY_API_KEY="my-super-secret-password-123"
 ```
 
 <details>
-<summary>📄 JSON 文件格式</summary>
+<summary>📄 JSON File Format</summary>
 
 ```json
 {
@@ -210,142 +210,142 @@ PROXY_API_KEY="my-super-secret-password-123"
 
 </details>
 
-### 方式二: 环境变量
+### Option 2: Environment Variables
 
-在项目根目录创建 `.env` 文件:
+Create a `.env` file in the project root:
 
 ```env
-# 必填：代理服务器密码（用于验证客户端请求）
+# Required: Proxy server password (for authenticating client requests)
 PROXY_API_KEY="my-super-secret-password-123"
 
-# 可选：全局 REFRESH_TOKEN（仅简单模式需要）
-# 如果使用组合模式（PROXY_API_KEY:REFRESH_TOKEN），可以不配置此项
-REFRESH_TOKEN="你的kiro_refresh_token"
+# Optional: Global REFRESH_TOKEN (only needed for simple mode)
+# If using combined mode (PROXY_API_KEY:REFRESH_TOKEN), this is not required
+REFRESH_TOKEN="your_kiro_refresh_token"
 
-# 可选：其他配置
+# Optional: Other configuration
 PROFILE_ARN="arn:aws:codewhisperer:us-east-1:..."
 KIRO_REGION="us-east-1"
 ```
 
-**配置说明：**
-- **简单模式**：必须配置 `REFRESH_TOKEN` 环境变量
-- **组合模式**：无需配置 `REFRESH_TOKEN`，用户在请求中直接传递
+**Configuration Notes:**
+- **Simple Mode**: Must configure `REFRESH_TOKEN` environment variable
+- **Combined Mode**: No need to configure `REFRESH_TOKEN`, users pass it directly in requests
 
-### 超时配置
+### Timeout Configuration
 
-对于 `claude-opus-4-5` 等响应较慢的模型，可以调整超时设置：
+For slower models like `claude-opus-4-5`, you can adjust timeout settings:
 
 ```env
-# 首个 token 超时（秒）- 等待模型开始响应的时间
-# 对于 Opus 等慢模型，建议 60-120 秒
+# First token timeout (seconds) - time to wait for model to start responding
+# For slow models like Opus, recommend 60-120 seconds
 FIRST_TOKEN_TIMEOUT="60"
 
-# 首个 token 超时重试次数
+# First token timeout retry count
 FIRST_TOKEN_MAX_RETRIES="5"
 
-# 流式读取超时（秒）- 读取流中每个 chunk 的最大等待时间
-# 对于 Opus 等慢模型，建议 120-300 秒
+# Stream read timeout (seconds) - max wait time for each chunk in stream
+# For slow models like Opus, recommend 120-300 seconds
 STREAM_READ_TIMEOUT="120"
 
-# 非流式请求超时（秒）- 等待完整响应的最大时间
-# 对于复杂请求，建议 300-600 秒
+# Non-streaming request timeout (seconds) - max wait time for complete response
+# For complex requests, recommend 300-600 seconds
 NON_STREAM_TIMEOUT="600"
 ```
 
-### 静态资源代理配置
+### Static Assets Proxy Configuration
 
-KiroGate 默认使用代理服务器加载前端静态资源（Tailwind、ECharts 等），适合国内服务器环境。
+KiroGate uses a proxy server by default to load frontend static assets (Tailwind, ECharts, etc.), suitable for servers in China.
 
 ```env
-# 是否启用静态资源代理（默认: true）
-# 国内服务器建议启用代理以加速 CDN 访问
-# 国外服务器（如 Fly.io）可关闭代理，直连 CDN 更快
+# Enable static assets proxy (default: true)
+# Recommended for servers in China to accelerate CDN access
+# For overseas servers (like Fly.io), disable proxy for faster direct CDN access
 STATIC_ASSETS_PROXY_ENABLED=true
 
-# 静态资源代理服务器地址（默认: https://proxy.jhun.edu.kg）
-# 仅在 STATIC_ASSETS_PROXY_ENABLED=true 时生效
+# Static assets proxy server address (default: https://proxy.jhun.edu.kg)
+# Only effective when STATIC_ASSETS_PROXY_ENABLED=true
 STATIC_ASSETS_PROXY_BASE="https://proxy.jhun.edu.kg"
 ```
 
-**使用场景：**
-- ✅ **国内服务器**：保持 `STATIC_ASSETS_PROXY_ENABLED=true`（默认）
-- ✅ **国外服务器/Fly.io**：设置 `STATIC_ASSETS_PROXY_ENABLED=false`
-- ✅ **自定义代理**：修改 `STATIC_ASSETS_PROXY_BASE` 地址
+**Use Cases:**
+- ✅ **Servers in China**: Keep `STATIC_ASSETS_PROXY_ENABLED=true` (default)
+- ✅ **Overseas servers/Fly.io**: Set `STATIC_ASSETS_PROXY_ENABLED=false`
+- ✅ **Custom proxy**: Modify `STATIC_ASSETS_PROXY_BASE` address
 
-### 获取 Refresh Token
+### Getting Refresh Token
 
-#### 推荐方式：使用 Kiro Account Manager ✨
+#### Recommended: Use Kiro Account Manager ✨
 
-使用 [Kiro Account Manager](https://github.com/chaogei/Kiro-account-manager) 可以轻松管理和获取 Refresh Token，无需手动抓包。
+Use [Kiro Account Manager](https://github.com/chaogei/Kiro-account-manager) to easily manage and obtain Refresh Tokens without manual packet capture.
 
-#### 手动方式：抓包获取
+#### Manual Method: Packet Capture
 
-可以通过拦截 Kiro IDE 流量获取 refresh token。查找发往以下地址的请求:
+You can obtain the refresh token by intercepting Kiro IDE traffic. Look for requests to:
 - `prod.us-east-1.auth.desktop.kiro.dev/refreshToken`
 
 ---
 
-## 📡 API 参考
+## 📡 API Reference
 
-### 端点列表
+### Endpoints
 
-| 端点 | 方法 | 说明 |
-|------|------|------|
-| `/` | GET | 健康检查 |
-| `/health` | GET | 详细健康检查 |
-| `/v1/models` | GET | 获取可用模型列表 |
-| `/v1/chat/completions` | POST | OpenAI 兼容的聊天补全 |
-| `/v1/messages` | POST | Anthropic 兼容的消息 API |
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/` | GET | Health check |
+| `/health` | GET | Detailed health check |
+| `/v1/models` | GET | Get available models list |
+| `/v1/chat/completions` | POST | OpenAI compatible chat completions |
+| `/v1/messages` | POST | Anthropic compatible messages API |
 
-### 认证方式
+### Authentication
 
-支持两种认证模式，每种模式都兼容 OpenAI 和 Anthropic 格式：
+Two authentication modes are supported, each compatible with both OpenAI and Anthropic formats:
 
-#### 模式 1: 简单模式（使用服务器配置的 REFRESH_TOKEN）
+#### Mode 1: Simple Mode (using server-configured REFRESH_TOKEN)
 
-| API 格式 | 请求头 | 格式 |
-|---------|--------|------|
+| API Format | Header | Format |
+|------------|--------|--------|
 | OpenAI | `Authorization` | `Bearer {PROXY_API_KEY}` |
 | Anthropic | `x-api-key` | `{PROXY_API_KEY}` |
 
-#### 模式 2: 组合模式（用户自带 REFRESH_TOKEN）✨ 推荐
+#### Mode 2: Combined Mode (user provides REFRESH_TOKEN) ✨ Recommended
 
-| API 格式 | 请求头 | 格式 |
-|---------|--------|------|
+| API Format | Header | Format |
+|------------|--------|--------|
 | OpenAI | `Authorization` | `Bearer {PROXY_API_KEY}:{REFRESH_TOKEN}` |
 | Anthropic | `x-api-key` | `{PROXY_API_KEY}:{REFRESH_TOKEN}` |
 
-**核心优势：**
-- 🚀 **无需配置环境变量**：REFRESH_TOKEN 直接在请求中传递，服务器无需配置 `REFRESH_TOKEN` 环境变量
-- 👥 **多租户支持**：每个用户使用自己的 REFRESH_TOKEN，多用户共享同一网关实例
-- 🔒 **安全隔离**：每个用户的认证信息独立管理，互不影响
-- ⚡ **缓存优化**：认证信息自动缓存（Python/Deno: 最多100个用户），提升性能
+**Key Advantages:**
+- 🚀 **No environment variable configuration needed**: REFRESH_TOKEN is passed directly in requests, server doesn't need `REFRESH_TOKEN` environment variable
+- 👥 **Multi-tenant support**: Each user uses their own REFRESH_TOKEN, multiple users share the same gateway instance
+- 🔒 **Security isolation**: Each user's authentication info is managed independently
+- ⚡ **Cache optimization**: Authentication info is automatically cached (Python/Deno: up to 100 users), improving performance
 
-**优先级说明：**
-- ✅ **优先使用组合模式**：如果 API Key 包含冒号 `:`，自动识别为 `PROXY_API_KEY:REFRESH_TOKEN` 格式
-- ✅ **回退到简单模式**：如果不包含冒号，使用服务器配置的全局 REFRESH_TOKEN
+**Priority:**
+- ✅ **Combined mode takes priority**: If API Key contains colon `:`, automatically recognized as `PROXY_API_KEY:REFRESH_TOKEN` format
+- ✅ **Falls back to simple mode**: If no colon, uses server-configured global REFRESH_TOKEN
 
-### 可用模型
+### Available Models
 
-| 模型 | 说明 |
-|------|------|
-| `claude-opus-4-5` | 顶级模型 |
-| `claude-opus-4-5-20251101` | 顶级模型（版本号） |
-| `claude-sonnet-4-5` | 增强模型 |
-| `claude-sonnet-4-5-20250929` | 增强模型（版本号） |
-| `claude-sonnet-4` | 均衡模型 |
-| `claude-sonnet-4-20250514` | 均衡模型（版本号） |
-| `claude-haiku-4-5` | 快速模型 |
-| `claude-3-7-sonnet-20250219` | 旧版模型 |
+| Model | Description |
+|-------|-------------|
+| `claude-opus-4-5` | Top-tier model |
+| `claude-opus-4-5-20251101` | Top-tier model (versioned) |
+| `claude-sonnet-4-5` | Enhanced model |
+| `claude-sonnet-4-5-20250929` | Enhanced model (versioned) |
+| `claude-sonnet-4` | Balanced model |
+| `claude-sonnet-4-20250514` | Balanced model (versioned) |
+| `claude-haiku-4-5` | Fast model |
+| `claude-3-7-sonnet-20250219` | Legacy model |
 
 ---
 
-## 💡 使用示例
+## 💡 Usage Examples
 
-### OpenAI API 格式
+### OpenAI API Format
 
 <details>
-<summary>🔹 cURL 请求（简单模式）</summary>
+<summary>🔹 cURL Request (Simple Mode)</summary>
 
 ```bash
 curl http://localhost:8000/v1/chat/completions \
@@ -353,7 +353,7 @@ curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "claude-sonnet-4-5",
-    "messages": [{"role": "user", "content": "你好！"}],
+    "messages": [{"role": "user", "content": "Hello!"}],
     "stream": true
   }'
 ```
@@ -361,7 +361,7 @@ curl http://localhost:8000/v1/chat/completions \
 </details>
 
 <details>
-<summary>🔹 cURL 请求（组合模式 - 推荐）</summary>
+<summary>🔹 cURL Request (Combined Mode - Recommended)</summary>
 
 ```bash
 curl http://localhost:8000/v1/chat/completions \
@@ -369,7 +369,7 @@ curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "claude-sonnet-4-5",
-    "messages": [{"role": "user", "content": "你好！"}],
+    "messages": [{"role": "user", "content": "Hello!"}],
     "stream": true
   }'
 ```
@@ -377,21 +377,21 @@ curl http://localhost:8000/v1/chat/completions \
 </details>
 
 <details>
-<summary>🐍 Python OpenAI SDK（简单模式）</summary>
+<summary>🐍 Python OpenAI SDK (Simple Mode)</summary>
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(
     base_url="http://localhost:8000/v1",
-    api_key="my-super-secret-password-123"  # 你的 PROXY_API_KEY
+    api_key="my-super-secret-password-123"  # Your PROXY_API_KEY
 )
 
 response = client.chat.completions.create(
     model="claude-sonnet-4-5",
     messages=[
-        {"role": "system", "content": "你是一个有帮助的助手。"},
-        {"role": "user", "content": "你好！"}
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello!"}
     ],
     stream=True
 )
@@ -404,12 +404,12 @@ for chunk in response:
 </details>
 
 <details>
-<summary>🐍 Python OpenAI SDK（组合模式 - 推荐）</summary>
+<summary>🐍 Python OpenAI SDK (Combined Mode - Recommended)</summary>
 
 ```python
 from openai import OpenAI
 
-# 组合模式：PROXY_API_KEY:REFRESH_TOKEN
+# Combined mode: PROXY_API_KEY:REFRESH_TOKEN
 client = OpenAI(
     base_url="http://localhost:8000/v1",
     api_key="my-proxy-key:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -418,8 +418,8 @@ client = OpenAI(
 response = client.chat.completions.create(
     model="claude-sonnet-4-5",
     messages=[
-        {"role": "system", "content": "你是一个有帮助的助手。"},
-        {"role": "user", "content": "你好！"}
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello!"}
     ],
     stream=True
 )
@@ -443,78 +443,78 @@ llm = ChatOpenAI(
     model="claude-sonnet-4-5"
 )
 
-response = llm.invoke("你好，今天怎么样？")
+response = llm.invoke("Hello, how are you today?")
 print(response.content)
 ```
 
 </details>
 
-### Anthropic API 格式
+### Anthropic API Format
 
 <details>
-<summary>🤖 Claude Code CLI（简单模式）</summary>
+<summary>🤖 Claude Code CLI (Simple Mode)</summary>
 
-配置 Claude Code CLI 使用你的网关:
+Configure Claude Code CLI to use your gateway:
 
 ```bash
-# 设置环境变量
+# Set environment variables
 export ANTHROPIC_BASE_URL="http://localhost:8000"
-export ANTHROPIC_API_KEY="my-super-secret-password-123"  # 你的 PROXY_API_KEY
+export ANTHROPIC_API_KEY="my-super-secret-password-123"  # Your PROXY_API_KEY
 
-# 或者在 Claude Code 设置中配置
+# Or configure in Claude Code settings
 claude config set --global apiBaseUrl "http://localhost:8000"
 ```
 
 </details>
 
 <details>
-<summary>🤖 Claude Code CLI（组合模式 - 推荐）</summary>
+<summary>🤖 Claude Code CLI (Combined Mode - Recommended)</summary>
 
-配置 Claude Code CLI 使用你的网关（多租户模式）:
+Configure Claude Code CLI to use your gateway (multi-tenant mode):
 
 ```bash
-# 设置环境变量（组合格式）
+# Set environment variables (combined format)
 export ANTHROPIC_BASE_URL="http://localhost:8000"
 export ANTHROPIC_API_KEY="my-proxy-key:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 
-# 或者在 Claude Code 设置中配置
+# Or configure in Claude Code settings
 claude config set --global apiBaseUrl "http://localhost:8000"
 claude config set --global apiKey "my-proxy-key:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
-**优势：**
-- ✅ 无需在服务器配置 REFRESH_TOKEN
-- ✅ 每个用户使用自己的 REFRESH_TOKEN
-- ✅ 支持多用户共享同一个网关实例
+**Advantages:**
+- ✅ No need to configure REFRESH_TOKEN on server
+- ✅ Each user uses their own REFRESH_TOKEN
+- ✅ Supports multiple users sharing the same gateway instance
 
 </details>
 
 <details>
-<summary>🐍 Anthropic Python SDK（简单模式）</summary>
+<summary>🐍 Anthropic Python SDK (Simple Mode)</summary>
 
 ```python
 from anthropic import Anthropic
 
 client = Anthropic(
     base_url="http://localhost:8000",
-    api_key="my-super-secret-password-123"  # 你的 PROXY_API_KEY
+    api_key="my-super-secret-password-123"  # Your PROXY_API_KEY
 )
 
-# 非流式
+# Non-streaming
 message = client.messages.create(
     model="claude-sonnet-4-5",
     max_tokens=1024,
     messages=[
-        {"role": "user", "content": "你好，Claude！"}
+        {"role": "user", "content": "Hello, Claude!"}
     ]
 )
 print(message.content[0].text)
 
-# 流式
+# Streaming
 with client.messages.stream(
     model="claude-sonnet-4-5",
     max_tokens=1024,
-    messages=[{"role": "user", "content": "你好！"}]
+    messages=[{"role": "user", "content": "Hello!"}]
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -523,32 +523,32 @@ with client.messages.stream(
 </details>
 
 <details>
-<summary>🐍 Anthropic Python SDK（组合模式 - 推荐）</summary>
+<summary>🐍 Anthropic Python SDK (Combined Mode - Recommended)</summary>
 
 ```python
 from anthropic import Anthropic
 
-# 组合模式：PROXY_API_KEY:REFRESH_TOKEN
+# Combined mode: PROXY_API_KEY:REFRESH_TOKEN
 client = Anthropic(
     base_url="http://localhost:8000",
     api_key="my-proxy-key:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 )
 
-# 非流式
+# Non-streaming
 message = client.messages.create(
     model="claude-sonnet-4-5",
     max_tokens=1024,
     messages=[
-        {"role": "user", "content": "你好，Claude！"}
+        {"role": "user", "content": "Hello, Claude!"}
     ]
 )
 print(message.content[0].text)
 
-# 流式
+# Streaming
 with client.messages.stream(
     model="claude-sonnet-4-5",
     max_tokens=1024,
-    messages=[{"role": "user", "content": "你好！"}]
+    messages=[{"role": "user", "content": "Hello!"}]
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -557,7 +557,7 @@ with client.messages.stream(
 </details>
 
 <details>
-<summary>🔹 Anthropic cURL 请求（简单模式）</summary>
+<summary>🔹 Anthropic cURL Request (Simple Mode)</summary>
 
 ```bash
 curl http://localhost:8000/v1/messages \
@@ -567,14 +567,14 @@ curl http://localhost:8000/v1/messages \
   -d '{
     "model": "claude-sonnet-4-5",
     "max_tokens": 1024,
-    "messages": [{"role": "user", "content": "你好！"}]
+    "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
 
 </details>
 
 <details>
-<summary>🔹 Anthropic cURL 请求（组合模式 - 推荐）</summary>
+<summary>🔹 Anthropic cURL Request (Combined Mode - Recommended)</summary>
 
 ```bash
 curl http://localhost:8000/v1/messages \
@@ -584,7 +584,7 @@ curl http://localhost:8000/v1/messages \
   -d '{
     "model": "claude-sonnet-4-5",
     "max_tokens": 1024,
-    "messages": [{"role": "user", "content": "你好！"}]
+    "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
 
@@ -592,87 +592,87 @@ curl http://localhost:8000/v1/messages \
 
 ---
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
 kiro-bridge/
-├── main.py                    # 入口点，FastAPI 应用
-├── requirements.txt           # Python 依赖
-├── .env.example               # 环境配置示例
+├── main.py                    # Entry point, FastAPI application
+├── requirements.txt           # Python dependencies
+├── .env.example               # Environment configuration example
 │
-├── kiro_gateway/              # 主包
-│   ├── __init__.py            # 包导出
-│   ├── config.py              # 配置和常量
-│   ├── models.py              # Pydantic 模型（OpenAI & Anthropic API）
-│   ├── auth.py                # KiroAuthManager - Token 管理
-│   ├── cache.py               # ModelInfoCache - 模型缓存
-│   ├── utils.py               # 工具函数
-│   ├── converters.py          # OpenAI/Anthropic <-> Kiro 格式转换
-│   ├── parsers.py             # AWS SSE 流解析器
-│   ├── streaming.py           # 响应流处理逻辑
-│   ├── http_client.py         # HTTP 客户端（带重试逻辑）
-│   ├── debug_logger.py        # 调试日志（可选）
-│   ├── routes.py              # FastAPI 路由
-│   ├── pages.py               # HTML 页面渲染
-│   ├── database.py            # 用户系统数据库
-│   ├── user_manager.py        # 用户管理和 OAuth2
-│   ├── token_allocator.py     # Token 智能分配
-│   └── health_checker.py      # Token 健康检查
+├── kiro_gateway/              # Main package
+│   ├── __init__.py            # Package exports
+│   ├── config.py              # Configuration and constants
+│   ├── models.py              # Pydantic models (OpenAI & Anthropic API)
+│   ├── auth.py                # KiroAuthManager - Token management
+│   ├── cache.py               # ModelInfoCache - Model caching
+│   ├── utils.py               # Utility functions
+│   ├── converters.py          # OpenAI/Anthropic <-> Kiro format conversion
+│   ├── parsers.py             # AWS SSE stream parser
+│   ├── streaming.py           # Response stream processing logic
+│   ├── http_client.py         # HTTP client (with retry logic)
+│   ├── debug_logger.py        # Debug logging (optional)
+│   ├── routes.py              # FastAPI routes
+│   ├── pages.py               # HTML page rendering
+│   ├── database.py            # User system database
+│   ├── user_manager.py        # User management and OAuth2
+│   ├── token_allocator.py     # Smart token allocation
+│   └── health_checker.py      # Token health checking
 │
-├── data/                      # 数据目录（自动创建）
-│   └── users.db               # 用户数据库
+├── data/                      # Data directory (auto-created)
+│   └── users.db               # User database
 │
-├── tests/                     # 测试
-│   ├── unit/                  # 单元测试
-│   └── integration/           # 集成测试
+├── tests/                     # Tests
+│   ├── unit/                  # Unit tests
+│   └── integration/           # Integration tests
 │
-└── debug_logs/                # 调试日志（启用时生成）
+└── debug_logs/                # Debug logs (generated when enabled)
 ```
 
 ---
 
-## 🛡️ Admin 管理后台
+## 🛡️ Admin Dashboard
 
-KiroGate 提供了一个隐藏的管理后台，用于监控和管理服务。
+KiroGate provides a hidden admin dashboard for monitoring and managing the service.
 
-### 访问方式
+### Access
 
 ```
-/admin/login  → 登录页面
-/admin        → 管理面板（需登录）
-/admin/logout → 退出登录
+/admin/login  → Login page
+/admin        → Admin panel (requires login)
+/admin/logout → Logout
 ```
 
-> **注意**: Admin 页面不会显示在导航菜单和 Swagger 文档中。
+> **Note**: Admin pages are not shown in navigation menus or Swagger documentation.
 
-### 功能列表
+### Features
 
-| 功能 | 说明 |
-|------|------|
-| 📊 **概览面板** | 站点状态、Token 状态、总请求数、成功率、平均延迟 |
-| 👥 **用户管理** | 查看所有用户、搜索/排序/分页、封禁/解封用户 |
-| 🎁 **Token 池管理** | 管理捐献的 Token、切换可见性、查看成功率 |
-| 🌐 **IP 统计** | 请求来源 IP、请求次数、最后访问时间 |
-| 🚫 **黑名单管理** | 封禁/解封 IP 地址 |
-| 🔑 **缓存管理** | 查看和清理缓存的用户 Token |
-| ⚙️ **系统控制** | 站点开关、刷新 Token、清除缓存 |
+| Feature | Description |
+|---------|-------------|
+| 📊 **Overview Panel** | Site status, token status, total requests, success rate, average latency |
+| 👥 **User Management** | View all users, search/sort/paginate, ban/unban users |
+| 🎁 **Token Pool Management** | Manage donated tokens, toggle visibility, view success rate |
+| 🌐 **IP Statistics** | Request source IPs, request counts, last access time |
+| 🚫 **Blacklist Management** | Ban/unban IP addresses |
+| 🔑 **Cache Management** | View and clear cached user tokens |
+| ⚙️ **System Control** | Site toggle, refresh tokens, clear cache |
 
-### 配置
+### Configuration
 
-在 `.env` 文件中配置：
+Configure in `.env` file:
 
 ```env
-# 管理员密码（请在生产环境中设置强密码！）
+# Admin password (please set a strong password in production!)
 ADMIN_PASSWORD="your-secure-password"
 
-# Session 签名密钥（请使用随机字符串）
+# Session signing key (please use a random string)
 ADMIN_SECRET_KEY="your-random-secret-key"
 
-# Session 有效期（秒），默认 24 小时
+# Session validity period (seconds), default 24 hours
 ADMIN_SESSION_MAX_AGE=86400
 ```
 
-### Docker 部署
+### Docker Deployment
 
 ```bash
 docker run -d -p 8000:8000 \
@@ -685,30 +685,30 @@ docker run -d -p 8000:8000 \
 
 ---
 
-## 👥 用户系统
+## 👥 User System
 
-KiroGate 支持用户注册登录，用户可以捐献 Token 并生成自己的 API Key。
+KiroGate supports user registration and login. Users can donate tokens and generate their own API keys.
 
-### 登录方式
+### Login Methods
 
-支持两种 OAuth2 登录方式：
+Two OAuth2 login methods are supported:
 
-| 提供商 | 配置 | 获取地址 |
-|--------|------|----------|
+| Provider | Configuration | URL |
+|----------|---------------|-----|
 | **LinuxDo** | `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET` | https://connect.linux.do |
 | **GitHub** | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | https://github.com/settings/developers |
 
-### 功能说明
+### Features
 
-| 功能 | 说明 |
-|------|------|
-| 🔐 **多方式登录** | 支持 LinuxDo 和 GitHub OAuth2 登录 |
-| 🎁 **Token 捐献** | 用户可捐献 Refresh Token，选择公开或私有 |
-| 🔑 **API Key 生成** | 生成 `sk-xxx` 格式的 API Key |
-| 📊 **使用统计** | 查看 Token 成功率和使用次数 |
-| 🌐 **公开 Token 池** | 公开的 Token 供所有用户共享使用 |
+| Feature | Description |
+|---------|-------------|
+| 🔐 **Multiple Login Methods** | Supports LinuxDo and GitHub OAuth2 login |
+| 🎁 **Token Donation** | Users can donate Refresh Tokens, choose public or private |
+| 🔑 **API Key Generation** | Generate `sk-xxx` format API keys |
+| 📊 **Usage Statistics** | View token success rate and usage count |
+| 🌐 **Public Token Pool** | Public tokens available for all users to share |
 
-### 配置示例
+### Configuration Example
 
 ```env
 # LinuxDo OAuth2
@@ -721,119 +721,119 @@ GITHUB_CLIENT_ID="your-github-client-id"
 GITHUB_CLIENT_SECRET="your-github-client-secret"
 GITHUB_REDIRECT_URI="https://your-domain.com/oauth2/github/callback"
 
-# 用户系统安全配置
+# User system security configuration
 USER_SESSION_SECRET="your-random-secret-key"
 TOKEN_ENCRYPT_KEY="your-32-byte-encrypt-key-here!!"
 ```
 
-### 用户端点
+### User Endpoints
 
-| 端点 | 说明 |
-|------|------|
-| `/login` | 登录选择页面 |
-| `/user` | 用户中心（Token 管理、API Key 管理） |
-| `/tokens` | 公开 Token 池 |
-| `/oauth2/logout` | 退出登录 |
+| Endpoint | Description |
+|----------|-------------|
+| `/login` | Login selection page |
+| `/user` | User center (token management, API key management) |
+| `/tokens` | Public token pool |
+| `/oauth2/logout` | Logout |
 
-### 使用 API Key
+### Using API Keys
 
-用户生成的 `sk-xxx` 格式 API Key 可直接用于 API 调用：
+User-generated `sk-xxx` format API keys can be used directly for API calls:
 
 ```bash
-# OpenAI 格式
+# OpenAI format
 curl http://localhost:8000/v1/chat/completions \
   -H "Authorization: Bearer sk-your-api-key" \
   -H "Content-Type: application/json" \
-  -d '{"model": "claude-sonnet-4-5", "messages": [{"role": "user", "content": "你好"}]}'
+  -d '{"model": "claude-sonnet-4-5", "messages": [{"role": "user", "content": "Hello"}]}'
 
-# Anthropic 格式
+# Anthropic format
 curl http://localhost:8000/v1/messages \
   -H "x-api-key: sk-your-api-key" \
   -H "Content-Type: application/json" \
-  -d '{"model": "claude-sonnet-4-5", "max_tokens": 1024, "messages": [{"role": "user", "content": "你好"}]}'
+  -d '{"model": "claude-sonnet-4-5", "max_tokens": 1024, "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
 ---
 
-## 🔧 调试
+## 🔧 Debugging
 
-调试日志默认**禁用**。要启用，请在 `.env` 中添加:
+Debug logging is **disabled** by default. To enable, add to `.env`:
 
 ```env
-# 调试日志模式:
-# - off: 禁用（默认）
-# - errors: 仅保存失败请求的日志 (4xx, 5xx) - 推荐用于排查问题
-# - all: 保存所有请求的日志（每次请求覆盖）
+# Debug log mode:
+# - off: Disabled (default)
+# - errors: Only save logs for failed requests (4xx, 5xx) - recommended for troubleshooting
+# - all: Save logs for all requests (overwrites on each request)
 DEBUG_MODE=errors
 ```
 
-### 调试模式
+### Debug Modes
 
-| 模式 | 说明 | 使用场景 |
-|------|------|----------|
-| `off` | 禁用（默认） | 生产环境 |
-| `errors` | 仅保存失败请求的日志 | **推荐用于排查问题** |
-| `all` | 保存所有请求的日志 | 开发/调试 |
+| Mode | Description | Use Case |
+|------|-------------|----------|
+| `off` | Disabled (default) | Production |
+| `errors` | Only save failed request logs | **Recommended for troubleshooting** |
+| `all` | Save all request logs | Development/debugging |
 
-### 调试文件
+### Debug Files
 
-启用后，请求日志保存在 `debug_logs/` 文件夹:
+When enabled, request logs are saved in `debug_logs/` folder:
 
-| 文件 | 说明 |
-|------|------|
-| `request_body.json` | 客户端的请求（OpenAI 格式） |
-| `kiro_request_body.json` | 发送给 Kiro API 的请求 |
-| `response_stream_raw.txt` | Kiro 的原始响应流 |
-| `response_stream_modified.txt` | 转换后的响应流 |
-| `app_logs.txt` | 应用日志 |
-| `error_info.json` | 错误详情（仅错误时） |
+| File | Description |
+|------|-------------|
+| `request_body.json` | Client request (OpenAI format) |
+| `kiro_request_body.json` | Request sent to Kiro API |
+| `response_stream_raw.txt` | Raw response stream from Kiro |
+| `response_stream_modified.txt` | Converted response stream |
+| `app_logs.txt` | Application logs |
+| `error_info.json` | Error details (only on errors) |
 
 ---
 
-## 🧪 测试
+## 🧪 Testing
 
 ```bash
-# 运行所有测试
+# Run all tests
 pytest
 
-# 仅运行单元测试
+# Run only unit tests
 pytest tests/unit/
 
-# 带覆盖率运行
+# Run with coverage
 pytest --cov=kiro_gateway
 ```
 
 ---
 
-## 📜 许可证
+## 📜 License
 
-本项目采用 **GNU Affero General Public License v3.0 (AGPL-3.0)** 许可证。
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-这意味着:
-- ✅ 你可以使用、修改和分发本软件
-- ✅ 你可以用于商业目的
-- ⚠️ 分发软件时**必须公开源代码**
-- ⚠️ **网络使用视为分发** — 如果你运行修改版本的服务器并让他人与其交互，必须向他们提供源代码
-- ⚠️ 修改后的版本必须使用相同的许可证
+This means:
+- ✅ You can use, modify, and distribute this software
+- ✅ You can use it for commercial purposes
+- ⚠️ You **must disclose source code** when distributing the software
+- ⚠️ **Network use counts as distribution** — if you run a modified version of the server and let others interact with it, you must provide them with the source code
+- ⚠️ Modified versions must use the same license
 
-查看 [LICENSE](LICENSE) 文件了解完整的许可证文本。
-
----
-
-## 🙏 致谢
-
-本项目基于 [kiro-openai-gateway](https://github.com/Jwadow/kiro-openai-gateway) 开发，感谢原作者 [@Jwadow](https://github.com/jwadow) 的贡献。
+See the [LICENSE](LICENSE) file for the full license text.
 
 ---
 
-## ⚠️ 免责声明
+## 🙏 Acknowledgments
 
-本项目与 Amazon Web Services (AWS)、Anthropic 或 Kiro IDE 没有任何关联、背书或赞助关系。使用时请自行承担风险，并遵守相关 API 的服务条款。
+This project is based on [kiro-openai-gateway](https://github.com/Jwadow/kiro-openai-gateway). Thanks to the original author [@Jwadow](https://github.com/jwadow) for their contribution.
+
+---
+
+## ⚠️ Disclaimer
+
+This project is not affiliated with, endorsed by, or sponsored by Amazon Web Services (AWS), Anthropic, or Kiro IDE. Use at your own risk and comply with the terms of service of the relevant APIs.
 
 ---
 
 <div align="center">
 
-**[⬆ 返回顶部](#kirogate)**
+**[⬆ Back to Top](#kirogate)**
 
 </div>
