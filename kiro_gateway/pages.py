@@ -13,23 +13,23 @@ import json
 
 def get_asset_url(cdn_url: str) -> str:
     """
-    根据配置返回静态资源 URL。
+    Return static asset URL based on configuration.
 
     Args:
-        cdn_url: 原始 CDN URL (例如: "cdn.tailwindcss.com" 或 "cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js")
+        cdn_url: Original CDN URL (for example: "cdn.tailwindcss.com" or "cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js")
 
     Returns:
-        完整的资源 URL
+        Full resource URL
     """
     if STATIC_ASSETS_PROXY_ENABLED:
-        # 使用代理
+        # Use proxy
         return f"{STATIC_ASSETS_PROXY_BASE}/proxy/{cdn_url}"
     else:
-        # 直接访问 CDN
+        # Access CDN directly
         return f"https://{cdn_url}"
 
 
-# 兼容性：保留旧的 PROXY_BASE 变量名（已废弃，请使用 get_asset_url）
+# Compatibility: keep legacy PROXY_BASE variable name (deprecated, use get_asset_url)
 PROXY_BASE = STATIC_ASSETS_PROXY_BASE if STATIC_ASSETS_PROXY_ENABLED else ""
 
 # SEO and common head
@@ -41,24 +41,24 @@ def _render_common_head() -> str:
     return f'''
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KiroGate - OpenAI & Anthropic 兼容的 Kiro API 代理网关</title>
+  <title>KiroGate - OpenAI & Anthropic compatible Kiro API gateway</title>
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="KiroGate 是一个开源的 Kiro IDE API 代理网关，支持 OpenAI 和 Anthropic API 格式，让你可以通过任何兼容的工具使用 Claude 模型。支持流式传输、工具调用、多租户等特性。">
-  <meta name="keywords" content="KiroGate, Kiro, Claude, OpenAI, Anthropic, API Gateway, Proxy, AI, LLM, Claude Code, Python, FastAPI, 代理网关">
+  <meta name="description" content="KiroGate is an open-source Kiro IDE API gateway that supports OpenAI and Anthropic API formats, letting you use Claude models from any compatible tool. It supports streaming, tool calling, multi-tenant and more.">
+  <meta name="keywords" content="KiroGate, Kiro, Claude, OpenAI, Anthropic, API Gateway, Proxy, AI, LLM, Claude Code, Python, FastAPI, gateway proxy">
   <meta name="author" content="KiroGate">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="KiroGate - OpenAI & Anthropic 兼容的 Kiro API 代理网关">
-  <meta property="og:description" content="开源的 Kiro IDE API 代理网关，支持 OpenAI 和 Anthropic API 格式，通过任何兼容工具使用 Claude 模型。">
+  <meta property="og:title" content="KiroGate - OpenAI & Anthropic compatible Kiro API gateway">
+  <meta property="og:description" content="Open-source Kiro IDE API gateway that supports OpenAI and Anthropic API formats so you can use Claude models through any compatible tool.">
   <meta property="og:site_name" content="KiroGate">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KiroGate - OpenAI & Anthropic 兼容的 Kiro API 代理网关">
-  <meta name="twitter:description" content="开源的 Kiro IDE API 代理网关，支持 OpenAI 和 Anthropic API 格式，通过任何兼容工具使用 Claude 模型。">
+  <meta name="twitter:title" content="KiroGate - OpenAI & Anthropic compatible Kiro API gateway">
+  <meta name="twitter:description" content="Open-source Kiro IDE API gateway that supports OpenAI and Anthropic API formats so you can use Claude models through any compatible tool.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
@@ -236,7 +236,7 @@ def _render_common_head() -> str:
       background: var(--bg-hover);
       border-color: var(--border);
     }}
-    /* 代码块优化 */
+    /* Code block optimizations */
     pre {{
       max-width: 100%;
       overflow-x: auto;
@@ -289,7 +289,7 @@ def _render_common_head() -> str:
       animation: fadeIn 0.4s ease-out;
     }}
 
-    /* 表格响应式 */
+    /* Responsive table */
     .table-responsive {{
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -592,23 +592,23 @@ COMMON_NAV = r'''
             <span class="gradient-text">KiroGate</span>
           </a>
           <div class="hidden md:flex space-x-6">
-            <a href="/" class="nav-link">首页</a>
-            <a href="/docs" class="nav-link">文档</a>
-            <a href="/swagger" class="nav-link">接口</a>
-            <a href="/playground" class="nav-link">测试</a>
-            <a href="/deploy" class="nav-link">部署</a>
-            <a href="/dashboard" class="nav-link">面板</a>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/docs" class="nav-link">Docs</a>
+            <a href="/swagger" class="nav-link">API</a>
+            <a href="/playground" class="nav-link">Playground</a>
+            <a href="/deploy" class="nav-link">Deploy</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
           </div>
         </div>
         <div class="flex items-center space-x-3">
-          <!-- 登录/用户按钮区域 -->
+          <!-- Login/user button area -->
           <div id="auth-btn-area">
             <a href="/login" id="login-btn" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all btn-primary">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-              登录
+              Login
             </a>
           </div>
-          <button onclick="toggleTheme()" class="theme-toggle" title="切换主题">
+          <button onclick="toggleTheme()" class="theme-toggle" title="Toggle theme">
             <svg id="theme-icon-sun" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
             </svg>
@@ -617,8 +617,8 @@ COMMON_NAV = r'''
             </svg>
           </button>
           <span class="hidden sm:inline text-xs px-2 py-1 rounded-full" style="background: var(--bg-input); color: var(--text-muted);">v{APP_VERSION}</span>
-          <!-- 移动端汉堡菜单按钮 -->
-          <button onclick="toggleMobileMenu()" class="md:hidden theme-toggle" title="菜单">
+          <!-- Mobile hamburger menu button -->
+          <button onclick="toggleMobileMenu()" class="md:hidden theme-toggle" title="Menu">
             <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -629,25 +629,25 @@ COMMON_NAV = r'''
         </div>
       </div>
     </div>
-    <!-- 移动端导航菜单 -->
+    <!-- Mobile navigation menu -->
     <div id="mobile-menu" class="md:hidden hidden" style="background: var(--bg-nav); border-top: 1px solid var(--border);">
       <div class="px-4 py-3 space-y-1">
-        <a href="/" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">首页</a>
-        <a href="/docs" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">文档</a>
-        <a href="/swagger" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">接口</a>
-        <a href="/playground" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">测试</a>
-        <a href="/deploy" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">部署</a>
-        <a href="/dashboard" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">面板</a>
+        <a href="/" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">Home</a>
+        <a href="/docs" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">Docs</a>
+        <a href="/swagger" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">API</a>
+        <a href="/playground" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">Playground</a>
+        <a href="/deploy" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">Deploy</a>
+        <a href="/dashboard" class="block nav-link py-2.5 px-4 rounded-lg hover:bg-indigo-500/10 transition-colors">Dashboard</a>
         <div id="mobile-auth-area" class="pt-3 mt-3" style="border-top: 1px solid var(--border);">
-          <a href="/login" class="block py-2.5 px-4 rounded-lg text-center font-medium btn-primary">登录</a>
+          <a href="/login" class="block py-2.5 px-4 rounded-lg text-center font-medium btn-primary">Login</a>
         </div>
       </div>
     </div>
   </nav>
   <div id="siteModeBanner" class="mode-banner" style="display: none;">
     <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2">
-      <span class="text-xs sm:text-sm" style="color: var(--text-muted);">当前模式：</span>
-      <span id="siteModeText" class="mode-pill normal">正常运行</span>
+      <span class="text-xs sm:text-sm" style="color: var(--text-muted);">Current mode:</span>
+      <span id="siteModeText" class="mode-pill normal">Normal</span>
     </div>
   </div>
   <div id="siteAnnouncement" class="announcement-banner" style="display: none;">
@@ -655,13 +655,13 @@ COMMON_NAV = r'''
       <div class="flex items-start gap-2">
         <span class="text-lg">📣</span>
         <div>
-          <div class="text-sm font-semibold title">站点公告</div>
+          <div class="text-sm font-semibold title">Site announcement</div>
           <div id="siteAnnouncementContent" class="text-sm content"></div>
         </div>
       </div>
       <div id="announcementActions" class="flex items-center gap-2">
-        <button onclick="markAnnouncementRead()" class="btn-announcement">已读</button>
-        <button onclick="dismissAnnouncement()" class="btn-announcement-outline">不再提醒</button>
+        <button onclick="markAnnouncementRead()" class="btn-announcement">Mark as read</button>
+        <button onclick="dismissAnnouncement()" class="btn-announcement-outline">Don't remind again</button>
       </div>
     </div>
   </div>
@@ -685,12 +685,12 @@ COMMON_NAV = r'''
         .then(r => r.ok ? r.json() : null)
         .then(d => {{
           if (!d) return;
-          modeEl.textContent = d.label || '正常运行';
+          modeEl.textContent = d.label || 'Normal';
           modeEl.classList.remove('normal', 'self-use', 'maintenance');
           const cls = d.mode === 'self_use' ? 'self-use' : d.mode === 'maintenance' ? 'maintenance' : 'normal';
           modeEl.classList.add(cls);
 
-          // 只在非正常模式时显示横幅
+          // Only show banner when mode is not normal
           if (d.mode === 'normal') {{
             banner.style.display = 'none';
           }} else {{
@@ -794,7 +794,7 @@ COMMON_NAV = r'''
         const r = await fetch('/user/api/profile');
         if (r.ok) {{
           const d = await r.json();
-          const rawName = d.username || '用户';
+          const rawName = d.username || 'User';
           const safeName = escapeHtml(rawName);
           const safeInitial = escapeHtml(rawName.slice(0, 1).toUpperCase() || 'U');
           const area = document.getElementById('auth-btn-area');
@@ -808,7 +808,7 @@ COMMON_NAV = r'''
           if (mobileArea) {{
             mobileArea.innerHTML = `<a href="/user" class="flex items-center justify-center gap-2 py-2 px-3 rounded font-medium" style="background: var(--bg-card); border: 1px solid var(--border);">
               <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs text-white" style="background: var(--primary);">${{safeInitial}}</span>
-              <span>${{safeName || '用户中心'}}</span>
+              <span>${{safeName || 'User Center'}}</span>
             </a>`;
           }}
         }}
@@ -827,7 +827,7 @@ COMMON_FOOTER = '''
           <span class="text-2xl">⚡</span>
           <span class="text-xl font-bold gradient-text">KiroGate</span>
         </div>
-        <p class="text-sm text-center mb-4" style="color: var(--text-muted);">OpenAI & Anthropic 兼容的 Kiro API 网关</p>
+        <p class="text-sm text-center mb-4" style="color: var(--text-muted);">OpenAI & Anthropic compatible Kiro API gateway</p>
         <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm mb-6">
           <span class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-blue-400"></span>
@@ -837,13 +837,13 @@ COMMON_FOOTER = '''
             <a href="https://github.com/dext7r/KiroGate" class="text-indigo-400 hover:text-indigo-300 transition-colors" target="_blank">GitHub</a>
           </span>
         </div>
-        <p class="text-xs opacity-60" style="color: var(--text-muted);">欲买桂花同载酒 终不似少年游</p>
+        <p class="text-xs opacity-60" style="color: var(--text-muted);">To buy osmanthus and share wine, yet it's not like youthful days.</p>
       </div>
     </div>
   </footer>
 '''
 
-# 移除旧的 THEME_SCRIPT，已经集成到 COMMON_NAV 中
+# Remove old THEME_SCRIPT, already integrated into COMMON_NAV
 
 
 def render_home_page() -> str:
@@ -853,7 +853,7 @@ def render_home_page() -> str:
     common_head = _render_common_head()
 
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body>
   {COMMON_NAV}
@@ -864,24 +864,24 @@ def render_home_page() -> str:
       <div class="relative z-10">
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: var(--bg-card); border: 1px solid var(--border);">
           <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-          <span class="text-sm" style="color: var(--text-muted);">服务运行中</span>
+          <span class="text-sm" style="color: var(--text-muted);">Service running</span>
         </div>
         <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
           <span class="gradient-text">KiroGate</span>
-          <span style="color: var(--text);"> API 网关</span>
+          <span style="color: var(--text);"> API Gateway</span>
         </h1>
         <p class="text-lg sm:text-xl mb-8 max-w-2xl mx-auto px-4" style="color: var(--text-muted);">
-          将 OpenAI 和 Anthropic API 请求无缝代理到 Kiro (AWS CodeWhisperer)，
-          支持完整的流式传输、工具调用和多模型切换。
+          Seamlessly proxy OpenAI and Anthropic API requests to Kiro (AWS CodeWhisperer),
+          supporting full streaming, tool calling and multi-model switching.
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-4 px-4">
           <a href="/docs" class="btn-primary text-lg px-8 py-3.5 inline-flex items-center justify-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            查看文档
+            View docs
           </a>
           <a href="/playground" class="text-lg px-8 py-3.5 rounded-xl font-medium inline-flex items-center justify-center gap-2 transition-all hover:scale-105" style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text);">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            在线试用
+            Try online
           </a>
         </div>
       </div>
@@ -891,56 +891,56 @@ def render_home_page() -> str:
     <section class="grid md:grid-cols-3 gap-6 py-16">
       <div class="feature-card">
         <div class="text-4xl mb-4">🔄</div>
-        <h3 class="text-xl font-semibold mb-3">双 API 兼容</h3>
-        <p style="color: var(--text-muted);">同时支持 OpenAI 和 Anthropic API 格式，无需修改现有代码。</p>
+        <h3 class="text-xl font-semibold mb-3">Dual API compatibility</h3>
+        <p style="color: var(--text-muted);">Supports both OpenAI and Anthropic API formats with no code changes.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">⚡</div>
-        <h3 class="text-xl font-semibold mb-3">流式传输</h3>
-        <p style="color: var(--text-muted);">完整的 SSE 流式支持，实时获取模型响应。</p>
+        <h3 class="text-xl font-semibold mb-3">Streaming</h3>
+        <p style="color: var(--text-muted);">Full SSE streaming support for real-time model responses.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">🔧</div>
-        <h3 class="text-xl font-semibold mb-3">工具调用</h3>
-        <p style="color: var(--text-muted);">支持 Function Calling，构建强大的 AI Agent。</p>
+        <h3 class="text-xl font-semibold mb-3">Tool calling</h3>
+        <p style="color: var(--text-muted);">Supports function calling to build powerful AI agents.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">👥</div>
-        <h3 class="text-xl font-semibold mb-3">用户系统</h3>
-        <p style="color: var(--text-muted);">支持 LinuxDo/GitHub 登录，添加 Token 获取 API Key。</p>
+        <h3 class="text-xl font-semibold mb-3">User system</h3>
+        <p style="color: var(--text-muted);">Supports LinuxDo/GitHub login and lets you add tokens to get API keys.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">🔑</div>
-        <h3 class="text-xl font-semibold mb-3">API Key 生成</h3>
-        <p style="color: var(--text-muted);">生成 sk-xxx 格式密钥，与 OpenAI 客户端无缝兼容。</p>
+        <h3 class="text-xl font-semibold mb-3">API key generation</h3>
+        <p style="color: var(--text-muted);">Generates sk-xxx style keys that work seamlessly with OpenAI clients.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">🎁</div>
-        <h3 class="text-xl font-semibold mb-3">Token 共享池</h3>
-        <p style="color: var(--text-muted);">公开添加的 Token 组成共享池，智能负载均衡。</p>
+        <h3 class="text-xl font-semibold mb-3">Token shared pool</h3>
+        <p style="color: var(--text-muted);">Public tokens form a shared pool with smart load balancing.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">🔁</div>
-        <h3 class="text-xl font-semibold mb-3">自动重试</h3>
-        <p style="color: var(--text-muted);">智能处理 403/429/5xx 错误，自动刷新 Token。</p>
+        <h3 class="text-xl font-semibold mb-3">Automatic retry</h3>
+        <p style="color: var(--text-muted);">Intelligently handles 403/429/5xx errors and refreshes tokens automatically.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">📊</div>
-        <h3 class="text-xl font-semibold mb-3">监控面板</h3>
-        <p style="color: var(--text-muted);">实时查看请求统计、响应时间和模型使用情况。</p>
+        <h3 class="text-xl font-semibold mb-3">Monitoring dashboard</h3>
+        <p style="color: var(--text-muted);">View request stats, response time and model usage in real time.</p>
       </div>
       <div class="feature-card">
         <div class="text-4xl mb-4">🛡️</div>
-        <h3 class="text-xl font-semibold mb-3">Admin 后台</h3>
-        <p style="color: var(--text-muted);">用户管理、Token 池管理、IP 黑名单等功能。</p>
+        <h3 class="text-xl font-semibold mb-3">Admin console</h3>
+        <p style="color: var(--text-muted);">User management, token pool management, IP blacklist and more.</p>
       </div>
     </section>
 
     <!-- Models Chart -->
     <section class="py-12">
       <div class="text-center mb-8">
-        <h2 class="text-3xl font-bold mb-3">支持的模型</h2>
-        <p style="color: var(--text-muted);">多种 Claude 模型可供选择</p>
+        <h2 class="text-3xl font-bold mb-3">Supported models</h2>
+        <p style="color: var(--text-muted);">Multiple Claude models to choose from</p>
       </div>
       <div class="card">
         <div id="modelsChart" style="height: 320px;"></div>
@@ -951,7 +951,7 @@ def render_home_page() -> str:
   {COMMON_FOOTER}
 
   <script>
-    // 等待 echarts 加载完成
+    // Wait for echarts to load
     function initModelsChart() {{
       if (typeof echarts === 'undefined') {{
         setTimeout(initModelsChart, 100);
@@ -975,14 +975,14 @@ def render_home_page() -> str:
       }},
       yAxis: {{
         type: 'value',
-        name: '性能指数',
+        name: 'Performance index',
         nameTextStyle: {{ color: isDark ? '#94a3b8' : '#64748b' }},
         axisLabel: {{ color: isDark ? '#94a3b8' : '#64748b' }},
         axisLine: {{ lineStyle: {{ color: isDark ? '#334155' : '#e2e8f0' }} }},
         splitLine: {{ lineStyle: {{ color: isDark ? '#1e293b' : '#f1f5f9' }} }}
       }},
       series: [{{
-        name: '模型能力',
+        name: 'Model capability',
         type: 'bar',
         data: [100, 100, 70, 90, 90, 85, 85, 80],
         itemStyle: {{
@@ -1005,7 +1005,7 @@ def render_home_page() -> str:
     window.addEventListener('resize', () => modelsChart.resize());
     }}
 
-    // 页面加载完成后初始化图表
+    // Initialize chart after page load
     if (document.readyState === 'loading') {{
       document.addEventListener('DOMContentLoaded', initModelsChart);
     }} else {{
@@ -1020,7 +1020,7 @@ def render_docs_page() -> str:
     """Render the API documentation page."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body>
   {COMMON_NAV}
@@ -1028,58 +1028,58 @@ def render_docs_page() -> str:
   <main class="max-w-7xl mx-auto px-4 py-12">
     <div class="text-center mb-12">
       <h1 class="text-4xl font-bold mb-4">
-        <span class="gradient-text">API 文档</span>
+        <span class="gradient-text">API Docs</span>
       </h1>
-      <p style="color: var(--text-muted);">快速上手 KiroGate API</p>
+      <p style="color: var(--text-muted);">Get started quickly with the KiroGate API</p>
     </div>
 
     <div class="space-y-8">
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🔑</div>
-          <h2 class="text-2xl font-semibold">认证方式</h2>
+          <h2 class="text-2xl font-semibold">Authentication methods</h2>
         </div>
-        <p style="color: var(--text-muted);" class="mb-6">所有 API 请求需要在 Header 中携带 API Key。支持三种认证模式：</p>
+        <p style="color: var(--text-muted);" class="mb-6">All API requests must include an API key in the headers. Three authentication modes are supported:</p>
 
         <div class="space-y-6">
           <div class="p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(16, 185, 129, 0.2);">
-            <h3 class="text-lg font-medium mb-3 text-emerald-400">模式 1: 用户 API Key（sk-xxx 格式）⭐ 推荐</h3>
+            <h3 class="text-lg font-medium mb-3 text-emerald-400">Mode 1: User API key (sk-xxx format) ⭐ Recommended</h3>
             <pre class="p-4 rounded-lg overflow-x-auto text-sm mb-3">
-# OpenAI 格式
+# OpenAI format
 Authorization: Bearer sk-xxxxxxxxxxxxxxxx
 
-# Anthropic 格式
+# Anthropic format
 x-api-key: sk-xxxxxxxxxxxxxxxx</pre>
-            <p class="text-sm" style="color: var(--text-muted);">登录后在用户中心生成，自动使用您添加的 Token 或公开 Token 池。</p>
+            <p class="text-sm" style="color: var(--text-muted);">Generated in the user center after login, automatically using your tokens or the public token pool.</p>
           </div>
 
           <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-            <h3 class="text-lg font-medium mb-3 text-blue-400">模式 2: 组合模式（用户自带 REFRESH_TOKEN）</h3>
+            <h3 class="text-lg font-medium mb-3 text-blue-400">Mode 2: Combined mode (user-provided REFRESH_TOKEN)</h3>
             <pre class="p-4 rounded-lg overflow-x-auto text-sm mb-3">
-# OpenAI 格式
+# OpenAI format
 Authorization: Bearer YOUR_PROXY_API_KEY:YOUR_REFRESH_TOKEN
 
-# Anthropic 格式
+# Anthropic format
 x-api-key: YOUR_PROXY_API_KEY:YOUR_REFRESH_TOKEN</pre>
           </div>
 
           <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-            <h3 class="text-lg font-medium mb-3 text-amber-400">模式 3: 简单模式（使用服务器配置的 REFRESH_TOKEN）</h3>
+            <h3 class="text-lg font-medium mb-3 text-amber-400">Mode 3: Simple mode (use server-configured REFRESH_TOKEN)</h3>
             <pre class="p-4 rounded-lg overflow-x-auto text-sm">
-# OpenAI 格式
+# OpenAI format
 Authorization: Bearer YOUR_PROXY_API_KEY
 
-# Anthropic 格式
+# Anthropic format
 x-api-key: YOUR_PROXY_API_KEY</pre>
           </div>
         </div>
 
         <div class="p-4 rounded-xl mt-6" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1)); border: 1px solid rgba(99, 102, 241, 0.2);">
-          <p class="text-sm font-semibold mb-2" style="color: var(--text);">💡 推荐使用方式</p>
+          <p class="text-sm font-semibold mb-2" style="color: var(--text);">💡 Recommended usage</p>
           <ul class="text-sm space-y-1.5" style="color: var(--text-muted);">
-            <li>• <strong>普通用户</strong>：登录后生成 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">sk-xxx</code> 格式的 API Key，最简单易用</li>
-            <li>• <strong>自部署用户</strong>：使用组合模式，自带 REFRESH_TOKEN，无需服务器配置</li>
-            <li>• <strong>缓存优化</strong>：每个用户的认证信息会被缓存（最多100个用户），提升性能</li>
+            <li>• <strong>Regular users</strong>: After logging in, generate an <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">sk-xxx</code> API key — simplest to use.</li>
+            <li>• <strong>Self-hosted users</strong>: Use combined mode with your own REFRESH_TOKEN; no server config needed.</li>
+            <li>• <strong>Cache optimization</strong>: Each user's auth info is cached (up to 100 users) to improve performance.</li>
           </ul>
         </div>
       </section>
@@ -1087,42 +1087,42 @@ x-api-key: YOUR_PROXY_API_KEY</pre>
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📡</div>
-          <h2 class="text-2xl font-semibold">端点列表</h2>
+          <h2 class="text-2xl font-semibold">Endpoints</h2>
         </div>
         <div class="space-y-3">
           <div class="p-4 rounded-xl flex items-start gap-4" style="background: var(--bg-input); border: 1px solid var(--border);">
             <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-500 text-white shrink-0">GET</span>
             <div>
               <code class="font-mono">/</code>
-              <p class="text-sm mt-1" style="color: var(--text-muted);">健康检查端点</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Health check endpoint</p>
             </div>
           </div>
           <div class="p-4 rounded-xl flex items-start gap-4" style="background: var(--bg-input); border: 1px solid var(--border);">
             <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-500 text-white shrink-0">GET</span>
             <div>
               <code class="font-mono">/health</code>
-              <p class="text-sm mt-1" style="color: var(--text-muted);">详细健康检查，返回 token 状态和缓存信息</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Detailed health check returning token status and cache info.</p>
             </div>
           </div>
           <div class="p-4 rounded-xl flex items-start gap-4" style="background: var(--bg-input); border: 1px solid var(--border);">
             <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-emerald-500 text-white shrink-0">GET</span>
             <div>
               <code class="font-mono">/v1/models</code>
-              <p class="text-sm mt-1" style="color: var(--text-muted);">获取可用模型列表 (需要认证)</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Get list of available models (requires authentication).</p>
             </div>
           </div>
           <div class="p-4 rounded-xl flex items-start gap-4" style="background: var(--bg-input); border: 1px solid var(--border);">
             <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-blue-500 text-white shrink-0">POST</span>
             <div>
               <code class="font-mono">/v1/chat/completions</code>
-              <p class="text-sm mt-1" style="color: var(--text-muted);">OpenAI 兼容的聊天补全 API (需要认证)</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">OpenAI-compatible chat completions API (requires authentication).</p>
             </div>
           </div>
           <div class="p-4 rounded-xl flex items-start gap-4" style="background: var(--bg-input); border: 1px solid var(--border);">
             <span class="px-2.5 py-1 text-xs font-bold rounded-md bg-blue-500 text-white shrink-0">POST</span>
             <div>
               <code class="font-mono">/v1/messages</code>
-              <p class="text-sm mt-1" style="color: var(--text-muted);">Anthropic 兼容的消息 API (需要认证)</p>
+              <p class="text-sm mt-1" style="color: var(--text-muted);">Anthropic-compatible messages API (requires authentication).</p>
             </div>
           </div>
         </div>
@@ -1131,7 +1131,7 @@ x-api-key: YOUR_PROXY_API_KEY</pre>
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">💡</div>
-          <h2 class="text-2xl font-semibold">使用示例</h2>
+          <h2 class="text-2xl font-semibold">Usage examples</h2>
         </div>
 
         <div class="space-y-6">
@@ -1200,7 +1200,7 @@ curl http://localhost:8000/v1/chat/completions \\
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🤖</div>
-          <h2 class="text-2xl font-semibold">可用模型</h2>
+          <h2 class="text-2xl font-semibold">Available models</h2>
         </div>
         <div class="grid md:grid-cols-2 gap-3">
           {"".join([f'<div class="px-4 py-3 rounded-lg flex items-center gap-3" style="background: var(--bg-input); border: 1px solid var(--border);"><span class="w-2 h-2 rounded-full bg-green-400"></span><code class="text-sm">{m}</code></div>' for m in AVAILABLE_MODELS])}
@@ -1221,7 +1221,7 @@ def render_playground_page() -> str:
     common_head = _render_common_head()
 
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body>
   {COMMON_NAV}
@@ -1231,7 +1231,7 @@ def render_playground_page() -> str:
       <h1 class="text-4xl font-bold mb-4">
         <span class="gradient-text">API Playground</span>
       </h1>
-      <p style="color: var(--text-muted);">在线测试 KiroGate API</p>
+      <p style="color: var(--text-muted);">Test KiroGate API online</p>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-6">
@@ -1239,7 +1239,7 @@ def render_playground_page() -> str:
       <div class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">⚙️</div>
-          <h2 class="text-xl font-semibold">请求配置</h2>
+          <h2 class="text-xl font-semibold">Request configuration</h2>
         </div>
 
         <div class="space-y-5">
@@ -1247,22 +1247,22 @@ def render_playground_page() -> str:
             <label class="block text-sm font-medium mb-2" style="color: var(--text-muted);">API Key</label>
             <div class="relative flex gap-2">
               <div class="relative flex-1">
-                <input type="password" id="apiKey" class="w-full rounded-lg px-4 py-2.5 pr-10" placeholder="sk-xxx 或 PROXY_KEY 或 PROXY_KEY:REFRESH_TOKEN" oninput="updateAuthMode()">
-                <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:opacity-70 transition-opacity" style="color: var(--text-muted);" title="显示/隐藏">
+                <input type="password" id="apiKey" class="w-full rounded-lg px-4 py-2.5 pr-10" placeholder="sk-xxx or PROXY_KEY or PROXY_KEY:REFRESH_TOKEN" oninput="updateAuthMode()">
+                <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:opacity-70 transition-opacity" style="color: var(--text-muted);" title="Show/Hide">
                   <span id="toggleKeyIcon">👁️</span>
                 </button>
               </div>
-              <button type="button" onclick="copyApiKey(this)" class="px-3 py-2.5 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);" title="复制">📋</button>
-              <button type="button" onclick="clearApiKey()" class="px-3 py-2.5 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);" title="清除">🗑️</button>
+              <button type="button" onclick="copyApiKey(this)" class="px-3 py-2.5 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);" title="Copy">📋</button>
+              <button type="button" onclick="clearApiKey()" class="px-3 py-2.5 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);" title="Clear">🗑️</button>
             </div>
             <div id="authModeDisplay" class="mt-2 text-sm flex items-center gap-2">
               <span id="authModeIcon">🔒</span>
-              <span id="authModeText" style="color: var(--text-muted);">支持 sk-xxx / PROXY_KEY / PROXY_KEY:TOKEN 三种格式</span>
+              <span id="authModeText" style="color: var(--text-muted);">Supports sk-xxx / PROXY_KEY / PROXY_KEY:TOKEN formats</span>
             </div>
           </div>
 
           <div>
-            <label class="block text-sm font-medium mb-2" style="color: var(--text-muted);">模型</label>
+            <label class="block text-sm font-medium mb-2" style="color: var(--text-muted);">Model</label>
             <select id="model" class="w-full rounded-lg px-4 py-2.5">
               {models_options}
             </select>
@@ -1270,25 +1270,25 @@ def render_playground_page() -> str:
 
           <div>
             <div class="flex justify-between items-center mb-2">
-              <label class="text-sm font-medium" style="color: var(--text-muted);">消息内容</label>
-              <button type="button" onclick="clearMessage()" class="text-xs px-2.5 py-1 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);">🗑️ 清除</button>
+              <label class="text-sm font-medium" style="color: var(--text-muted);">Message content</label>
+              <button type="button" onclick="clearMessage()" class="text-xs px-2.5 py-1 rounded-lg hover:opacity-80 transition-opacity" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);">🗑️ Clear</button>
             </div>
-            <textarea id="message" rows="4" class="w-full rounded-lg px-4 py-3" placeholder="输入你的消息...">Hello! Please introduce yourself briefly.</textarea>
+            <textarea id="message" rows="4" class="w-full rounded-lg px-4 py-3" placeholder="Enter your message...">Hello! Please introduce yourself briefly.</textarea>
           </div>
 
           <div class="flex flex-wrap items-center gap-4 p-4 rounded-lg" style="background: var(--bg-input);">
             <label class="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" id="stream" checked class="w-4 h-4 rounded accent-indigo-500">
-              <span class="text-sm">流式响应</span>
+              <span class="text-sm">Streaming response</span>
             </label>
             <div class="flex items-center gap-3">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="radio" name="apiFormat" value="openai" checked class="w-4 h-4 accent-indigo-500">
-                <span class="text-sm">OpenAI 格式</span>
+                <span class="text-sm">OpenAI format</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="radio" name="apiFormat" value="anthropic" class="w-4 h-4 accent-indigo-500">
-                <span class="text-sm">Anthropic 格式</span>
+                <span class="text-sm">Anthropic format</span>
               </label>
             </div>
           </div>
@@ -1296,9 +1296,9 @@ def render_playground_page() -> str:
           <button id="sendBtn" onclick="sendRequest()" class="btn-primary w-full py-3.5 text-lg font-medium">
             <span id="sendBtnText" class="flex items-center justify-center gap-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              发送请求
+              Send request
             </span>
-            <span id="sendBtnLoading" class="hidden flex items-center justify-center gap-2"><span class="loading-spinner mr-2"></span>请求中...</span>
+            <span id="sendBtnLoading" class="hidden flex items-center justify-center gap-2"><span class="loading-spinner mr-2"></span>Requesting...</span>
           </button>
         </div>
       </div>
@@ -1307,10 +1307,10 @@ def render_playground_page() -> str:
       <div class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📤</div>
-          <h2 class="text-xl font-semibold">响应结果</h2>
+          <h2 class="text-xl font-semibold">Response</h2>
         </div>
         <div id="response" class="rounded-xl p-4 min-h-[300px] whitespace-pre-wrap text-sm font-mono overflow-auto" style="background: var(--bg-input); border: 1px solid var(--border);">
-          <span style="color: var(--text-muted);">响应将显示在这里...</span>
+          <span style="color: var(--text-muted);">Response will appear here...</span>
         </div>
         <div id="stats" class="mt-4 text-sm flex items-center gap-2" style="color: var(--text-muted);"></div>
       </div>
@@ -1358,7 +1358,7 @@ def render_playground_page() -> str:
       const iconEl = document.getElementById('authModeIcon');
       const textEl = document.getElementById('authModeText');
 
-      // 持久化到 localStorage
+      // Persist to localStorage
       if (apiKey) {{
         localStorage.setItem('playground_api_key', apiKey);
       }} else {{
@@ -1367,20 +1367,20 @@ def render_playground_page() -> str:
 
       if (!apiKey) {{
         iconEl.textContent = '🔒';
-        textEl.innerHTML = '支持 sk-xxx / PROXY_KEY / PROXY_KEY:TOKEN 三种格式';
+        textEl.innerHTML = 'Supports sk-xxx / PROXY_KEY / PROXY_KEY:TOKEN formats';
         textEl.style.color = 'var(--text-muted)';
         return;
       }}
 
       if (apiKey.startsWith('sk-')) {{
         iconEl.textContent = '🔑';
-        textEl.innerHTML = '<span style="color: #22c55e; font-weight: 600;">用户 API Key</span> <span style="color: var(--text-muted);">- 使用您的 Token 或公开池</span>';
+        textEl.innerHTML = '<span style="color: #22c55e; font-weight: 600;">User API key</span> <span style="color: var(--text-muted);">- Uses your tokens or the public pool</span>';
       }} else if (apiKey.includes(':')) {{
         iconEl.textContent = '👥';
-        textEl.innerHTML = '<span style="color: #3b82f6; font-weight: 600;">组合模式</span> <span style="color: var(--text-muted);">- PROXY_KEY:REFRESH_TOKEN</span>';
+        textEl.innerHTML = '<span style="color: #3b82f6; font-weight: 600;">Combined mode</span> <span style="color: var(--text-muted);">- PROXY_KEY:REFRESH_TOKEN</span>';
       }} else {{
         iconEl.textContent = '🔐';
-        textEl.innerHTML = '<span style="color: #f59e0b; font-weight: 600;">简单模式</span> <span style="color: var(--text-muted);">- 使用服务器 Token</span>';
+        textEl.innerHTML = '<span style="color: #f59e0b; font-weight: 600;">Simple mode</span> <span style="color: var(--text-muted);">- Use server token</span>';
       }}
     }}
 
@@ -1397,11 +1397,11 @@ def render_playground_page() -> str:
       const sendBtnText = document.getElementById('sendBtnText');
       const sendBtnLoading = document.getElementById('sendBtnLoading');
 
-      // 显示加载状态
+      // Show loading state
       sendBtn.disabled = true;
       sendBtnText.classList.add('hidden');
       sendBtnLoading.classList.remove('hidden');
-      responseEl.innerHTML = '<span class="loading-pulse" style="color: var(--text-muted);">请求中...</span>';
+      responseEl.innerHTML = '<span class="loading-pulse" style="color: var(--text-muted);">Requesting...</span>';
       statsEl.textContent = '';
 
       const startTime = Date.now();
@@ -1493,19 +1493,19 @@ def render_playground_page() -> str:
         }}
 
         const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-        statsEl.textContent = '耗时: ' + duration + 's';
+        statsEl.textContent = 'Time: ' + duration + 's';
 
       }} catch (e) {{
-        responseEl.textContent = '错误: ' + e.message;
+        responseEl.textContent = 'Error: ' + e.message;
       }} finally {{
-        // 恢复按钮状态
+        // Restore button state
         sendBtn.disabled = false;
         sendBtnText.classList.remove('hidden');
         sendBtnLoading.classList.add('hidden');
       }}
     }}
 
-    // 页面加载时恢复 API Key
+    // Restore API key on page load
     (function() {{
       const savedKey = localStorage.getItem('playground_api_key');
       if (savedKey) {{
@@ -1522,7 +1522,7 @@ def render_deploy_page() -> str:
     """Render the deployment guide page."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body>
   {COMMON_NAV}
@@ -1530,16 +1530,16 @@ def render_deploy_page() -> str:
   <main class="max-w-7xl mx-auto px-4 py-12">
     <div class="text-center mb-12">
       <h1 class="text-4xl font-bold mb-4">
-        <span class="gradient-text">部署指南</span>
+        <span class="gradient-text">Deployment guide</span>
       </h1>
-      <p style="color: var(--text-muted);">快速部署你自己的 KiroGate 实例</p>
+      <p style="color: var(--text-muted);">Quickly deploy your own KiroGate instance</p>
     </div>
 
     <div class="space-y-8">
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📋</div>
-          <h2 class="text-2xl font-semibold">环境要求</h2>
+          <h2 class="text-2xl font-semibold">Environment requirements</h2>
         </div>
         <div class="grid sm:grid-cols-3 gap-4">
           <div class="p-4 rounded-xl text-center" style="background: var(--bg-input); border: 1px solid var(--border);">
@@ -1548,11 +1548,11 @@ def render_deploy_page() -> str:
           </div>
           <div class="p-4 rounded-xl text-center" style="background: var(--bg-input); border: 1px solid var(--border);">
             <div class="text-3xl mb-2">📦</div>
-            <div class="font-medium">pip 或 poetry</div>
+            <div class="font-medium">pip or poetry</div>
           </div>
           <div class="p-4 rounded-xl text-center" style="background: var(--bg-input); border: 1px solid var(--border);">
             <div class="text-3xl mb-2">🌐</div>
-            <div class="font-medium">网络连接</div>
+            <div class="font-medium">Network connectivity</div>
           </div>
         </div>
       </section>
@@ -1560,30 +1560,30 @@ def render_deploy_page() -> str:
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">⚙️</div>
-          <h2 class="text-2xl font-semibold">环境变量配置</h2>
+          <h2 class="text-2xl font-semibold">Environment variables</h2>
         </div>
         <pre class="p-4 rounded-lg overflow-x-auto text-sm">
-# 必填项
-PROXY_API_KEY="your-secret-api-key"      # 代理服务器密码
+# Required
+PROXY_API_KEY="your-secret-api-key"      # Proxy server password
 
-# 可选项（仅简单模式需要）
-# 如果使用组合模式（PROXY_API_KEY:REFRESH_TOKEN），可以不配置此项
+# Optional (required only for simple mode)
+# If you use combined mode (PROXY_API_KEY:REFRESH_TOKEN), you can skip this.
 REFRESH_TOKEN="your-kiro-refresh-token"  # Kiro Refresh Token
 
-# 其他可选配置
-KIRO_REGION="us-east-1"                  # AWS 区域
+# Other optional settings
+KIRO_REGION="us-east-1"                  # AWS region
 PROFILE_ARN="arn:aws:..."                # Profile ARN
-LOG_LEVEL="INFO"                          # 日志级别
+LOG_LEVEL="INFO"                          # Log level
 
-# 或使用凭证文件
+# Or use a credentials file
 KIRO_CREDS_FILE="~/.kiro/credentials.json"</pre>
 
         <div class="p-4 rounded-xl mt-4" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1)); border: 1px solid rgba(99, 102, 241, 0.2);">
-          <p class="text-sm font-semibold mb-2" style="color: var(--text);">💡 配置说明</p>
+          <p class="text-sm font-semibold mb-2" style="color: var(--text);">💡 Configuration notes</p>
           <ul class="text-sm space-y-1.5" style="color: var(--text-muted);">
-            <li>• <strong>简单模式</strong>：必须配置 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">REFRESH_TOKEN</code> 环境变量</li>
-            <li>• <strong>组合模式（推荐）</strong>：无需配置 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">REFRESH_TOKEN</code>，用户在请求中直接传递</li>
-            <li>• <strong>多租户部署</strong>：使用组合模式可以让多个用户共享同一网关实例</li>
+            <li>• <strong>Simple mode</strong>: You must configure the <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">REFRESH_TOKEN</code> environment variable.</li>
+            <li>• <strong>Combined mode (recommended)</strong>: No need to configure <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">REFRESH_TOKEN</code>; users pass it in their requests.</li>
+            <li>• <strong>Multi-tenant deployment</strong>: Combined mode lets multiple users share the same gateway instance.</li>
           </ul>
         </div>
       </section>
@@ -1591,47 +1591,44 @@ KIRO_CREDS_FILE="~/.kiro/credentials.json"</pre>
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🐍</div>
-          <h2 class="text-2xl font-semibold">本地运行</h2>
+          <h2 class="text-2xl font-semibold">Run locally</h2>
         </div>
         <pre class="p-4 rounded-lg overflow-x-auto text-sm">
-# 克隆仓库
+# Clone repository
 git clone https://github.com/dext7r/KiroGate.git
 cd KiroGate
 
-# 安装依赖
+# Install dependencies
 pip install -r requirements.txt
 
-# 配置环境变量
+# Configure environment variables
 cp .env.example .env
-# 编辑 .env 填写配置
+# Edit .env and fill in configuration
 
-# 启动服务
+# Start service
 python main.py</pre>
       </section>
 
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🐳</div>
-          <h2 class="text-2xl font-semibold">Docker 部署</h2>
+          <h2 class="text-2xl font-semibold">Docker deployment</h2>
         </div>
 
         <div class="space-y-6">
           <div>
-            <h3 class="text-lg font-medium mb-3 text-emerald-400">Docker Compose（推荐）</h3>
+            <h3 class="text-lg font-medium mb-3 text-emerald-400">Docker Compose (recommended)</h3>
             <pre class="p-4 rounded-lg overflow-x-auto text-sm">
-# 复制配置文件
+# Copy config file
 cp .env.example .env
-# 编辑 .env 填写你的凭证
-
-# 启动服务（自动创建持久卷）
+# Edit .env and fill in your credentials
+# Start service (automatically creates persistent volume)
 docker-compose up -d
-
-# 查看日志
+# View logs
 docker logs -f kirogate</pre>
           </div>
 
-          <div>
-            <h3 class="text-lg font-medium mb-3 text-blue-400">手动 Docker 运行</h3>
+            <h3 class="text-lg font-medium mb-3 text-blue-400">Run Docker manually</h3>
             <pre class="p-4 rounded-lg overflow-x-auto text-sm">
 docker build -t kirogate .
 docker run -d -p 8000:8000 \\
@@ -1646,45 +1643,45 @@ docker run -d -p 8000:8000 \\
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🚀</div>
-          <h2 class="text-2xl font-semibold">Fly.io 部署</h2>
+          <h2 class="text-2xl font-semibold">Fly.io deployment</h2>
         </div>
         <pre class="p-4 rounded-lg overflow-x-auto text-sm">
-# 1. 安装 Fly CLI 并登录
+# 1. Install Fly CLI and log in
 curl -L https://fly.io/install.sh | sh
 fly auth login
 
-# 2. 创建应用
+# 2. Create app
 fly apps create kirogate
 
-# 3. 创建持久卷（重要！保证数据不丢失）
+# 3. Create volume (important: prevent data loss)
 fly volumes create kirogate_data --region nrt --size 1
 
-# 4. 设置环境变量
+# 4. Set environment variables
 fly secrets set PROXY_API_KEY="your-password"
 fly secrets set ADMIN_PASSWORD="your-admin-password"
 fly secrets set ADMIN_SECRET_KEY="your-random-secret"
 
-# 5. 部署
+# 5. Deploy
 fly deploy</pre>
       </section>
 
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--danger), #f97316);">💾</div>
-          <h2 class="text-2xl font-semibold">数据持久化</h2>
+          <h2 class="text-2xl font-semibold">Data persistence</h2>
         </div>
         <div class="p-4 rounded-xl mb-4" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);">
-          <p class="text-sm font-semibold text-red-400">⚠️ 重要提醒</p>
-          <p class="text-sm mt-1" style="color: var(--text-muted);">用户数据（数据库）需要持久化存储，否则每次部署会丢失所有用户、Token 和 API Key！</p>
+          <p class="text-sm font-semibold text-red-400">⚠️ Important notice</p>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">User data (database) must be stored persistently, otherwise each deployment will wipe all users, tokens and API keys!</p>
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
             <p class="font-medium text-emerald-400 mb-2">🐳 Docker Compose</p>
-            <p class="text-sm" style="color: var(--text-muted);">已配置命名卷 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">kirogate_data:/app/data</code>，使用 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">docker-compose down</code> 保留数据</p>
+            <p class="text-sm" style="color: var(--text-muted);">Named volume <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">kirogate_data:/app/data</code> is configured; use <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">docker-compose down</code> to keep data.</p>
           </div>
           <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
             <p class="font-medium text-blue-400 mb-2">🚀 Fly.io</p>
-            <p class="text-sm" style="color: var(--text-muted);">需手动创建卷：<code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">fly volumes create kirogate_data --region nrt --size 1</code></p>
+            <p class="text-sm" style="color: var(--text-muted);">Create the volume manually: <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-card);">fly volumes create kirogate_data --region nrt --size 1</code></p>
           </div>
         </div>
       </section>
@@ -1692,26 +1689,26 @@ fly deploy</pre>
       <section class="card">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">🔐</div>
-          <h2 class="text-2xl font-semibold">获取 Refresh Token</h2>
+          <h2 class="text-2xl font-semibold">Get Refresh Token</h2>
         </div>
 
         <div class="space-y-4">
           <div class="p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(16, 185, 129, 0.2);">
-            <p class="text-sm font-semibold mb-3 text-emerald-400">🌐 方式一：浏览器获取（推荐）</p>
+            <p class="text-sm font-semibold mb-3 text-emerald-400">🌐 Method 1: Get via browser (recommended)</p>
             <ol class="text-sm space-y-2" style="color: var(--text-muted);">
-              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">1</span>打开 <a href="https://app.kiro.dev/account/usage" target="_blank" class="text-indigo-400 hover:underline">https://app.kiro.dev/account/usage</a> 并登录</li>
-              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">2</span>按 <kbd class="px-1.5 py-0.5 rounded text-xs" style="background: var(--bg-input); border: 1px solid var(--border);">F12</kbd> 打开开发者工具</li>
-              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">3</span>点击 <strong>应用/Application</strong> → <strong>存储/Storage</strong> → <strong>Cookie</strong></li>
-              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">4</span>选择 <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">https://app.kiro.dev</code></li>
-              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">5</span>复制 <code class="text-emerald-400">RefreshToken</code> 的值</li>
+              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">1</span>Open <a href="https://app.kiro.dev/account/usage" target="_blank" class="text-indigo-400 hover:underline">https://app.kiro.dev/account/usage</a> and log in.</li>
+              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">2</span>Press <kbd class="px-1.5 py-0.5 rounded text-xs" style="background: var(--bg-input); border: 1px solid var(--border);">F12</kbd> to open DevTools.</li>
+              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">3</span>Click <strong>Application</strong> → <strong>Storage</strong> → <strong>Cookies</strong>.</li>
+              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">4</span>Select <code class="px-1.5 py-0.5 rounded" style="background: var(--bg-input);">https://app.kiro.dev</code>.</li>
+              <li><span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold mr-2" style="background: var(--primary); color: white;">5</span>Copy the value of <code class="text-emerald-400">RefreshToken</code>.</li>
             </ol>
           </div>
 
           <div class="p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1)); border: 1px solid rgba(99, 102, 241, 0.2);">
-            <p class="text-sm font-semibold mb-2" style="color: var(--text);">🛠️ 方式二：Kiro Account Manager</p>
+            <p class="text-sm font-semibold mb-2" style="color: var(--text);">🛠️ Method 2: Kiro Account Manager</p>
             <p class="text-sm" style="color: var(--text-muted);">
-              使用 <a href="https://github.com/chaogei/Kiro-account-manager" class="text-indigo-400 hover:underline font-medium" target="_blank">Kiro Account Manager</a>
-              可以轻松管理多个账号的 Refresh Token。
+              Use <a href="https://github.com/chaogei/Kiro-account-manager" class="text-indigo-400 hover:underline font-medium" target="_blank">Kiro Account Manager</a>
+              to easily manage Refresh Tokens for multiple accounts.
             </p>
           </div>
         </div>
@@ -1732,7 +1729,7 @@ def render_status_page(status_data: dict) -> str:
     common_head = _render_common_head()
 
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}
   <meta http-equiv="refresh" content="30">
 </head>
@@ -1742,24 +1739,24 @@ def render_status_page(status_data: dict) -> str:
   <main class="max-w-4xl mx-auto px-4 py-12">
     <div class="text-center mb-10">
       <h1 class="text-4xl font-bold mb-4">
-        <span class="gradient-text">系统状态</span>
+        <span class="gradient-text">System status</span>
       </h1>
-      <p style="color: var(--text-muted);">实时监控服务运行状态</p>
+      <p style="color: var(--text-muted);">Monitor service status in real time</p>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-8">
       <div class="card text-center stat-card">
-        <h2 class="text-lg font-semibold mb-4" style="color: var(--text-muted);">服务状态</h2>
+        <h2 class="text-lg font-semibold mb-4" style="color: var(--text-muted);">Service status</h2>
         <div class="flex items-center justify-center gap-3">
           <div class="w-4 h-4 rounded-full animate-pulse" style="background: {status_color};"></div>
           <span class="text-3xl font-bold">{status_data.get("status", "unknown").upper()}</span>
         </div>
       </div>
       <div class="card text-center">
-        <h2 class="text-lg font-semibold mb-4" style="color: var(--text-muted);">Token 状态</h2>
+        <h2 class="text-lg font-semibold mb-4" style="color: var(--text-muted);">Token status</h2>
         <div class="flex items-center justify-center gap-3">
           <div class="w-4 h-4 rounded-full" style="background: {token_color};"></div>
-          <span class="text-3xl font-bold">{"有效" if status_data.get("token_valid") else "无效/未配置"}</span>
+          <span class="text-3xl font-bold">{"VALID" if status_data.get("token_valid") else "INVALID/NOT CONFIGURED"}</span>
         </div>
       </div>
     </div>
@@ -1767,23 +1764,23 @@ def render_status_page(status_data: dict) -> str:
     <div class="card mb-8">
       <div class="flex items-center gap-3 mb-6">
         <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📊</div>
-        <h2 class="text-xl font-semibold">详细信息</h2>
+        <h2 class="text-xl font-semibold">Details</h2>
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-          <p class="text-sm mb-1" style="color: var(--text-muted);">版本</p>
+          <p class="text-sm mb-1" style="color: var(--text-muted);">Version</p>
           <p class="font-mono text-lg font-medium">{status_data.get("version", "unknown")}</p>
         </div>
         <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-          <p class="text-sm mb-1" style="color: var(--text-muted);">缓存大小</p>
+          <p class="text-sm mb-1" style="color: var(--text-muted);">Cache size</p>
           <p class="font-mono text-lg font-medium">{status_data.get("cache_size", 0)}</p>
         </div>
         <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-          <p class="text-sm mb-1" style="color: var(--text-muted);">最后更新</p>
+          <p class="text-sm mb-1" style="color: var(--text-muted);">Last update</p>
           <p class="font-mono text-sm">{status_data.get("cache_last_update", "N/A")}</p>
         </div>
         <div class="p-4 rounded-xl" style="background: var(--bg-input); border: 1px solid var(--border);">
-          <p class="text-sm mb-1" style="color: var(--text-muted);">时间戳</p>
+          <p class="text-sm mb-1" style="color: var(--text-muted);">Timestamp</p>
           <p class="font-mono text-sm">{status_data.get("timestamp", "N/A")}</p>
         </div>
       </div>
@@ -1792,7 +1789,7 @@ def render_status_page(status_data: dict) -> str:
     <p class="text-sm text-center" style="color: var(--text-muted);">
       <span class="inline-flex items-center gap-2">
         <span class="loading-spinner"></span>
-        页面每 30 秒自动刷新
+        Page auto-refreshes every 30 seconds
       </span>
     </p>
   </main>
@@ -1806,7 +1803,7 @@ def render_dashboard_page() -> str:
     """Render the dashboard page with metrics."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}
 <style>
 .mc{{background:var(--bg-card);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;text-align:center;transition:all .3s ease}}
@@ -1826,11 +1823,11 @@ def render_dashboard_page() -> str:
         <h1 class="text-3xl font-bold">
           <span class="gradient-text">Dashboard</span>
         </h1>
-        <p class="text-sm mt-1" style="color: var(--text-muted);">实时监控请求统计</p>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Monitor request metrics in real time</p>
       </div>
       <button onclick="refreshData()" class="btn-primary flex items-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        刷新
+        Refresh
       </button>
     </div>
 
@@ -1839,22 +1836,22 @@ def render_dashboard_page() -> str:
       <div class="mc">
         <div class="mi">📈</div>
         <div class="stat-value text-indigo-400" id="totalRequests">-</div>
-        <div class="stat-label">总请求</div>
+        <div class="stat-label">Total requests</div>
       </div>
       <div class="mc">
         <div class="mi">✅</div>
         <div class="stat-value text-emerald-400" id="successRate">-</div>
-        <div class="stat-label">成功率</div>
+        <div class="stat-label">Success rate</div>
       </div>
       <div class="mc">
         <div class="mi">⏱️</div>
         <div class="stat-value text-amber-400" id="avgResponseTime">-</div>
-        <div class="stat-label">平均耗时</div>
+        <div class="stat-label">Average latency</div>
       </div>
       <div class="mc">
         <div class="mi">🕐</div>
         <div class="stat-value text-purple-400" id="uptime">-</div>
-        <div class="stat-label">运行时长</div>
+        <div class="stat-label">Uptime</div>
       </div>
     </div>
 
@@ -1863,22 +1860,22 @@ def render_dashboard_page() -> str:
       <div class="mc">
         <div class="mi">⚡</div>
         <div class="stat-value text-blue-400" style="font-size:1.5rem" id="streamRequests">-</div>
-        <div class="stat-label">流式请求</div>
+        <div class="stat-label">Streaming requests</div>
       </div>
       <div class="mc">
         <div class="mi">💾</div>
         <div class="stat-value text-cyan-400" style="font-size:1.5rem" id="nonStreamRequests">-</div>
-        <div class="stat-label">非流式请求</div>
+        <div class="stat-label">Non-streaming requests</div>
       </div>
       <div class="mc">
         <div class="mi">❌</div>
         <div class="stat-value text-red-400" style="font-size:1.5rem" id="failedRequests">-</div>
-        <div class="stat-label">失败请求</div>
+        <div class="stat-label">Failed requests</div>
       </div>
       <div class="mc">
         <div class="mi">🤖</div>
         <div class="stat-value text-emerald-400" style="font-size:1.25rem" id="topModel">-</div>
-        <div class="stat-label">热门模型</div>
+        <div class="stat-label">Top model</div>
       </div>
     </div>
 
@@ -1901,14 +1898,14 @@ def render_dashboard_page() -> str:
       <div class="chart-card">
         <h2 class="chart-title">
           <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📈</span>
-          24小时请求趋势
+          Requests in last 24 hours
         </h2>
         <div id="latencyChart" style="height:280px"></div>
       </div>
       <div class="chart-card">
         <h2 class="chart-title">
           <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📊</span>
-          状态分布
+          Status distribution
         </h2>
         <div style="height:280px;position:relative">
           <canvas id="statusChart"></canvas>
@@ -1920,22 +1917,22 @@ def render_dashboard_page() -> str:
     <div class="chart-card">
       <h2 class="chart-title">
         <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style="background: linear-gradient(135deg, var(--primary), var(--accent));">📋</span>
-        最近请求
+        Recent requests
       </h2>
       <div class="table-responsive">
         <table class="w-full text-sm data-table">
           <thead>
             <tr class="text-left" style="color:var(--text-muted);border-bottom:1px solid var(--border)">
-              <th class="py-3 px-3">时间</th>
+              <th class="py-3 px-3">Time</th>
               <th class="py-3 px-3">API</th>
-              <th class="py-3 px-3">路径</th>
-              <th class="py-3 px-3">状态</th>
-              <th class="py-3 px-3">耗时</th>
-              <th class="py-3 px-3">模型</th>
+              <th class="py-3 px-3">Path</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3">Latency</th>
+              <th class="py-3 px-3">Model</th>
             </tr>
           </thead>
           <tbody id="recentRequestsTable">
-            <tr><td colspan="6" class="py-6 text-center" style="color:var(--text-muted)">加载中...</td></tr>
+            <tr><td colspan="6" class="py-6 text-center" style="color:var(--text-muted)">Loading...</td></tr>
           </tbody>
         </table>
       </div>
@@ -2001,11 +1998,11 @@ async function refreshData(){{
         <td class="py-3 px-3 ${{q.status<400?'text-emerald-400':'text-red-400'}}">${{q.status}}</td>
         <td class="py-3 px-3">${{q.duration.toFixed(0)}}ms</td>
         <td class="py-3 px-3">${{q.model||'-'}}</td>
-      </tr>`).join(''):'<tr><td colspan="6" class="py-6 text-center" style="color:var(--text-muted)">暂无请求</td></tr>';
+      </tr>`).join(''):'<tr><td colspan="6" class="py-6 text-center" style="color:var(--text-muted)">No requests yet</td></tr>';
   }}catch(e){{console.error(e)}}
 }}
 
-// 等待 echarts 和 Chart 加载完成
+// Wait for echarts and Chart to finish loading
 function initDashboardCharts() {{
   if (typeof echarts === 'undefined' || typeof Chart === 'undefined') {{
     setTimeout(initDashboardCharts, 100);
@@ -2016,7 +2013,7 @@ lc.setOption({{
   tooltip:{{trigger:'axis',backgroundColor:isDark?'rgba(17,24,39,0.95)':'rgba(255,255,255,0.95)',borderColor:isDark?'#334155':'#e2e8f0',textStyle:{{color:isDark?'#e2e8f0':'#0f172a'}}}},
   grid:{{left:'3%',right:'4%',bottom:'3%',containLabel:true}},
   xAxis:{{type:'category',data:[],axisLabel:{{color:isDark?'#94a3b8':'#64748b',fontSize:11}},axisLine:{{lineStyle:{{color:isDark?'#334155':'#e2e8f0'}}}}}},
-  yAxis:{{type:'value',name:'请求数',nameTextStyle:{{color:isDark?'#94a3b8':'#64748b'}},axisLabel:{{color:isDark?'#94a3b8':'#64748b'}},axisLine:{{lineStyle:{{color:isDark?'#334155':'#e2e8f0'}}}},splitLine:{{lineStyle:{{color:isDark?'#1e293b':'#f1f5f9'}}}}}},
+  yAxis:{{type:'value',name:'Requests',nameTextStyle:{{color:isDark?'#94a3b8':'#64748b'}},axisLabel:{{color:isDark?'#94a3b8':'#64748b'}},axisLine:{{lineStyle:{{color:isDark?'#334155':'#e2e8f0'}}}},splitLine:{{lineStyle:{{color:isDark?'#1e293b':'#f1f5f9'}}}}}},
   series:[{{
     type:'bar',
     data:[],
@@ -2034,7 +2031,7 @@ lc.setOption({{
 sc=new Chart(document.getElementById('statusChart'),{{
   type:'doughnut',
   data:{{
-    labels:['成功','失败'],
+    labels:['Success','Failure'],
     datasets:[{{data:[0,0],backgroundColor:['#10b981','#ef4444'],borderWidth:0,hoverOffset:8}}]
   }},
   options:{{
@@ -2052,7 +2049,7 @@ sc=new Chart(document.getElementById('statusChart'),{{
   window.addEventListener('resize',()=>lc.resize());
 }}
 
-// 页面加载完成后初始化图表
+// Initialize charts after page load
 if (document.readyState === 'loading') {{
   document.addEventListener('DOMContentLoaded', initDashboardCharts);
 }} else {{
@@ -2067,7 +2064,7 @@ def render_swagger_page() -> str:
     """Render the Swagger UI page."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
   {common_head}
   <link rel="stylesheet" href="{get_asset_url("cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css")}">
@@ -2125,7 +2122,7 @@ def render_admin_login_page(error: str = "") -> str:
     error_html = f'<div class="bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4">{safe_error}</div>' if safe_error else ''
 
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2149,26 +2146,26 @@ def render_admin_login_page(error: str = "") -> str:
       <div class="text-center mb-8">
         <span class="text-4xl">🔐</span>
         <h1 class="text-2xl font-bold mt-4">Admin Login</h1>
-        <p class="text-sm mt-2" style="color: var(--text-muted);">KiroGate 管理后台</p>
+        <p class="text-sm mt-2" style="color: var(--text-muted);">KiroGate Admin Panel</p>
       </div>
 
       {error_html}
 
       <form action="/admin/login" method="POST" class="space-y-6">
         <div>
-          <label class="block text-sm mb-2" style="color: var(--text-muted);">管理员密码</label>
+          <label class="block text-sm mb-2" style="color: var(--text-muted);">Admin password</label>
           <input type="password" name="password" required autofocus
             class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="请输入管理员密码">
+            placeholder="Enter admin password">
         </div>
         <button type="submit" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90"
           style="background: var(--primary);">
-          登 录
+          Sign in
         </button>
       </form>
 
       <div class="mt-6 text-center">
-        <a href="/" class="text-sm hover:underline" style="color: #6366f1;">← 返回首页</a>
+        <a href="/" class="text-sm hover:underline" style="color: #6366f1;">← Back to Home</a>
       </div>
     </div>
   </div>
@@ -2195,7 +2192,7 @@ def render_admin_page() -> str:
     """Render the admin dashboard page."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}
   <meta name="robots" content="noindex, nofollow">
   <style>
@@ -2291,29 +2288,29 @@ def render_admin_page() -> str:
         <span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium admin-tag">🛡️ Admin</span>
       </div>
       <nav class="hidden md:flex items-center gap-6">
-        <a href="/" style="color: var(--text-muted); text-decoration: none;">首页</a>
-        <a href="/docs" style="color: var(--text-muted); text-decoration: none;">文档</a>
-        <a href="/playground" style="color: var(--text-muted); text-decoration: none;">测试</a>
-        <a href="/dashboard" style="color: var(--text-muted); text-decoration: none;">面板</a>
-        <a href="/user" style="color: var(--text-muted); text-decoration: none;">用户</a>
+        <a href="/" style="color: var(--text-muted); text-decoration: none;">Home</a>
+        <a href="/docs" style="color: var(--text-muted); text-decoration: none;">Docs</a>
+        <a href="/playground" style="color: var(--text-muted); text-decoration: none;">Playground</a>
+        <a href="/dashboard" style="color: var(--text-muted); text-decoration: none;">Dashboard</a>
+        <a href="/user" style="color: var(--text-muted); text-decoration: none;">Users</a>
       </nav>
       <div class="flex items-center gap-2">
-        <button onclick="toggleTheme()" class="p-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);" title="切换主题">
+        <button onclick="toggleTheme()" class="p-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);" title="Toggle theme">
           <span id="themeIcon">🌙</span>
         </button>
-        <a href="/admin/logout" class="hidden sm:inline-block btn btn-danger text-sm">退出</a>
+        <a href="/admin/logout" class="hidden sm:inline-block btn btn-danger text-sm">Logout</a>
         <button onclick="document.getElementById('adminMobileMenu').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">☰</button>
       </div>
     </div>
     <!-- Mobile Menu -->
     <div id="adminMobileMenu" class="hidden md:hidden px-4 py-3" style="border-top: 1px solid var(--border);">
       <div class="flex flex-col gap-2">
-        <a href="/" class="py-2 px-3 rounded" style="color: var(--text);">首页</a>
-        <a href="/docs" class="py-2 px-3 rounded" style="color: var(--text);">文档</a>
-        <a href="/playground" class="py-2 px-3 rounded" style="color: var(--text);">测试</a>
-        <a href="/dashboard" class="py-2 px-3 rounded" style="color: var(--text);">面板</a>
-        <a href="/user" class="py-2 px-3 rounded" style="color: var(--text);">用户中心</a>
-        <a href="/admin/logout" class="py-2 px-3 rounded text-red-400">退出登录</a>
+        <a href="/" class="py-2 px-3 rounded" style="color: var(--text);">Home</a>
+        <a href="/docs" class="py-2 px-3 rounded" style="color: var(--text);">Docs</a>
+        <a href="/playground" class="py-2 px-3 rounded" style="color: var(--text);">Playground</a>
+        <a href="/dashboard" class="py-2 px-3 rounded" style="color: var(--text);">Dashboard</a>
+        <a href="/user" class="py-2 px-3 rounded" style="color: var(--text);">User Center</a>
+        <a href="/admin/logout" class="py-2 px-3 rounded text-red-400">Sign out</a>
       </div>
     </div>
   </header>
@@ -2329,52 +2326,52 @@ def render_admin_page() -> str:
             <span class="slider"></span>
           </label>
         </div>
-        <div class="text-sm mt-2" style="color: var(--text-muted);">站点开关</div>
+        <div class="text-sm mt-2" style="color: var(--text-muted);">Site toggle</div>
       </div>
       <div class="card text-center stat-card cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="showTab('donated-tokens')">
         <div class="text-2xl mb-2">🔑</div>
         <div class="text-2xl font-bold" id="tokenStatus">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">Token 状态</div>
+        <div class="text-sm" style="color: var(--text-muted);">Token status</div>
       </div>
       <div class="card text-center stat-card cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="showTab('overview')">
         <div class="text-2xl mb-2">📊</div>
         <div class="text-2xl font-bold" id="totalRequests">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">总请求数</div>
+        <div class="text-sm" style="color: var(--text-muted);">Total requests</div>
       </div>
       <div class="card text-center stat-card cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="showTab('tokens')">
         <div class="text-2xl mb-2">👥</div>
         <div class="text-2xl font-bold" id="cachedTokens">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">缓存用户</div>
+        <div class="text-sm" style="color: var(--text-muted);">Cached users</div>
       </div>
     </div>
 
     <!-- Tabs -->
     <div class="flex flex-wrap border-b mb-6" style="border-color: var(--border);">
-      <div class="tab active" onclick="showTab('overview')">📈 概览</div>
-      <div class="tab" onclick="showTab('users')">👥 用户</div>
-      <div class="tab" onclick="showTab('donated-tokens')">🎁 Token 池</div>
-      <div class="tab" onclick="showTab('ip-stats')">🌐 IP 统计</div>
-      <div class="tab" onclick="showTab('blacklist')">🚫 黑名单</div>
-      <div class="tab" onclick="showTab('tokens')">🔑 缓存</div>
-      <div class="tab" onclick="showTab('announcement')">📣 公告</div>
-      <div class="tab" onclick="showTab('system')">⚙️ 系统</div>
+      <div class="tab active" onclick="showTab('overview')">📈 Overview</div>
+      <div class="tab" onclick="showTab('users')">👥 Users</div>
+      <div class="tab" onclick="showTab('donated-tokens')">🎁 Token Pool</div>
+      <div class="tab" onclick="showTab('ip-stats')">🌐 IP Stats</div>
+      <div class="tab" onclick="showTab('blacklist')">🚫 Blacklist</div>
+      <div class="tab" onclick="showTab('tokens')">🔑 Cache</div>
+      <div class="tab" onclick="showTab('announcement')">📣 Announcement</div>
+      <div class="tab" onclick="showTab('system')">⚙️ System</div>
     </div>
 
     <!-- Tab Content: Overview -->
     <div id="tab-overview" class="tab-content">
-      <div class="card">
-        <h2 class="text-lg font-semibold mb-4">📊 实时统计</h2>
+        <div class="card">
+        <h2 class="text-lg font-semibold mb-4">📊 Real-time Stats</h2>
         <div class="grid md:grid-cols-3 gap-4">
           <div style="background: var(--bg-input);" class="p-4 rounded-lg">
-            <div class="text-sm" style="color: var(--text-muted);">成功率</div>
+            <div class="text-sm" style="color: var(--text-muted);">Success rate</div>
             <div class="text-2xl font-bold text-green-400" id="successRate">-</div>
           </div>
           <div style="background: var(--bg-input);" class="p-4 rounded-lg">
-            <div class="text-sm" style="color: var(--text-muted);">平均响应时间</div>
+            <div class="text-sm" style="color: var(--text-muted);">Average response time</div>
             <div class="text-2xl font-bold text-yellow-400" id="avgLatency">-</div>
           </div>
           <div style="background: var(--bg-input);" class="p-4 rounded-lg">
-            <div class="text-sm" style="color: var(--text-muted);">活跃连接</div>
+            <div class="text-sm" style="color: var(--text-muted);">Active connections</div>
             <div class="text-2xl font-bold text-blue-400" id="activeConns">-</div>
           </div>
         </div>
@@ -2385,25 +2382,25 @@ def render_admin_page() -> str:
     <div id="tab-users" class="tab-content hidden">
       <div class="card">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">👥 注册用户管理</h2>
+          <h2 class="text-lg font-semibold">👥 Registered User Management</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="usersSearch" placeholder="搜索用户名..." oninput="filterUsers()"
+            <input type="text" id="usersSearch" placeholder="Search username..." oninput="filterUsers()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="usersStatusFilter" onchange="filterUsers()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="">全部状态</option>
-              <option value="false">正常</option>
-              <option value="true">已封禁</option>
+              <option value="">All statuses</option>
+              <option value="false">Active</option>
+              <option value="true">Banned</option>
             </select>
-            <input type="number" id="usersTrustLevel" min="0" placeholder="信任等级" oninput="filterUsers()"
+            <input type="number" id="usersTrustLevel" min="0" placeholder="Trust level" oninput="filterUsers()"
               class="px-3 py-2 rounded-lg text-sm w-28" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="usersPageSize" onchange="filterUsers()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10">10/页</option>
-              <option value="20" selected>20/页</option>
-              <option value="50">50/页</option>
+              <option value="10">10/page</option>
+              <option value="20" selected>20/page</option>
+              <option value="50">50/page</option>
             </select>
-            <button onclick="batchBanUsers()" id="batchBanUsersBtn" class="btn btn-danger text-sm">批量封禁</button>
-            <button onclick="batchUnbanUsers()" id="batchUnbanUsersBtn" class="btn btn-success text-sm">批量解禁</button>
-            <button onclick="refreshUsers()" class="btn btn-primary text-sm">刷新</button>
+            <button onclick="batchBanUsers()" id="batchBanUsersBtn" class="btn btn-danger text-sm">Ban selected</button>
+            <button onclick="batchUnbanUsers()" id="batchUnbanUsersBtn" class="btn btn-success text-sm">Unban selected</button>
+            <button onclick="refreshUsers()" class="btn btn-primary text-sm">Refresh</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -2414,17 +2411,17 @@ def render_admin_page() -> str:
                   <input type="checkbox" id="selectAllUsers" onchange="toggleSelectAllUsers(this.checked)">
                 </th>
                 <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('id')">ID ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('username')">用户名 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('trust_level')">信任等级 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('token_count')">Token 数 ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('username')">Username ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('trust_level')">Trust level ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('token_count')">Token count ↕</th>
                 <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('api_key_count')">API Key ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('is_banned')">状态 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('created_at')">注册时间 ↕</th>
-                <th class="text-left py-3 px-3">操作</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('is_banned')">Status ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortUsers('created_at')">Registration time ↕</th>
+                <th class="text-left py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody id="usersTable">
-              <tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+              <tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2439,46 +2436,46 @@ def render_admin_page() -> str:
     <div id="tab-donated-tokens" class="tab-content hidden">
       <div class="card">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">🎁 添加 Token 池</h2>
+          <h2 class="text-lg font-semibold">🎁 Add Token Pool</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="poolSearch" placeholder="搜索用户名..." oninput="filterPoolTokens()"
+            <input type="text" id="poolSearch" placeholder="Search username..." oninput="filterPoolTokens()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="poolVisibilityFilter" onchange="filterPoolTokens()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="">全部可见性</option>
-              <option value="public">公开</option>
-              <option value="private">私有</option>
+              <option value="">All visibility</option>
+              <option value="public">Public</option>
+              <option value="private">Private</option>
             </select>
             <select id="poolStatusFilter" onchange="filterPoolTokens()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="">全部状态</option>
-              <option value="active">有效</option>
-              <option value="invalid">无效</option>
-              <option value="expired">已过期</option>
+              <option value="">All statuses</option>
+              <option value="active">Valid</option>
+              <option value="invalid">Invalid</option>
+              <option value="expired">Expired</option>
             </select>
             <select id="poolPageSize" onchange="filterPoolTokens()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10">10/页</option>
-              <option value="20" selected>20/页</option>
-              <option value="50">50/页</option>
+              <option value="10">10/page</option>
+              <option value="20" selected>20/page</option>
+              <option value="50">50/page</option>
             </select>
-            <button onclick="batchDeletePoolTokens()" class="btn btn-danger text-sm">批量删除</button>
-            <button onclick="refreshDonatedTokens()" class="btn btn-primary text-sm">刷新</button>
+            <button onclick="batchDeletePoolTokens()" class="btn btn-danger text-sm">Delete selected</button>
+            <button onclick="refreshDonatedTokens()" class="btn btn-primary text-sm">Refresh</button>
           </div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           <div style="background: var(--bg-input);" class="p-3 rounded-lg text-center cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="applyPoolQuickFilter('all')">
             <div class="text-xl font-bold text-green-400" id="poolTotalTokens">-</div>
-            <div class="text-xs" style="color: var(--text-muted);">总 Token</div>
+            <div class="text-xs" style="color: var(--text-muted);">Total tokens</div>
           </div>
           <div style="background: var(--bg-input);" class="p-3 rounded-lg text-center cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="applyPoolQuickFilter('active')">
             <div class="text-xl font-bold text-blue-400" id="poolActiveTokens">-</div>
-            <div class="text-xs" style="color: var(--text-muted);">有效</div>
+            <div class="text-xs" style="color: var(--text-muted);">Valid</div>
           </div>
           <div style="background: var(--bg-input);" class="p-3 rounded-lg text-center cursor-pointer hover:ring-2 hover:ring-indigo-500/50 transition-all" onclick="applyPoolQuickFilter('public')">
             <div class="text-xl font-bold text-purple-400" id="poolPublicTokens">-</div>
-            <div class="text-xs" style="color: var(--text-muted);">公开</div>
+            <div class="text-xs" style="color: var(--text-muted);">Public</div>
           </div>
           <div style="background: var(--bg-input);" class="p-3 rounded-lg text-center">
             <div class="text-xl font-bold text-yellow-400" id="poolAvgSuccessRate">-</div>
-            <div class="text-xs" style="color: var(--text-muted);">平均成功率</div>
+            <div class="text-xs" style="color: var(--text-muted);">Average success rate</div>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -2489,17 +2486,17 @@ def render_admin_page() -> str:
                   <input type="checkbox" id="selectAllPool" onchange="toggleSelectAllPool(this.checked)">
                 </th>
                 <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('id')">ID ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('username')">所有者 ↕</th>
-                <th class="text-left py-3 px-3">可见性</th>
-                <th class="text-left py-3 px-3">状态</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('success_rate')">成功率 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('use_count')">使用次数 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('last_used')">最后使用 ↕</th>
-                <th class="text-left py-3 px-3">操作</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('username')">Owner ↕</th>
+                <th class="text-left py-3 px-3">Visibility</th>
+                <th class="text-left py-3 px-3">Status</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('success_rate')">Success rate ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('use_count')">Usage count ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPoolTokens('last_used')">Last used ↕</th>
+                <th class="text-left py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody id="donatedTokensTable">
-              <tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+              <tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2514,17 +2511,17 @@ def render_admin_page() -> str:
     <div id="tab-ip-stats" class="tab-content hidden">
       <div class="card">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">🌐 IP 请求统计</h2>
+          <h2 class="text-lg font-semibold">🌐 IP Request Stats</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="ipStatsSearch" placeholder="搜索IP..." oninput="filterIpStats()"
+            <input type="text" id="ipStatsSearch" placeholder="Search IP..." oninput="filterIpStats()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="ipStatsPageSize" onchange="filterIpStats()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10">10/页</option>
-              <option value="20" selected>20/页</option>
-              <option value="50">50/页</option>
+              <option value="10">10/page</option>
+              <option value="20" selected>20/page</option>
+              <option value="50">50/page</option>
             </select>
-            <button onclick="batchBanIps()" class="btn btn-danger text-sm">批量封禁</button>
-            <button onclick="refreshIpStats()" class="btn btn-primary text-sm">刷新</button>
+            <button onclick="batchBanIps()" class="btn btn-danger text-sm">Ban selected</button>
+            <button onclick="refreshIpStats()" class="btn btn-primary text-sm">Refresh</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -2534,14 +2531,14 @@ def render_admin_page() -> str:
                 <th class="text-left py-3 px-3">
                   <input type="checkbox" id="selectAllIps" onchange="toggleSelectAllIps(this.checked)">
                 </th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('ip')">IP 地址 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('count')">请求次数 ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('last_seen')">最后访问 ↕</th>
-                <th class="text-left py-3 px-3">操作</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('ip')">IP address ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('count')">Request count ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortIpStats('last_seen')">Last seen ↕</th>
+                <th class="text-left py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody id="ipStatsTable">
-              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2556,19 +2553,19 @@ def render_admin_page() -> str:
     <div id="tab-blacklist" class="tab-content hidden">
       <div class="card">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">🚫 IP 黑名单</h2>
+          <h2 class="text-lg font-semibold">🚫 IP Blacklist</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="blacklistSearch" placeholder="搜索 IP 或原因..." oninput="filterBlacklist()"
+            <input type="text" id="blacklistSearch" placeholder="Search IP or reason..." oninput="filterBlacklist()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="blacklistPageSize" onchange="filterBlacklist()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10">10/页</option>
-              <option value="20" selected>20/页</option>
-              <option value="50">50/页</option>
+              <option value="10">10/page</option>
+              <option value="20" selected>20/page</option>
+              <option value="50">50/page</option>
             </select>
-            <button onclick="refreshBlacklist()" class="btn btn-primary text-sm">刷新</button>
-            <input type="text" id="banIpInput" placeholder="输入 IP 地址"
+            <button onclick="refreshBlacklist()" class="btn btn-primary text-sm">Refresh</button>
+            <input type="text" id="banIpInput" placeholder="Enter IP address"
               class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-            <button onclick="banIp()" class="btn btn-danger text-sm">封禁</button>
+            <button onclick="banIp()" class="btn btn-danger text-sm">Ban</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -2578,20 +2575,20 @@ def render_admin_page() -> str:
                 <th class="text-left py-3 px-3">
                   <input type="checkbox" id="blacklistSelectAll" onchange="toggleSelectAllBlacklist(this.checked)">
                 </th>
-                <th class="text-left py-3 px-3">IP 地址</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortBlacklist('banned_at')">封禁时间 ↕</th>
-                <th class="text-left py-3 px-3">原因</th>
-                <th class="text-left py-3 px-3">操作</th>
+                <th class="text-left py-3 px-3">IP address</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortBlacklist('banned_at')">Banned at ↕</th>
+                <th class="text-left py-3 px-3">Reason</th>
+                <th class="text-left py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody id="blacklistTable">
-              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
             </tbody>
           </table>
         </div>
         <div class="flex items-center justify-between mt-4 pt-4" style="border-top: 1px solid var(--border);">
           <div class="flex items-center gap-2">
-            <button onclick="batchUnbanBlacklist()" class="btn btn-success text-sm" id="batchUnbanBtn" style="display: none;">批量解封 (<span id="selectedBlacklistCount">0</span>)</button>
+            <button onclick="batchUnbanBlacklist()" class="btn btn-success text-sm" id="batchUnbanBtn" style="display: none;">Unban selected (<span id="selectedBlacklistCount">0</span>)</button>
           </div>
           <div id="blacklistPagination" class="flex items-center gap-4" style="display: none;">
             <span id="blacklistInfo" class="text-sm" style="color: var(--text-muted);"></span>
@@ -2603,23 +2600,23 @@ def render_admin_page() -> str:
 
     <!-- Tab Content: Token Management -->
     <div id="tab-tokens" class="tab-content hidden">
-      <div class="card mb-6">
+        <div class="card mb-6">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">🔑 缓存的用户 Token</h2>
+          <h2 class="text-lg font-semibold">🔑 Cached User Tokens</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="tokensSearch" placeholder="搜索 Token..." oninput="filterCachedTokens()"
+            <input type="text" id="tokensSearch" placeholder="Search token..." oninput="filterCachedTokens()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="tokensPageSize" onchange="filterCachedTokens()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10">10/页</option>
-              <option value="20" selected>20/页</option>
-              <option value="50">50/页</option>
+              <option value="10">10/page</option>
+              <option value="20" selected>20/page</option>
+              <option value="50">50/page</option>
             </select>
-            <button onclick="refreshTokenList()" class="btn btn-primary text-sm">刷新</button>
-            <button onclick="batchRemoveTokens()" class="btn btn-danger text-sm">批量移除</button>
+            <button onclick="refreshTokenList()" class="btn btn-primary text-sm">Refresh</button>
+            <button onclick="batchRemoveTokens()" class="btn btn-danger text-sm">Remove selected</button>
           </div>
         </div>
         <p class="text-sm mb-4" style="color: var(--text-muted);">
-          多租户模式下，每个用户的 REFRESH_TOKEN 会被缓存以提升性能。最多缓存 100 个用户。
+          In multi-tenant mode, each user's REFRESH_TOKEN is cached to improve performance. Up to 100 users are cached.
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm data-table">
@@ -2629,13 +2626,13 @@ def render_admin_page() -> str:
                   <input type="checkbox" id="selectAllTokens" onchange="toggleAllTokens(this.checked)" class="rounded">
                 </th>
                 <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortCachedTokens('index')"># ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortCachedTokens('masked_token')">Token (已脱敏) ↕</th>
-                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortCachedTokens('has_access_token')">状态 ↕</th>
-                <th class="text-left py-3 px-3">操作</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortCachedTokens('masked_token')">Token (masked) ↕</th>
+                <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortCachedTokens('has_access_token')">Status ↕</th>
+                <th class="text-left py-3 px-3">Actions</th>
               </tr>
             </thead>
             <tbody id="tokenListTable">
-              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+              <tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2645,15 +2642,15 @@ def render_admin_page() -> str:
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="text-lg font-semibold mb-4">📊 Token 使用统计</h2>
+        <div class="card">
+        <h2 class="text-lg font-semibold mb-4">📊 Token Usage Stats</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div style="background: var(--bg-input);" class="p-4 rounded-lg">
-            <div class="text-sm" style="color: var(--text-muted);">全局 Token 状态</div>
+            <div class="text-sm" style="color: var(--text-muted);">Global Token Status</div>
             <div class="text-xl font-bold mt-1" id="globalTokenStatus">-</div>
           </div>
           <div style="background: var(--bg-input);" class="p-4 rounded-lg">
-            <div class="text-sm" style="color: var(--text-muted);">缓存用户数</div>
+            <div class="text-sm" style="color: var(--text-muted);">Cached users</div>
             <div class="text-xl font-bold mt-1" id="cachedUsersCount">-</div>
           </div>
         </div>
@@ -2662,29 +2659,29 @@ def render_admin_page() -> str:
 
     <!-- Tab Content: Announcement -->
     <div id="tab-announcement" class="tab-content hidden">
-      <div class="card">
+        <div class="card">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-4 toolbar">
-          <h2 class="text-lg font-semibold">📣 站点公告</h2>
+          <h2 class="text-lg font-semibold">📣 Site Announcement</h2>
           <label class="switch">
             <input type="checkbox" id="announcementToggle">
             <span class="slider"></span>
           </label>
         </div>
-        <textarea id="announcementContent" class="w-full h-36 p-3 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);" placeholder="请输入公告内容..."></textarea>
+        <textarea id="announcementContent" class="w-full h-36 p-3 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);" placeholder="Enter announcement content..."></textarea>
         <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
-          <div class="flex flex-wrap items-center gap-4 text-xs" style="color: var(--text-muted);">
-            <span>最近更新：<span id="announcementUpdatedAt">-</span></span>
+            <div class="flex flex-wrap items-center gap-4 text-xs" style="color: var(--text-muted);">
+            <span>Last updated: <span id="announcementUpdatedAt">-</span></span>
             <label class="flex items-center gap-2">
               <input type="checkbox" id="announcementGuestToggle">
-              <span>未登录可见</span>
+              <span>Visible to guests</span>
             </label>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="refreshAnnouncement()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">刷新</button>
-            <button onclick="saveAnnouncement()" class="btn btn-primary">保存</button>
+            <button onclick="refreshAnnouncement()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">Refresh</button>
+            <button onclick="saveAnnouncement()" class="btn btn-primary">Save</button>
           </div>
         </div>
-        <p class="text-xs mt-3" style="color: var(--text-muted);">公告开启后，用户可标记已读或不再提醒；更新内容会重新提醒所有用户。</p>
+        <p class="text-xs mt-3" style="color: var(--text-muted);">When announcements are enabled, users can mark them as read or hide them; updates will notify all users again.</p>
       </div>
     </div>
 
@@ -2692,11 +2689,11 @@ def render_admin_page() -> str:
     <div id="tab-system" class="tab-content hidden">
       <div class="grid md:grid-cols-2 gap-6">
         <div class="card">
-          <h2 class="text-lg font-semibold mb-4">⚙️ 站点控制</h2>
+          <h2 class="text-lg font-semibold mb-4">⚙️ Site Controls</h2>
           <div class="flex items-center justify-between p-4 rounded-lg" style="background: var(--bg-input);">
             <div>
-              <div class="font-medium">站点开关</div>
-              <div class="text-sm" style="color: var(--text-muted);">关闭后所有 API 请求返回 503</div>
+              <div class="font-medium">Site toggle</div>
+              <div class="text-sm" style="color: var(--text-muted);">When disabled, all API requests return 503.</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="siteToggle" onchange="toggleSite(this.checked)">
@@ -2705,8 +2702,8 @@ def render_admin_page() -> str:
           </div>
           <div class="flex items-center justify-between p-4 rounded-lg mt-4" style="background: var(--bg-input);">
             <div>
-              <div class="font-medium">自用模式</div>
-              <div class="text-sm" style="color: var(--text-muted);">禁用公开 Token 池并关闭新用户注册</div>
+              <div class="font-medium">Self-use mode</div>
+              <div class="text-sm" style="color: var(--text-muted);">Disable public token pool and close new user registration.</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="selfUseToggle" onchange="toggleSelfUse(this.checked)">
@@ -2720,77 +2717,77 @@ def render_admin_page() -> str:
           <div class="space-y-3">
             <input id="proxyApiKeyInput" type="password" class="w-full rounded px-3 py-2"
               style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);"
-              placeholder="未加载">
+              placeholder="Not loaded">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="refreshProxyApiKey()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">刷新</button>
-              <button onclick="toggleProxyApiKey()" id="proxyApiKeyToggle" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">显示</button>
-              <button onclick="copyProxyApiKey()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">复制</button>
-              <button onclick="saveProxyApiKey()" class="btn btn-primary">保存</button>
+              <button onclick="refreshProxyApiKey()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">Refresh</button>
+              <button onclick="toggleProxyApiKey()" id="proxyApiKeyToggle" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">Show</button>
+              <button onclick="copyProxyApiKey()" class="btn" style="background: var(--bg-input); border: 1px solid var(--border);">Copy</button>
+              <button onclick="saveProxyApiKey()" class="btn btn-primary">Save</button>
             </div>
-            <p class="text-xs" style="color: var(--text-muted);">保存后立即生效，旧 Key 会失效。</p>
+            <p class="text-xs" style="color: var(--text-muted);">Takes effect immediately after saving; the old key becomes invalid.</p>
           </div>
         </div>
 
         <div class="card">
-          <h2 class="text-lg font-semibold mb-4">💾 数据导入导出</h2>
+          <h2 class="text-lg font-semibold mb-4">💾 Data Import/Export</h2>
           <div class="space-y-4">
             <div class="space-y-2">
-              <div class="text-sm font-medium">导出选择（支持单选/多选）</div>
+              <div class="text-sm font-medium">Export selection (single or multiple)</div>
               <select id="dbExportSelect" multiple size="2" class="w-full rounded px-3 py-2 text-sm"
                 style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-                <option value="users">用户数据库（加载中）</option>
-                <option value="metrics">统计数据库（加载中）</option>
+                <option value="users">User database (loading)</option>
+                <option value="metrics">Metrics database (loading)</option>
               </select>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="selectAllDbOptions('dbExportSelect', true)" class="btn"
-                  style="background: var(--bg-input); border: 1px solid var(--border);">全选</button>
+                  style="background: var(--bg-input); border: 1px solid var(--border);">Select all</button>
                 <button onclick="selectAllDbOptions('dbExportSelect', false)" class="btn"
-                  style="background: var(--bg-input); border: 1px solid var(--border);">清空</button>
-                <button onclick="exportDatabase()" class="btn btn-primary">导出所选（zip）</button>
+                  style="background: var(--bg-input); border: 1px solid var(--border);">Clear</button>
+                <button onclick="exportDatabase()" class="btn btn-primary">Export selected (zip)</button>
               </div>
             </div>
             <div class="space-y-2">
-              <div class="text-sm font-medium">导入（先解析再确认）</div>
+              <div class="text-sm font-medium">Import (parse before confirming)</div>
               <input id="dbImportFile" type="file" accept=".zip,.db" class="w-full rounded px-3 py-2 text-sm"
                 style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="previewDatabaseImport()" class="btn"
-                  style="background: var(--bg-input); border: 1px solid var(--border);">解析文件</button>
-                <button id="dbImportConfirmBtn" onclick="confirmDatabaseImport()" class="btn btn-primary" disabled>确认导入</button>
+                  style="background: var(--bg-input); border: 1px solid var(--border);">Parse file</button>
+                <button id="dbImportConfirmBtn" onclick="confirmDatabaseImport()" class="btn btn-primary" disabled>Confirm import</button>
               </div>
               <select id="dbImportSelect" multiple size="2" class="w-full rounded px-3 py-2 text-sm"
                 style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-                <option disabled>请先解析导出文件</option>
+                <option disabled>Please parse export file first</option>
               </select>
-              <p id="dbImportStatus" class="text-xs" style="color: var(--text-muted);">导入前会校验数据库结构。</p>
+              <p id="dbImportStatus" class="text-xs" style="color: var(--text-muted);">Database structure will be validated before import.</p>
             </div>
-            <p class="text-xs" style="color: var(--text-muted);">导入会覆盖现有数据，建议先导出备份；完成后请重启服务以加载最新数据。</p>
+            <p class="text-xs" style="color: var(--text-muted);">Import will overwrite existing data; it's recommended to export a backup first. Restart the service after completion to load the latest data.</p>
           </div>
         </div>
 
         <div class="card">
-          <h2 class="text-lg font-semibold mb-4">🔧 系统操作</h2>
+          <h2 class="text-lg font-semibold mb-4">🔧 System Operations</h2>
           <div class="space-y-3">
             <button onclick="refreshToken()" class="w-full btn btn-primary flex items-center justify-center gap-2">
-              <span>🔄</span> 刷新 Kiro Token
+              <span>🔄</span> Refresh Kiro Token
             </button>
             <button onclick="clearCache()" class="w-full btn flex items-center justify-center gap-2"
               style="background: var(--bg-input); border: 1px solid var(--border);">
-              <span>🗑️</span> 清除模型缓存
+              <span>🗑️</span> Clear model cache
             </button>
           </div>
         </div>
       </div>
 
-      <div class="card mt-6">
-        <h2 class="text-lg font-semibold mb-4">📋 系统信息</h2>
+        <div class="card mt-6">
+          <h2 class="text-lg font-semibold mb-4">📋 System Information</h2>
         <div class="grid md:grid-cols-2 gap-4 text-sm">
           <div class="flex justify-between p-3 rounded" style="background: var(--bg-input);">
-            <span style="color: var(--text-muted);">版本</span>
+            <span style="color: var(--text-muted);">Version</span>
             <span class="font-mono">{APP_VERSION}</span>
           </div>
           <div class="flex justify-between p-3 rounded" style="background: var(--bg-input);">
-            <span style="color: var(--text-muted);">缓存大小</span>
+            <span style="color: var(--text-muted);">Cache size</span>
             <span class="font-mono" id="cacheSize">-</span>
           </div>
         </div>
@@ -2851,7 +2848,7 @@ def render_admin_page() -> str:
       const isActive = document.getElementById('announcementToggle').checked;
       const allowGuest = document.getElementById('announcementGuestToggle')?.checked;
       if (isActive && !content) {{
-        alert('请填写公告内容');
+        alert('Please enter announcement content');
         return;
       }}
       const fd = new FormData();
@@ -2860,10 +2857,10 @@ def render_admin_page() -> str:
       fd.append('allow_guest', allowGuest ? 'true' : 'false');
       try {{
         await fetchJson('/admin/api/announcement', {{ method: 'POST', body: fd }});
-        alert('保存成功');
+        alert('Saved successfully');
         refreshAnnouncement();
       }} catch (e) {{
-        alert(e.error || '保存失败');
+        alert(e.error || 'Save failed');
       }}
     }}
 
@@ -2881,7 +2878,7 @@ def render_admin_page() -> str:
       if (!input || !btn) return;
       const isHidden = input.type === 'password';
       input.type = isHidden ? 'text' : 'password';
-      btn.textContent = isHidden ? '隐藏' : '显示';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
     }}
 
     async function copyProxyApiKey() {{
@@ -2889,11 +2886,11 @@ def render_admin_page() -> str:
       if (!input || !input.value) return;
       try {{
         await navigator.clipboard.writeText(input.value);
-        alert('已复制');
+        alert('Copied');
       }} catch (e) {{
         input.select();
         document.execCommand('copy');
-        alert('已复制');
+        alert('Copied');
       }}
     }}
 
@@ -2901,17 +2898,17 @@ def render_admin_page() -> str:
       const input = document.getElementById('proxyApiKeyInput');
       const value = input ? input.value.trim() : '';
       if (!value) {{
-        alert('请填写 API Key');
+        alert('Please enter an API key');
         return;
       }}
       const fd = new FormData();
       fd.append('proxy_api_key', value);
       try {{
         await fetchJson('/admin/api/proxy-key', {{ method: 'POST', body: fd }});
-        alert('保存成功');
+        alert('Saved successfully');
         refreshProxyApiKey();
       }} catch (e) {{
-        alert(e.error || '保存失败');
+        alert(e.error || 'Save failed');
       }}
     }}
 
@@ -2938,7 +2935,7 @@ def render_admin_page() -> str:
       items.forEach(item => {{
         const option = document.createElement('option');
         option.value = item.key;
-        const sizeText = item.exists === false ? '不存在' : formatBytes(item.size_bytes);
+        const sizeText = item.exists === false ? 'Not found' : formatBytes(item.size_bytes);
         option.textContent = `${{item.label}}（${{sizeText}}）`;
         option.disabled = item.exists === false;
         option.selected = autoSelectAll && !option.disabled;
@@ -2946,7 +2943,7 @@ def render_admin_page() -> str:
       }});
       if (!items.length) {{
         const option = document.createElement('option');
-        option.textContent = '暂无可选项';
+        option.textContent = 'No options available';
         option.disabled = true;
         select.appendChild(option);
       }}
@@ -2979,7 +2976,7 @@ def render_admin_page() -> str:
       dbImportToken = null;
       setDbSelectOptions('dbImportSelect', [], false);
       const status = document.getElementById('dbImportStatus');
-      if (status) status.textContent = message || '请先解析导出文件。';
+      if (status) status.textContent = message || 'Please parse the export file first.';
       const btn = document.getElementById('dbImportConfirmBtn');
       if (btn) btn.disabled = true;
     }}
@@ -2991,8 +2988,8 @@ def render_admin_page() -> str:
         setDbSelectOptions('dbExportSelect', items, false);
       }} catch (e) {{
         setDbSelectOptions('dbExportSelect', [
-          {{ key: 'users', label: '用户数据库', size_bytes: null, exists: true }},
-          {{ key: 'metrics', label: '统计数据库', size_bytes: null, exists: true }},
+          {{ key: 'users', label: 'User database', size_bytes: null, exists: true }},
+          {{ key: 'metrics', label: 'Metrics database', size_bytes: null, exists: true }},
         ], false);
       }}
     }}
@@ -3000,7 +2997,7 @@ def render_admin_page() -> str:
     function exportDatabase() {{
       const selected = getSelectedDbOptions('dbExportSelect');
       if (!selected.length) {{
-        alert('请选择要导出的数据库');
+        alert('Please select at least one database to export.');
         return;
       }}
       const qs = new URLSearchParams();
@@ -3011,7 +3008,7 @@ def render_admin_page() -> str:
     async function previewDatabaseImport() {{
       const input = document.getElementById('dbImportFile');
       if (!input || !input.files || !input.files.length) {{
-        alert('请选择要导入的文件');
+        alert('Please select a file to import.');
         return;
       }}
       const fd = new FormData();
@@ -3022,46 +3019,46 @@ def render_admin_page() -> str:
         const items = Array.isArray(d.items) ? d.items : [];
         setDbSelectOptions('dbImportSelect', items, true);
         const status = document.getElementById('dbImportStatus');
-        if (status) status.textContent = d.message || '解析完成，请选择需要导入的数据库。';
+        if (status) status.textContent = d.message || 'Parsing complete. Please select the databases to import.';
         const btn = document.getElementById('dbImportConfirmBtn');
         if (btn) btn.disabled = !dbImportToken || items.length === 0;
       }} catch (e) {{
-        resetDbImportState(e.error || '解析失败');
-        alert(e.error || '解析失败');
+        resetDbImportState(e.error || 'Parsing failed.');
+        alert(e.error || 'Parsing failed.');
       }}
     }}
 
     async function confirmDatabaseImport() {{
       const selected = getSelectedDbOptions('dbImportSelect');
       if (!dbImportToken) {{
-        alert('请先解析导入文件');
+        alert('Please parse the import file first.');
         return;
       }}
       if (!selected.length) {{
-        alert('请选择要导入的数据库');
+        alert('Please select at least one database to import.');
         return;
       }}
       const labels = getSelectedDbLabels('dbImportSelect').join('、');
-      if (!confirm(`确定导入：${{labels}} 吗？此操作会覆盖现有数据。`)) return;
+      if (!confirm(`Import ${{labels}}? This operation will overwrite existing data.`)) return;
       const fd = new FormData();
       fd.append('token', dbImportToken);
       fd.append('db_types', selected.join(','));
       try {{
         const d = await fetchJson('/admin/api/db/import/confirm', {{ method: 'POST', body: fd }});
-        alert(d.message || '导入完成');
+        alert(d.message || 'Import completed.');
         const input = document.getElementById('dbImportFile');
         if (input) input.value = '';
-        resetDbImportState('导入完成，请在需要时重新解析文件。');
+        resetDbImportState('Import completed. Re-parse the file again when needed.');
         loadDbInfo();
       }} catch (e) {{
-        alert(e.error || '导入失败');
+        alert(e.error || 'Import failed.');
       }}
     }}
 
     function renderTokenStatus(status) {{
-      if (status === 'active') return '<span class="text-green-400">有效</span>';
-      if (status === 'invalid') return '<span class="text-red-400">无效</span>';
-      if (status === 'expired') return '<span class="text-red-400">已过期</span>';
+      if (status === 'active') return '<span class="text-green-400">Active</span>';
+      if (status === 'invalid') return '<span class="text-red-400">Invalid</span>';
+      if (status === 'expired') return '<span class="text-red-400">Expired</span>';
       return `<span class="text-red-400">${{status || '-'}}</span>`;
     }}
 
@@ -3143,7 +3140,7 @@ def render_admin_page() -> str:
         const selfUseToggle = document.getElementById('selfUseToggle');
         if (selfUseToggle) selfUseToggle.checked = !!d.self_use_enabled;
         // Token status
-        document.getElementById('tokenStatus').innerHTML = d.token_valid ? '<span class="text-green-400">有效</span>' : '<span class="text-yellow-400">未知</span>';
+        document.getElementById('tokenStatus').innerHTML = d.token_valid ? '<span class="text-green-400">Valid</span>' : '<span class="text-yellow-400">Unknown</span>';
         document.getElementById('totalRequests').textContent = d.total_requests || 0;
         document.getElementById('cachedTokens').textContent = d.cached_tokens || 0;
         document.getElementById('successRate').textContent = d.total_requests > 0 ? ((d.success_requests / d.total_requests) * 100).toFixed(1) + '%' : '0%';
@@ -3151,12 +3148,12 @@ def render_admin_page() -> str:
         document.getElementById('activeConns').textContent = d.active_connections || 0;
         document.getElementById('cacheSize').textContent = d.cache_size || 0;
         // Token tab stats
-        document.getElementById('globalTokenStatus').innerHTML = d.token_valid ? '<span class="text-green-400">有效</span>' : '<span class="text-yellow-400">未配置/未知</span>';
+        document.getElementById('globalTokenStatus').innerHTML = d.token_valid ? '<span class="text-green-400">Valid</span>' : '<span class="text-yellow-400">Not configured / unknown</span>';
         document.getElementById('cachedUsersCount').textContent = (d.cached_tokens || 0) + ' / 100';
       }} catch (e) {{ console.error(e); }}
     }}
 
-    // IP Stats 数据和状态
+    // IP stats data and state
     let allIpStats = [];
     let ipStatsCurrentPage = 1;
     let ipStatsSortField = 'count';
@@ -3224,8 +3221,8 @@ def render_admin_page() -> str:
     }}
 
     async function batchBanIps() {{
-      if (selectedIps.size === 0) {{ alert('请先选择要封禁的 IP'); return; }}
-      if (!confirm(`确定要封禁选中的 ${{selectedIps.size}} 个 IP 吗？`)) return;
+      if (selectedIps.size === 0) {{ alert('Please select IPs to block first.'); return; }}
+      if (!confirm(`Block the selected ${{selectedIps.size}} IPs?`)) return;
       for (const ip of selectedIps) {{
         const fd = new FormData();
         fd.append('ip', ip);
@@ -3239,7 +3236,7 @@ def render_admin_page() -> str:
     function renderIpStatsTable(ips) {{
       const tb = document.getElementById('ipStatsTable');
       if (!ips.length) {{
-        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">暂无数据</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">No data</td></tr>';
         return;
       }}
       tb.innerHTML = ips.map(ip => {{
@@ -3253,7 +3250,7 @@ def render_admin_page() -> str:
           <td class="py-3 px-3">${{ip.count}}</td>
           <td class="py-3 px-3">${{lastSeen ? new Date(lastSeen).toLocaleString() : '-'}}</td>
           <td class="py-3 px-3">
-            <button onclick="banIpDirect('${{ip.ip}}')" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">封禁</button>
+            <button onclick="banIpDirect('${{ip.ip}}')" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">Block</button>
           </td>
         </tr>
       `;
@@ -3273,10 +3270,10 @@ def render_admin_page() -> str:
       pagination.style.display = 'flex';
       const start = (ipStatsCurrentPage - 1) * pageSize + 1;
       const end = Math.min(ipStatsCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (ipStatsCurrentPage > 1) html += `<button onclick="goIpStatsPage(${{ipStatsCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (ipStatsCurrentPage > 1) html += `<button onclick="goIpStatsPage(${{ipStatsCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= ipStatsCurrentPage - 1 && i <= ipStatsCurrentPage + 1)) {{
@@ -3286,11 +3283,11 @@ def render_admin_page() -> str:
         }}
       }}
 
-      if (ipStatsCurrentPage < totalPages) html += `<button onclick="goIpStatsPage(${{ipStatsCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (ipStatsCurrentPage < totalPages) html += `<button onclick="goIpStatsPage(${{ipStatsCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
-    // 黑名单数据和状态
+    // Blacklist data and state
     let allBlacklist = [];
     let blacklistCurrentPage = 1;
     let blacklistSortField = 'banned_at';
@@ -3346,7 +3343,7 @@ def render_admin_page() -> str:
     function renderBlacklistTable(blacklist) {{
       const tb = document.getElementById('blacklistTable');
       if (!blacklist.length) {{
-        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">黑名单为空</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">Blacklist is empty</td></tr>';
         document.getElementById('blacklistSelectAll').checked = false;
         return;
       }}
@@ -3362,7 +3359,7 @@ def render_admin_page() -> str:
           <td class="py-3 px-3">${{bannedAt ? new Date(bannedAt).toLocaleString() : '-'}}</td>
           <td class="py-3 px-3">${{reason}}</td>
           <td class="py-3 px-3">
-            <button onclick="unbanIp('${{ip.ip}}')" class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400 hover:bg-green-500/30">解封</button>
+            <button onclick="unbanIp('${{ip.ip}}')" class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400 hover:bg-green-500/30">Unban</button>
           </td>
         </tr>
       `;
@@ -3389,10 +3386,10 @@ def render_admin_page() -> str:
       pagination.style.display = 'flex';
       const start = (blacklistCurrentPage - 1) * pageSize + 1;
       const end = Math.min(blacklistCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (blacklistCurrentPage > 1) html += `<button onclick="goBlacklistPage(${{blacklistCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (blacklistCurrentPage > 1) html += `<button onclick="goBlacklistPage(${{blacklistCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= blacklistCurrentPage - 1 && i <= blacklistCurrentPage + 1)) {{
@@ -3402,7 +3399,7 @@ def render_admin_page() -> str:
         }}
       }}
 
-      if (blacklistCurrentPage < totalPages) html += `<button onclick="goBlacklistPage(${{blacklistCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (blacklistCurrentPage < totalPages) html += `<button onclick="goBlacklistPage(${{blacklistCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
@@ -3445,7 +3442,7 @@ def render_admin_page() -> str:
 
     async function batchUnbanBlacklist() {{
       if (selectedBlacklistIps.size === 0) return;
-      if (!confirm(`确定要解封选中的 ${{selectedBlacklistIps.size}} 个 IP 吗？`)) return;
+      if (!confirm(`Unban the selected ${{selectedBlacklistIps.size}} IPs?`)) return;
 
       const ips = Array.from(selectedBlacklistIps);
       for (const ip of ips) {{
@@ -3461,10 +3458,10 @@ def render_admin_page() -> str:
 
 
     async function banIpDirect(ip) {{
-      if (!confirm('确定要封禁 ' + ip + ' 吗？')) return;
+      if (!confirm('Block IP ' + ip + '?')) return;
       const fd = new FormData();
       fd.append('ip', ip);
-      fd.append('reason', '管理员手动封禁');
+      fd.append('reason', 'Admin manual block');
       await fetch('/admin/api/ban-ip', {{ method: 'POST', body: fd }});
       refreshIpStats();
       refreshBlacklist();
@@ -3473,10 +3470,10 @@ def render_admin_page() -> str:
 
     async function banIp() {{
       const ip = document.getElementById('banIpInput').value.trim();
-      if (!ip) return alert('请输入 IP 地址');
+      if (!ip) return alert('Please enter an IP address.');
       const fd = new FormData();
       fd.append('ip', ip);
-      fd.append('reason', '管理员手动封禁');
+      fd.append('reason', 'Admin manual block');
       await fetch('/admin/api/ban-ip', {{ method: 'POST', body: fd }});
       document.getElementById('banIpInput').value = '';
       refreshBlacklist();
@@ -3484,7 +3481,7 @@ def render_admin_page() -> str:
     }}
 
     async function unbanIp(ip) {{
-      if (!confirm('确定要解封 ' + ip + ' 吗？')) return;
+      if (!confirm('Unban IP ' + ip + '?')) return;
       const fd = new FormData();
       fd.append('ip', ip);
       await fetch('/admin/api/unban-ip', {{ method: 'POST', body: fd }});
@@ -3509,17 +3506,17 @@ def render_admin_page() -> str:
     async function refreshToken() {{
       const r = await fetch('/admin/api/refresh-token', {{ method: 'POST' }});
       const d = await r.json();
-      alert(d.message || (d.success ? '刷新成功' : '刷新失败'));
+      alert(d.message || (d.success ? 'Refresh succeeded.' : 'Refresh failed.'));
       refreshStats();
     }}
 
     async function clearCache() {{
       const r = await fetch('/admin/api/clear-cache', {{ method: 'POST' }});
       const d = await r.json();
-      alert(d.message || (d.success ? '清除成功' : '清除失败'));
+      alert(d.message || (d.success ? 'Cleared successfully.' : 'Clear failed.'));
     }}
 
-    // 缓存 Token 列表数据和状态
+    // Cached token list data and state
     let allCachedTokens = [];
     let tokensCurrentPage = 1;
     let tokensSortField = 'index';
@@ -3612,7 +3609,7 @@ def render_admin_page() -> str:
     function renderTokensTable(tokens) {{
       const tb = document.getElementById('tokenListTable');
       if (!tokens.length) {{
-        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">暂无数据</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5" class="py-6 text-center" style="color: var(--text-muted);">No data</td></tr>';
         return;
       }}
       tb.innerHTML = tokens.map(t => `
@@ -3624,9 +3621,9 @@ def render_admin_page() -> str:
           </td>
           <td class="py-3 px-3">${{t.index}}</td>
           <td class="py-3 px-3 font-mono">${{t.masked_token}}</td>
-          <td class="py-3 px-3">${{t.has_access_token ? '<span class="text-green-400">已认证</span>' : '<span class="text-yellow-400">待认证</span>'}}</td>
+          <td class="py-3 px-3">${{t.has_access_token ? '<span class="text-green-400">Authenticated</span>' : '<span class="text-yellow-400">Pending authentication</span>'}}</td>
           <td class="py-3 px-3">
-            <button onclick="removeToken('${{t.token_id}}')" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">移除</button>
+            <button onclick="removeToken('${{t.token_id}}')" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">Remove</button>
           </td>
         </tr>
       `).join('');
@@ -3646,10 +3643,10 @@ def render_admin_page() -> str:
       pagination.style.display = 'flex';
       const start = (tokensCurrentPage - 1) * pageSize + 1;
       const end = Math.min(tokensCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (tokensCurrentPage > 1) html += `<button onclick="goTokensPage(${{tokensCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (tokensCurrentPage > 1) html += `<button onclick="goTokensPage(${{tokensCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= tokensCurrentPage - 1 && i <= tokensCurrentPage + 1)) {{
@@ -3659,12 +3656,12 @@ def render_admin_page() -> str:
         }}
       }}
 
-      if (tokensCurrentPage < totalPages) html += `<button onclick="goTokensPage(${{tokensCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (tokensCurrentPage < totalPages) html += `<button onclick="goTokensPage(${{tokensCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
     async function removeToken(tokenId) {{
-      if (!confirm('确定要移除此 Token 吗？用户需要重新认证。')) return;
+      if (!confirm('Remove this token? The user will need to re-authenticate.')) return;
       const fd = new FormData();
       fd.append('token_id', tokenId);
       await fetch('/admin/api/remove-token', {{ method: 'POST', body: fd }});
@@ -3674,10 +3671,10 @@ def render_admin_page() -> str:
 
     async function batchRemoveTokens() {{
       if (selectedTokens.size === 0) {{
-        alert('请先选择要移除的 Token');
+        alert('Please select tokens to remove first.');
         return;
       }}
-      if (!confirm(`确定要移除选中的 ${{selectedTokens.size}} 个 Token 吗？相关用户需要重新认证。`)) return;
+      if (!confirm(`Remove the selected ${{selectedTokens.size}} tokens? Affected users will need to re-authenticate.`)) return;
 
       const promises = Array.from(selectedTokens).map(async tokenId => {{
         const fd = new FormData();
@@ -3689,10 +3686,10 @@ def render_admin_page() -> str:
       selectedTokens.clear();
       refreshTokenList();
       refreshStats();
-      alert('批量移除完成');
+      alert('Batch removal completed.');
     }}
 
-    // 用户列表数据和状态
+    // User list data and state
     let allUsers = [];
     let usersCurrentPage = 1;
     let usersSortField = 'id';
@@ -3754,7 +3751,7 @@ def render_admin_page() -> str:
     function renderUsersTable(users) {{
       const tb = document.getElementById('usersTable');
       if (!users.length) {{
-        tb.innerHTML = '<tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">暂无数据</td></tr>';
+        tb.innerHTML = '<tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">No data</td></tr>';
         document.getElementById('selectAllUsers').checked = false;
         return;
       }}
@@ -3770,12 +3767,12 @@ def render_admin_page() -> str:
           <td class="py-3 px-3">Lv.${{u.trust_level}}</td>
           <td class="py-3 px-3">${{u.token_count}}</td>
           <td class="py-3 px-3">${{u.api_key_count}}</td>
-          <td class="py-3 px-3">${{u.is_banned ? '<span class="text-red-400">已封禁</span>' : '<span class="text-green-400">正常</span>'}}</td>
+          <td class="py-3 px-3">${{u.is_banned ? '<span class="text-red-400">Banned</span>' : '<span class="text-green-400">Active</span>'}}</td>
           <td class="py-3 px-3">${{u.created_at ? new Date(u.created_at).toLocaleString() : '-'}}</td>
           <td class="py-3 px-3">
             ${{u.is_banned
-              ? `<button onclick="unbanUser(${{u.id}})" class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400 hover:bg-green-500/30">解封</button>`
-              : `<button onclick="banUser(${{u.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">封禁</button>`
+              ? `<button onclick="unbanUser(${{u.id}})" class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400 hover:bg-green-500/30">Unban</button>`
+              : `<button onclick="banUser(${{u.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">Ban</button>`
             }}
           </td>
         </tr>
@@ -3798,10 +3795,10 @@ def render_admin_page() -> str:
       pagination.style.display = 'flex';
       const start = (usersCurrentPage - 1) * pageSize + 1;
       const end = Math.min(usersCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} users`;
 
       let html = '';
-      if (usersCurrentPage > 1) html += `<button onclick="goUsersPage(${{usersCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (usersCurrentPage > 1) html += `<button onclick="goUsersPage(${{usersCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= usersCurrentPage - 1 && i <= usersCurrentPage + 1)) {{
@@ -3811,12 +3808,12 @@ def render_admin_page() -> str:
         }}
       }}
 
-      if (usersCurrentPage < totalPages) html += `<button onclick="goUsersPage(${{usersCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (usersCurrentPage < totalPages) html += `<button onclick="goUsersPage(${{usersCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
     async function banUser(userId) {{
-      if (!confirm('确定要封禁此用户吗？')) return;
+      if (!confirm('Ban this user?')) return;
       const fd = new FormData();
       fd.append('user_id', userId);
       await fetch('/admin/api/users/ban', {{ method: 'POST', body: fd }});
@@ -3824,7 +3821,7 @@ def render_admin_page() -> str:
     }}
 
     async function unbanUser(userId) {{
-      if (!confirm('确定要解封此用户吗？')) return;
+      if (!confirm('Unban this user?')) return;
       const fd = new FormData();
       fd.append('user_id', userId);
       await fetch('/admin/api/users/unban', {{ method: 'POST', body: fd }});
@@ -3860,10 +3857,10 @@ def render_admin_page() -> str:
 
     async function batchBanUsers() {{
       if (selectedUsers.size === 0) {{
-        alert('请先选择要封禁的用户');
+        alert('Please select users to ban first.');
         return;
       }}
-      if (!confirm(`确定要封禁选中的 ${{selectedUsers.size}} 个用户吗？`)) return;
+      if (!confirm(`Ban the selected ${{selectedUsers.size}} users?`)) return;
       const promises = Array.from(selectedUsers).map(userId => {{
         const fd = new FormData();
         fd.append('user_id', userId);
@@ -3876,10 +3873,10 @@ def render_admin_page() -> str:
 
     async function batchUnbanUsers() {{
       if (selectedUsers.size === 0) {{
-        alert('请先选择要解封的用户');
+        alert('Please select users to unban first.');
         return;
       }}
-      if (!confirm(`确定要解封选中的 ${{selectedUsers.size}} 个用户吗？`)) return;
+      if (!confirm(`Unban the selected ${{selectedUsers.size}} users?`)) return;
       const promises = Array.from(selectedUsers).map(userId => {{
         const fd = new FormData();
         fd.append('user_id', userId);
@@ -3890,7 +3887,7 @@ def render_admin_page() -> str:
       refreshUsers();
     }}
 
-    // 添加 Token 池数据和状态
+    // Donated token pool data and state
     let allPoolTokens = [];
     let poolCurrentPage = 1;
     let poolSortField = 'id';
@@ -3991,8 +3988,8 @@ def render_admin_page() -> str:
     }}
 
     async function batchDeletePoolTokens() {{
-      if (selectedPoolTokens.size === 0) {{ alert('请先选择要删除的 Token'); return; }}
-      if (!confirm(`确定要删除选中的 ${{selectedPoolTokens.size}} 个 Token 吗？`)) return;
+      if (selectedPoolTokens.size === 0) {{ alert('Please select tokens to delete first.'); return; }}
+      if (!confirm(`Delete the selected ${{selectedPoolTokens.size}} tokens?`)) return;
       for (const id of selectedPoolTokens) {{
         const fd = new FormData();
         fd.append('token_id', id);
@@ -4005,11 +4002,11 @@ def render_admin_page() -> str:
     function renderPoolTable(tokens) {{
       const tb = document.getElementById('donatedTokensTable');
       if (!tokens.length) {{
-        tb.innerHTML = '<tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">暂无添加 Token</td></tr>';
+        tb.innerHTML = '<tr><td colspan="9" class="py-6 text-center" style="color: var(--text-muted);">No donated tokens</td></tr>';
         return;
       }}
       tb.innerHTML = tokens.map(t => {{
-        const username = escapeHtml(t.username || '未知');
+        const username = escapeHtml(t.username || 'Unknown');
         return `
         <tr class="table-row">
           <td class="py-3 px-3">
@@ -4017,14 +4014,14 @@ def render_admin_page() -> str:
           </td>
           <td class="py-3 px-3">#${{t.id}}</td>
           <td class="py-3 px-3">${{username}}</td>
-          <td class="py-3 px-3">${{t.visibility === 'public' ? '<span class="text-green-400">公开</span>' : '<span class="text-blue-400">私有</span>'}}</td>
+          <td class="py-3 px-3">${{t.visibility === 'public' ? '<span class="text-green-400">Public</span>' : '<span class="text-blue-400">Private</span>'}}</td>
           <td class="py-3 px-3">${{renderTokenStatus(t.status)}}</td>
           <td class="py-3 px-3">${{formatSuccessRate(t.success_rate, 1)}}</td>
           <td class="py-3 px-3">${{t.use_count}}</td>
           <td class="py-3 px-3">${{t.last_used ? new Date(t.last_used).toLocaleString() : '-'}}</td>
           <td class="py-3 px-3">
-            <button onclick="toggleTokenVisibility(${{t.id}}, '${{t.visibility === 'public' ? 'private' : 'public'}}')" class="text-xs px-2 py-1 rounded bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500/30 mr-1">切换</button>
-            <button onclick="deleteDonatedToken(${{t.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">删除</button>
+            <button onclick="toggleTokenVisibility(${{t.id}}, '${{t.visibility === 'public' ? 'private' : 'public'}}')" class="text-xs px-2 py-1 rounded bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500/30 mr-1">Toggle</button>
+            <button onclick="deleteDonatedToken(${{t.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">Delete</button>
           </td>
         </tr>
       `;
@@ -4044,10 +4041,10 @@ def render_admin_page() -> str:
       pagination.style.display = 'flex';
       const start = (poolCurrentPage - 1) * pageSize + 1;
       const end = Math.min(poolCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} tokens`;
 
       let html = '';
-      if (poolCurrentPage > 1) html += `<button onclick="goPoolPage(${{poolCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (poolCurrentPage > 1) html += `<button onclick="goPoolPage(${{poolCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= poolCurrentPage - 1 && i <= poolCurrentPage + 1)) {{
@@ -4057,7 +4054,7 @@ def render_admin_page() -> str:
         }}
       }}
 
-      if (poolCurrentPage < totalPages) html += `<button onclick="goPoolPage(${{poolCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (poolCurrentPage < totalPages) html += `<button onclick="goPoolPage(${{poolCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
@@ -4070,7 +4067,7 @@ def render_admin_page() -> str:
     }}
 
     async function deleteDonatedToken(tokenId) {{
-      if (!confirm('确定要删除此 Token 吗？')) return;
+      if (!confirm('Delete this token?')) return;
       const fd = new FormData();
       fd.append('token_id', tokenId);
       await fetch('/admin/api/donated-tokens/delete', {{ method: 'POST', body: fd }});
@@ -4081,11 +4078,11 @@ def render_admin_page() -> str:
     refreshAnnouncement();
     refreshProxyApiKey();
     loadDbInfo();
-    resetDbImportState('请先上传并解析导出文件。');
+    resetDbImportState('Please upload and parse an export file first.');
     const dbImportFile = document.getElementById('dbImportFile');
     if (dbImportFile) {{
       dbImportFile.addEventListener('change', () => {{
-        resetDbImportState('已选择新文件，请先解析。');
+        resetDbImportState('New file selected. Please parse it first.');
       }});
     }}
     setInterval(refreshStats, 10000);
@@ -4117,7 +4114,7 @@ def render_user_page(user) -> str:
     self_use_enabled = metrics.is_self_use_enabled()
     body_self_use_attr = "true" if self_use_enabled else "false"
 
-    display_name_raw = user.username or "用户"
+    display_name_raw = user.username or "User"
     display_name = html.escape(display_name_raw)
     avatar_initial = html.escape(display_name_raw[0].upper() if display_name_raw else "👤")
     avatar_url = (user.avatar_url or "").strip()
@@ -4132,15 +4129,15 @@ def render_user_page(user) -> str:
 
     # Determine user info display based on login provider
     if user.github_id:
-        user_info = '<span class="text-sm px-2 py-1 rounded bg-gray-700 text-white">GitHub 用户</span>'
+        user_info = '<span class="text-sm px-2 py-1 rounded bg-gray-700 text-white">GitHub user</span>'
     elif user.linuxdo_id:
-        user_info = f'<span style="color: var(--text-muted);">信任等级: Lv.{user.trust_level}</span>'
+        user_info = f'<span style="color: var(--text-muted);">Trust level: Lv.{user.trust_level}</span>'
     else:
         user_info = ''
     user_info_html = f'<div class="mt-1">{user_info}</div>' if user_info else ''
 
     page_template = '''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>__COMMON_HEAD__</head>
 <body data-self-use="__BODY_SELF_USE_ATTR__">
   __COMMON_NAV__
@@ -4150,29 +4147,29 @@ def render_user_page(user) -> str:
         __AVATAR_HTML__
         <div class="flex-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-2xl font-bold">你好，__DISPLAY_NAME__</h1>
+            <h1 class="text-2xl font-bold">Hello, __DISPLAY_NAME__</h1>
           </div>
-          <p id="greetingText" class="text-sm" style="color: var(--text-muted);">欢迎回来，今天想先做什么？</p>
+          <p id="greetingText" class="text-sm" style="color: var(--text-muted);">Welcome back, what would you like to do today?</p>
           __USER_INFO_HTML__
           <div class="flex flex-wrap gap-2 mt-3">
-            <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">+ 添加 Token</button>
-            <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">生成 API Key</button>
-            <a href="/playground" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">去测试</a>
+            <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">+ Add token</button>
+            <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Generate API key</button>
+            <a href="/playground" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Open playground</a>
           </div>
         </div>
         <div class="sm:ml-auto">
-          <a href="/oauth2/logout" class="btn-primary">退出登录</a>
+          <a href="/oauth2/logout" class="btn-primary">Log out</a>
         </div>
       </div>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
       <div class="card text-center">
         <div class="text-3xl font-bold text-indigo-400" id="tokenCount">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">我的 Token</div>
+        <div class="text-sm" style="color: var(--text-muted);">My tokens</div>
       </div>
       <div class="card text-center public-only">
         <div class="text-3xl font-bold text-green-400" id="publicTokenCount">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">公开 Token</div>
+        <div class="text-sm" style="color: var(--text-muted);">Public tokens</div>
       </div>
       <div class="card text-center">
         <div class="text-3xl font-bold text-amber-400" id="apiKeyCount">-</div>
@@ -4180,19 +4177,19 @@ def render_user_page(user) -> str:
       </div>
       <div class="card text-center">
         <div class="text-3xl font-bold text-purple-400" id="requestCount">-</div>
-        <div class="text-sm" style="color: var(--text-muted);">总请求</div>
+        <div class="text-sm" style="color: var(--text-muted);">Total requests</div>
       </div>
     </div>
     <div id="userGuide" class="card mb-6">
       <div class="flex items-start gap-3">
         <div class="text-2xl">🧭</div>
         <div>
-          <h2 id="guideTitle" class="font-bold">欢迎使用 KiroGate</h2>
-          <p id="guideText" class="text-sm mt-1" style="color: var(--text-muted);">两步即可开始调用：先添加 Token，再生成 API Key。</p>
+          <h2 id="guideTitle" class="font-bold">Welcome to KiroGate</h2>
+          <p id="guideText" class="text-sm mt-1" style="color: var(--text-muted);">Get started in two steps: add a token, then generate an API key.</p>
           <div id="guideActions" class="flex flex-wrap gap-2 mt-3">
-            <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">添加 Token</button>
-            <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">生成 API Key</button>
-            <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">查看文档</a>
+            <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">Add token</button>
+            <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Generate API key</button>
+            <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">View docs</a>
           </div>
         </div>
       </div>
@@ -4201,78 +4198,78 @@ def render_user_page(user) -> str:
       <div class="flex items-start gap-3">
         <div class="text-2xl">🔒</div>
         <div>
-          <h2 class="font-bold">已启用自用模式</h2>
-          <p class="text-sm mt-1" style="color: var(--text-muted);">公开 Token 池与公开贡献已禁用，新用户注册已关闭。</p>
+          <h2 class="font-bold">Self-use mode enabled</h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">Public token pool and contributions are disabled; new registrations are closed.</p>
         </div>
       </div>
     </div>
     <div class="flex gap-2 mb-4 border-b" style="border-color: var(--border);">
-      <button class="tab px-4 py-2 font-medium" onclick="showTab('tokens')" id="tab-tokens">🔑 Token 管理</button>
+      <button class="tab px-4 py-2 font-medium" onclick="showTab('tokens')" id="tab-tokens">🔑 Token management</button>
       <button class="tab px-4 py-2 font-medium" onclick="showTab('keys')" id="tab-keys">🗝️ API Keys</button>
     </div>
     <div id="panel-tokens" class="tab-panel">
       <div class="card">
-        <!-- 可折叠的获取 Token 说明 -->
+        <!-- Collapsible token instructions -->
         <details class="mb-6 rounded-lg" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(34, 211, 238, 0.08)); border: 1px solid var(--primary);">
           <summary class="p-4 cursor-pointer font-bold flex items-center gap-2 select-none">
-            <span>💡</span> 如何获取 Refresh Token
+            <span>💡</span> How to get a refresh token
             <svg class="w-4 h-4 ml-auto transition-transform details-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="px-4 pb-4">
             <ol class="text-sm space-y-2" style="color: var(--text-muted);">
-              <li><span class="font-medium" style="color: var(--text);">1.</span> 打开 <a href="https://app.kiro.dev/account/usage" target="_blank" class="text-indigo-400 hover:underline">https://app.kiro.dev/account/usage</a> 并登录</li>
-              <li><span class="font-medium" style="color: var(--text);">2.</span> 按 <kbd class="px-1.5 py-0.5 rounded text-xs" style="background: var(--bg-input); border: 1px solid var(--border);">F12</kbd> 打开开发者工具</li>
-              <li><span class="font-medium" style="color: var(--text);">3.</span> 点击 <strong>应用/Application</strong> 标签页</li>
-              <li><span class="font-medium" style="color: var(--text);">4.</span> 左侧展开 <strong>存储/Storage</strong> → <strong>Cookie</strong></li>
-              <li><span class="font-medium" style="color: var(--text);">5.</span> 选择 <code class="px-1 rounded" style="background: var(--bg-input);">https://app.kiro.dev</code></li>
-              <li><span class="font-medium" style="color: var(--text);">6.</span> 找到名称为 <code class="px-1 rounded text-green-400" style="background: var(--bg-input);">RefreshToken</code> 的条目，复制其 <strong>值/Value</strong></li>
+              <li><span class="font-medium" style="color: var(--text);">1.</span> Open <a href="https://app.kiro.dev/account/usage" target="_blank" class="text-indigo-400 hover:underline">https://app.kiro.dev/account/usage</a> and sign in.</li>
+              <li><span class="font-medium" style="color: var(--text);">2.</span> Press <kbd class="px-1.5 py-0.5 rounded text-xs" style="background: var(--bg-input); border: 1px solid var(--border);">F12</kbd> to open Developer Tools.</li>
+              <li><span class="font-medium" style="color: var(--text);">3.</span> Click the <strong>Application</strong> tab.</li>
+              <li><span class="font-medium" style="color: var(--text);">4.</span> In the left sidebar, expand <strong>Storage</strong> → <strong>Cookies</strong>.</li>
+              <li><span class="font-medium" style="color: var(--text);">5.</span> Select <code class="px-1 rounded" style="background: var(--bg-input);">https://app.kiro.dev</code>.</li>
+              <li><span class="font-medium" style="color: var(--text);">6.</span> Find the entry named <code class="px-1 rounded text-green-400" style="background: var(--bg-input);">RefreshToken</code> and copy its <strong>Value</strong>.</li>
             </ol>
           </div>
         </details>
 
-        <!-- 子标签切换：我的 Token / 公开 Token -->
+        <!-- Sub-tabs: My tokens / Public token pool -->
         <div class="flex gap-1 mb-4 p-1 rounded-lg" style="background: var(--bg-input);">
-          <button onclick="showTokenSubTab('mine')" id="subtab-mine" class="subtab flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all">🔐 我的 Token</button>
-          <button onclick="showTokenSubTab('public')" id="subtab-public" class="subtab flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all public-only">🌐 公开 Token 池</button>
+          <button onclick="showTokenSubTab('mine')" id="subtab-mine" class="subtab flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all">🔐 My tokens</button>
+          <button onclick="showTokenSubTab('public')" id="subtab-public" class="subtab flex-1 px-4 py-2 rounded-md text-sm font-medium transition-all public-only">🌐 Public token pool</button>
         </div>
 
-        <!-- 我的 Token 面板 -->
+        <!-- My tokens panel -->
         <div id="subtab-panel-mine">
           <div class="flex flex-wrap items-center gap-3 mb-3 toolbar">
-            <h2 class="text-lg font-bold">我的 Token</h2>
+            <h2 class="text-lg font-bold">My tokens</h2>
             <div class="flex-1 flex items-center gap-2 flex-wrap">
-              <input type="text" id="tokensSearch" placeholder="搜索 ID 或状态..." oninput="filterTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); min-width: 160px;">
+              <input type="text" id="tokensSearch" placeholder="Search by ID or status..." oninput="filterTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); min-width: 160px;">
               <select id="tokenVisibilityFilter" onchange="filterTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);">
-                <option value="">全部可见性</option>
-                <option value="public" class="public-only">公开</option>
-                <option value="private">私有</option>
+                <option value="">All visibility</option>
+                <option value="public" class="public-only">Public</option>
+                <option value="private">Private</option>
               </select>
               <select id="tokenStatusFilter" onchange="filterTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);">
-                <option value="">全部状态</option>
-                <option value="active">有效</option>
-                <option value="invalid">无效</option>
-                <option value="expired">已过期</option>
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="invalid">Invalid</option>
+                <option value="expired">Expired</option>
               </select>
               <select id="tokensPageSize" onchange="filterTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);">
-                <option value="10">10 条/页</option>
-                <option value="20">20 条/页</option>
-                <option value="50">50 条/页</option>
+                <option value="10">10 / page</option>
+                <option value="20">20 / page</option>
+                <option value="50">50 / page</option>
               </select>
-              <button onclick="refreshTokens()" class="btn btn-primary text-sm px-3 py-1.5 rounded-lg" style="background: var(--primary); color: white;">刷新</button>
-              <button onclick="batchDeleteTokens()" id="batchDeleteTokensBtn" class="btn btn-danger text-sm px-3 py-1.5 rounded-lg" style="background: #ef4444; color: white; display: none;">批量删除</button>
+              <button onclick="refreshTokens()" class="btn btn-primary text-sm px-3 py-1.5 rounded-lg" style="background: var(--primary); color: white;">Refresh</button>
+              <button onclick="batchDeleteTokens()" id="batchDeleteTokensBtn" class="btn btn-danger text-sm px-3 py-1.5 rounded-lg" style="background: #ef4444; color: white; display: none;">Delete selected</button>
             </div>
-            <button onclick="showDonateModal()" class="btn-primary">+ 添加 Token</button>
+            <button onclick="showDonateModal()" class="btn-primary">+ Add token</button>
           </div>
           <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
-            <span style="color: var(--text-muted);">可见性</span>
-            <button type="button" class="filter-chip" data-group="visibility" data-value="" onclick="setTokenVisibility('')">全部</button>
-            <button type="button" class="filter-chip public-only" data-group="visibility" data-value="public" onclick="setTokenVisibility('public')">公开</button>
-            <button type="button" class="filter-chip" data-group="visibility" data-value="private" onclick="setTokenVisibility('private')">私有</button>
-            <span class="ml-2" style="color: var(--text-muted);">状态</span>
-            <button type="button" class="filter-chip" data-group="status" data-value="" onclick="setTokenStatus('')">全部</button>
-            <button type="button" class="filter-chip" data-group="status" data-value="active" onclick="setTokenStatus('active')">有效</button>
-            <button type="button" class="filter-chip" data-group="status" data-value="invalid" onclick="setTokenStatus('invalid')">无效</button>
-            <button type="button" class="filter-chip" data-group="status" data-value="expired" onclick="setTokenStatus('expired')">已过期</button>
+            <span style="color: var(--text-muted);">Visibility</span>
+            <button type="button" class="filter-chip" data-group="visibility" data-value="" onclick="setTokenVisibility('')">All</button>
+            <button type="button" class="filter-chip public-only" data-group="visibility" data-value="public" onclick="setTokenVisibility('public')">Public</button>
+            <button type="button" class="filter-chip" data-group="visibility" data-value="private" onclick="setTokenVisibility('private')">Private</button>
+            <span class="ml-2" style="color: var(--text-muted);">Status</span>
+            <button type="button" class="filter-chip" data-group="status" data-value="" onclick="setTokenStatus('')">All</button>
+            <button type="button" class="filter-chip" data-group="status" data-value="active" onclick="setTokenStatus('active')">Active</button>
+            <button type="button" class="filter-chip" data-group="status" data-value="invalid" onclick="setTokenStatus('invalid')">Invalid</button>
+            <button type="button" class="filter-chip" data-group="status" data-value="expired" onclick="setTokenStatus('expired')">Expired</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm data-table">
@@ -4282,15 +4279,15 @@ def render_user_page(user) -> str:
                     <input type="checkbox" id="selectAllTokens" onchange="toggleAllTokens(this.checked)" class="cursor-pointer">
                   </th>
                   <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('id')">ID ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('visibility')">可见性 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('status')">状态 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('success_rate')">成功率 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('last_used')">最后使用 ↕</th>
-                  <th class="text-left py-3 px-3">操作</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('visibility')">Visibility ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('status')">Status ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('success_rate')">Success rate ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortTokens('last_used')">Last used ↕</th>
+                  <th class="text-left py-3 px-3">Actions</th>
                 </tr>
               </thead>
               <tbody id="tokenTable">
-                <tr><td colspan="7" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+                <tr><td colspan="7" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -4300,22 +4297,22 @@ def render_user_page(user) -> str:
           </div>
         </div>
 
-        <!-- 公开 Token 池面板 -->
+        <!-- Public token pool panel -->
         <div id="subtab-panel-public" class="public-only" style="display: none;">
           <div class="flex flex-wrap items-center gap-3 mb-4 toolbar">
-            <h2 class="text-lg font-bold">公开 Token 池</h2>
+            <h2 class="text-lg font-bold">Public token pool</h2>
             <div class="flex-1 flex items-center gap-2 flex-wrap">
-              <input type="text" id="publicTokenSearch" placeholder="搜索贡献者..." oninput="filterPublicTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); min-width: 140px;">
+              <input type="text" id="publicTokenSearch" placeholder="Search contributors..." oninput="filterPublicTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); min-width: 140px;">
               <select id="publicTokenPageSize" onchange="filterPublicTokens()" class="px-3 py-1.5 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);">
-                <option value="10">10 条/页</option>
-                <option value="20" selected>20 条/页</option>
-                <option value="50">50 条/页</option>
+                <option value="10">10 / page</option>
+                <option value="20" selected>20 / page</option>
+                <option value="50">50 / page</option>
               </select>
-              <button onclick="loadPublicTokens()" class="btn btn-primary text-sm px-3 py-1.5 rounded-lg" style="background: var(--primary); color: white;">刷新</button>
+              <button onclick="loadPublicTokens()" class="btn btn-primary text-sm px-3 py-1.5 rounded-lg" style="background: var(--primary); color: white;">Refresh</button>
             </div>
             <div class="flex items-center gap-4 text-sm">
-              <span style="color: var(--text-muted);">共 <strong id="publicPoolCount" class="text-green-400">-</strong> 个</span>
-              <span style="color: var(--text-muted);">平均成功率 <strong id="publicPoolAvgRate" class="text-indigo-400">-</strong></span>
+              <span style="color: var(--text-muted);">Total <strong id="publicPoolCount" class="text-green-400">-</strong></span>
+              <span style="color: var(--text-muted);">Average success rate <strong id="publicPoolAvgRate" class="text-indigo-400">-</strong></span>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -4323,15 +4320,15 @@ def render_user_page(user) -> str:
               <thead>
                 <tr style="color: var(--text-muted); border-bottom: 1px solid var(--border);">
                   <th class="text-left py-3 px-3">#</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('username')">贡献者 ↕</th>
-                  <th class="text-left py-3 px-3">状态</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('success_rate')">成功率 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('use_count')">使用次数 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('last_used')">最后使用 ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('username')">Contributor ↕</th>
+                  <th class="text-left py-3 px-3">Status</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('success_rate')">Success rate ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('use_count')">Usage count ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortPublicTokens('last_used')">Last used ↕</th>
                 </tr>
               </thead>
               <tbody id="publicTokenTable">
-                <tr><td colspan="6" class="py-6 text-center" style="color: var(--text-muted);">加载中...</td></tr>
+                <tr><td colspan="6" class="py-6 text-center" style="color: var(--text-muted);">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -4340,7 +4337,7 @@ def render_user_page(user) -> str:
             <div id="publicTokenPages" class="flex gap-1"></div>
           </div>
           <p class="mt-4 text-sm public-only" style="color: var(--text-muted);">
-            💡 公开 Token 池由社区成员自愿贡献，供所有用户共享使用。您也可以切换到"我的 Token"添加您的 Token。
+            💡 The public token pool is contributed by community members and shared by all users. You can also switch to "My tokens" to add your own tokens.
           </p>
         </div>
       </div>
@@ -4348,29 +4345,29 @@ def render_user_page(user) -> str:
     <div id="panel-keys" class="tab-panel" style="display: none;">
       <div class="card">
         <div class="flex flex-wrap justify-between items-center gap-4 mb-3 toolbar">
-          <h2 class="text-lg font-bold">我的 API Keys</h2>
+          <h2 class="text-lg font-bold">My API keys</h2>
           <div class="flex items-center gap-2">
-            <input type="text" id="keysSearch" placeholder="搜索 Key 或名称..." oninput="filterKeys()"
+            <input type="text" id="keysSearch" placeholder="Search key or name..." oninput="filterKeys()"
               class="px-3 py-2 rounded-lg text-sm w-40" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
             <select id="keysActiveFilter" onchange="filterKeys()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="">全部状态</option>
-              <option value="true">启用</option>
-              <option value="false">停用</option>
+              <option value="">All statuses</option>
+              <option value="true">Enabled</option>
+              <option value="false">Disabled</option>
             </select>
             <select id="keysPageSize" onchange="filterKeys()" class="px-3 py-2 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
-              <option value="10" selected>10/页</option>
-              <option value="20">20/页</option>
-              <option value="50">50/页</option>
+              <option value="10" selected>10 / page</option>
+              <option value="20">20 / page</option>
+              <option value="50">50 / page</option>
             </select>
-            <button onclick="refreshKeys()" class="btn btn-primary text-sm">刷新</button>
-            <button onclick="generateKey()" class="btn-primary text-sm">+ 生成新 Key</button>
+            <button onclick="refreshKeys()" class="btn btn-primary text-sm">Refresh</button>
+            <button onclick="generateKey()" class="btn-primary text-sm">+ Generate new key</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
-          <span style="color: var(--text-muted);">状态</span>
-          <button type="button" class="filter-chip" data-group="keys-active" data-value="" onclick="setKeysActive('')">全部</button>
-          <button type="button" class="filter-chip" data-group="keys-active" data-value="true" onclick="setKeysActive('true')">启用</button>
-          <button type="button" class="filter-chip" data-group="keys-active" data-value="false" onclick="setKeysActive('false')">停用</button>
+          <span style="color: var(--text-muted);">Status</span>
+          <button type="button" class="filter-chip" data-group="keys-active" data-value="" onclick="setKeysActive('')">All</button>
+          <button type="button" class="filter-chip" data-group="keys-active" data-value="true" onclick="setKeysActive('true')">Enabled</button>
+          <button type="button" class="filter-chip" data-group="keys-active" data-value="false" onclick="setKeysActive('false')">Disabled</button>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm data-table">
@@ -4380,12 +4377,12 @@ def render_user_page(user) -> str:
                     <input type="checkbox" id="selectAllKeys" onchange="toggleSelectAllKeys()" style="cursor: pointer;">
                   </th>
                   <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('key_prefix')">Key ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('name')">名称 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('is_active')">状态 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('request_count')">请求数 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('last_used')">最后使用 ↕</th>
-                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('created_at')">创建时间 ↕</th>
-                  <th class="text-left py-3 px-3">操作</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('name')">Name ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('is_active')">Status ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('request_count')">Requests ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('last_used')">Last used ↕</th>
+                  <th class="text-left py-3 px-3 cursor-pointer hover:text-indigo-400" onclick="sortKeys('created_at')">Created at ↕</th>
+                  <th class="text-left py-3 px-3">Actions</th>
                 </tr>
             </thead>
             <tbody id="keyTable"></tbody>
@@ -4393,9 +4390,9 @@ def render_user_page(user) -> str:
         </div>
         <div class="flex items-center justify-between mt-4 pt-4" style="border-top: 1px solid var(--border);">
           <div class="flex items-center gap-2">
-            <button onclick="batchSetKeysActive(true)" class="text-xs px-3 py-1.5 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30" id="batchEnableKeysBtn" style="display: none;">批量启用</button>
-            <button onclick="batchSetKeysActive(false)" class="text-xs px-3 py-1.5 rounded bg-amber-500/20 text-amber-400 hover:bg-amber-500/30" id="batchDisableKeysBtn" style="display: none;">批量停用</button>
-            <button onclick="batchDeleteKeys()" class="text-xs px-3 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30" id="batchDeleteKeysBtn" style="display: none;">批量删除</button>
+            <button onclick="batchSetKeysActive(true)" class="text-xs px-3 py-1.5 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30" id="batchEnableKeysBtn" style="display: none;">Enable selected</button>
+            <button onclick="batchSetKeysActive(false)" class="text-xs px-3 py-1.5 rounded bg-amber-500/20 text-amber-400 hover:bg-amber-500/30" id="batchDisableKeysBtn" style="display: none;">Disable selected</button>
+            <button onclick="batchDeleteKeys()" class="text-xs px-3 py-1.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30" id="batchDeleteKeysBtn" style="display: none;">Delete selected</button>
             <span id="selectedKeysCount" class="text-sm" style="color: var(--text-muted); display: none;"></span>
           </div>
           <div id="keysPagination" style="display: none;">
@@ -4403,51 +4400,51 @@ def render_user_page(user) -> str:
             <div id="keysPages" class="inline-flex gap-1"></div>
           </div>
         </div>
-        <p class="mt-4 text-sm" style="color: var(--text-muted);">
-          💡 API Key 仅在创建时显示一次，请妥善保存。使用方式: <code class="bg-black/20 px-1 rounded">Authorization: Bearer sk-xxx</code><br>
-          ⚠️ 每个账户最多可创建 <strong>10</strong> 个 API Key
+          <p class="mt-4 text-sm" style="color: var(--text-muted);">
+          💡 API keys are shown only once when created. Please store them safely. Usage: <code class="bg-black/20 px-1 rounded">Authorization: Bearer sk-xxx</code><br>
+          ⚠️ Each account can create at most <strong>10</strong> API keys
         </p>
       </div>
     </div>
   </main>
   <div id="donateModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style="display: none;">
     <div class="card w-full max-w-md mx-4">
-      <h3 class="text-lg font-bold mb-4">🎁 批量添加 Refresh Token</h3>
+      <h3 class="text-lg font-bold mb-4">🎁 Bulk add refresh tokens</h3>
 
-      <!-- Token 输入区域 -->
+      <!-- Token input area -->
       <div class="mb-3">
-        <label class="text-sm font-medium mb-2 block">📝 粘贴 Token</label>
-        <textarea id="donateTokens" class="w-full h-32 p-3 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);" placeholder="支持以下格式：&#10;• 每行一个 Token&#10;• 逗号分隔：token1, token2, token3&#10;• 混合格式"></textarea>
-        <p class="text-xs mt-1" style="color: var(--text-muted);">💡 支持多行或逗号分隔，自动去除空行和重复项</p>
+        <label class="text-sm font-medium mb-2 block">📝 Paste tokens</label>
+        <textarea id="donateTokens" class="w-full h-32 p-3 rounded-lg text-sm" style="background: var(--bg-input); border: 1px solid var(--border);" placeholder="Supported formats:&#10;• One token per line&#10;• Comma separated: token1, token2, token3&#10;• Mixed formats"></textarea>
+        <p class="text-xs mt-1" style="color: var(--text-muted);">💡 Supports multiple lines or comma-separated tokens, automatically removing empty lines and duplicates.</p>
       </div>
 
-      <!-- 文件上传 -->
+      <!-- File upload -->
       <div class="mb-4">
-        <label class="text-sm font-medium mb-2 block">📁 或上传 JSON 文件</label>
+        <label class="text-sm font-medium mb-2 block">📁 Or upload JSON file</label>
         <input id="donateFile" type="file" accept=".json" class="w-full text-sm p-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">
-        <p class="text-xs mt-1" style="color: var(--text-muted);">支持 Kiro Account Manager 导出的 JSON 文件</p>
+        <p class="text-xs mt-1" style="color: var(--text-muted);">Supports JSON files exported from Kiro Account Manager.</p>
       </div>
 
-      <!-- 可见性选择 -->
+      <!-- Visibility selection -->
       <div class="mb-3">
-        <label class="text-sm font-medium mb-2 block">🔒 可见性设置</label>
+        <label class="text-sm font-medium mb-2 block">🔒 Visibility</label>
         <div class="flex gap-2">
           <button onclick="setDonateMode('private')" id="donateMode-private" class="donate-mode-btn flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-all" style="background: var(--bg-input); border: 1px solid var(--border);">
-            🔐 私有
+            🔐 Private
           </button>
           <button onclick="setDonateMode('public')" id="donateMode-public" class="donate-mode-btn flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-all public-only" style="background: var(--bg-input); border: 1px solid var(--border);">
-            🌐 公开
+            🌐 Public
           </button>
         </div>
       </div>
 
-      <!-- 匿名选项（仅公开模式显示） -->
+      <!-- Anonymous option (shown only in public mode) -->
       <div id="anonymousOption" class="mb-4 p-3 rounded-lg public-only" style="background: var(--bg-input); border: 1px solid var(--border); display: none;">
         <label class="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" id="donateAnonymous" class="w-4 h-4 rounded">
           <div class="text-sm">
-            <span class="font-medium">匿名贡献</span>
-            <p class="text-xs mt-0.5" style="color: var(--text-muted);">不显示您的用户名</p>
+            <span class="font-medium">Anonymous contribution</span>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Your username will not be shown.</p>
           </div>
         </label>
       </div>
@@ -4455,48 +4452,48 @@ def render_user_page(user) -> str:
       <input type="hidden" id="donateVisibility" value="private">
 
       <div class="flex justify-end gap-2 mt-4">
-        <button onclick="hideDonateModal()" class="px-4 py-2 rounded-lg" style="background: var(--bg-input);">取消</button>
-        <button onclick="submitTokens()" class="btn-primary">提交并导入</button>
+        <button onclick="hideDonateModal()" class="px-4 py-2 rounded-lg" style="background: var(--bg-input);">Cancel</button>
+        <button onclick="submitTokens()" class="btn-primary">Submit and import</button>
       </div>
     </div>
   </div>
-  <!-- API Key 显示弹窗 -->
+  <!-- API key display modal -->
   <div id="keyModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center;">
     <div class="card" style="max-width: 500px; width: 90%; margin: 20px;">
-      <h3 class="text-lg font-bold mb-4">🔑 API Key 已生成</h3>
-      <p class="text-sm mb-4" style="color: var(--text-muted);">请立即复制保存，此 Key <strong class="text-red-400">仅显示一次</strong>：</p>
+      <h3 class="text-lg font-bold mb-4">🔑 API key generated</h3>
+      <p class="text-sm mb-4" style="color: var(--text-muted);">Please copy and save now; this key <strong class="text-red-400">is shown only once</strong>:</p>
       <div id="tokenSourceInfo" class="mb-4 p-3 rounded-lg text-sm" style="display: none;"></div>
       <div class="flex items-center gap-2 p-3 rounded-lg" style="background: var(--bg-input);">
         <code id="generatedKey" class="flex-1 font-mono text-sm break-all" style="word-break: break-all;"></code>
-        <button onclick="copyKey()" class="btn-primary text-sm px-3 py-1 flex-shrink-0">复制</button>
+        <button onclick="copyKey()" class="btn-primary text-sm px-3 py-1 flex-shrink-0">Copy</button>
       </div>
-      <p id="copyStatus" class="text-sm mt-2 text-green-400" style="display: none;">✓ 已复制到剪贴板</p>
+      <p id="copyStatus" class="text-sm mt-2 text-green-400" style="display: none;">✓ Copied to clipboard</p>
       <div class="flex justify-end mt-4">
-        <button onclick="hideKeyModal()" class="btn-primary">确定</button>
+        <button onclick="hideKeyModal()" class="btn-primary">OK</button>
       </div>
     </div>
   </div>
-  <!-- Key 名称输入弹窗 -->
+  <!-- Key name input modal -->
   <div id="keyNameModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style="display: none;">
     <div class="card w-full max-w-sm mx-4">
-      <h3 class="text-lg font-bold mb-2">Key 名称</h3>
-      <p class="text-sm mb-4" style="color: var(--text-muted);">可选，便于识别</p>
-      <input id="keyNameInput" type="text" placeholder="例如：我的桌面客户端" class="w-full rounded px-3 py-2" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
+      <h3 class="text-lg font-bold mb-2">Key name</h3>
+      <p class="text-sm mb-4" style="color: var(--text-muted);">Optional, for easier identification</p>
+      <input id="keyNameInput" type="text" placeholder="For example: My desktop client" class="w-full rounded px-3 py-2" style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text);">
       <div class="flex justify-end gap-2 mt-4">
-        <button onclick="handleKeyName(false)" class="px-4 py-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">取消</button>
-        <button onclick="handleKeyName(true)" class="btn-primary px-4 py-2">确定</button>
+        <button onclick="handleKeyName(false)" class="px-4 py-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Cancel</button>
+        <button onclick="handleKeyName(true)" class="btn-primary px-4 py-2">OK</button>
       </div>
     </div>
   </div>
-  <!-- 自定义确认对话框 -->
+  <!-- Custom confirm dialog -->
   <div id="confirmModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style="display: none;">
     <div class="card w-full max-w-sm mx-4 text-center">
       <div id="confirmIcon" class="text-4xl mb-4">⚠️</div>
-      <h3 id="confirmTitle" class="text-lg font-bold mb-2">确认操作</h3>
+      <h3 id="confirmTitle" class="text-lg font-bold mb-2">Confirm action</h3>
       <p id="confirmMessage" class="text-sm mb-6" style="color: var(--text-muted);"></p>
       <div class="flex justify-center gap-3">
-        <button onclick="handleConfirm(false)" class="px-4 py-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">取消</button>
-        <button onclick="handleConfirm(true)" id="confirmBtn" class="px-4 py-2 rounded-lg text-white" style="background: #ef4444;">确认</button>
+        <button onclick="handleConfirm(false)" class="px-4 py-2 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Cancel</button>
+        <button onclick="handleConfirm(true)" id="confirmBtn" class="px-4 py-2 rounded-lg text-white" style="background: #ef4444;">Confirm</button>
       </div>
     </div>
   </div>
@@ -4583,7 +4580,7 @@ def render_user_page(user) -> str:
     let userHasTokens = false;
     const SELF_USE_MODE = __SELF_USE_MODE__;
 
-    // Token 表格状态
+    // Token table state
     let allTokens = [];
     let tokensCurrentPage = 1;
     let tokensSortField = 'id';
@@ -4610,9 +4607,9 @@ def render_user_page(user) -> str:
     }}
 
     function renderTokenStatus(status) {{
-      if (status === 'active') return '<span class="text-green-400">有效</span>';
-      if (status === 'invalid') return '<span class="text-red-400">无效</span>';
-      if (status === 'expired') return '<span class="text-red-400">已过期</span>';
+      if (status === 'active') return '<span class="text-green-400">Active</span>';
+      if (status === 'invalid') return '<span class="text-red-400">Invalid</span>';
+      if (status === 'expired') return '<span class="text-red-400">Expired</span>';
       return `<span class="text-red-400">${{status || '-'}}</span>`;
     }}
 
@@ -4682,11 +4679,11 @@ def render_user_page(user) -> str:
       const el = document.getElementById('greetingText');
       if (!el) return;
       const hour = new Date().getHours();
-      let text = '你好，今天想先做什么？';
-      if (hour < 6) text = '夜深了，注意休息，想先做点什么？';
-      else if (hour < 12) text = '早上好，今天想先做什么？';
-      else if (hour < 18) text = '下午好，今天想先做什么？';
-      else text = '晚上好，今天想先做什么？';
+      let text = 'Hello, what would you like to do first today?';
+      if (hour < 6) text = 'It is late, remember to rest. What would you like to do?';
+      else if (hour < 12) text = 'Good morning, what would you like to do first today?';
+      else if (hour < 18) text = 'Good afternoon, what would you like to do today?';
+      else text = 'Good evening, what would you like to do today?';
       el.textContent = text;
     }}
 
@@ -4699,44 +4696,44 @@ def render_user_page(user) -> str:
       if (!guideTitle || !guideText || !guideActions) return;
 
       if (tokenCount === 0 && keyCount === 0) {{
-        guideTitle.textContent = '新手引导：两步就绪';
-        guideText.textContent = '先添加 Refresh Token，再生成 API Key，即可开始调用。';
+        guideTitle.textContent = 'Quick start: two steps';
+        guideText.textContent = 'First add a refresh token, then generate an API key to start calling.';
         guideActions.innerHTML = `
-          <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">添加 Token</button>
-          <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">生成 API Key</button>
-          <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">查看文档</a>
+          <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">Add token</button>
+          <button type="button" onclick="showTab('keys'); generateKey();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Generate API key</button>
+          <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">View docs</a>
         `;
         return;
       }}
 
       if (tokenCount === 0) {{
-        guideTitle.textContent = SELF_USE_MODE ? '自用模式需先添加 Token' : '补充 Token 获取更稳定体验';
+        guideTitle.textContent = SELF_USE_MODE ? 'Add a token to use self-use mode' : 'Add tokens for a more stable experience';
         guideText.textContent = SELF_USE_MODE
-          ? '自用模式下必须添加私有 Token 才能生成 API Key。'
-          : '当前 API Key 将使用公开 Token 池，建议添加自己的 Token。';
+          ? 'In self-use mode you must add private tokens before generating an API key.'
+          : 'The current API key will use the public token pool; adding your own tokens is recommended.';
         guideActions.innerHTML = `
-          <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">添加 Token</button>
-          ${{SELF_USE_MODE ? '' : '<button type="button" onclick="showTab(\\'tokens\\'); showTokenSubTab(\\'public\\');" class="text-sm px-3 py-1.5 rounded-lg public-only" style="background: var(--bg-input); border: 1px solid var(--border);">查看公开 Token 池</button>'}}
+          <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine'); showDonateModal();" class="btn-primary text-sm px-3 py-1.5">Add token</button>
+          ${{SELF_USE_MODE ? '' : '<button type="button" onclick="showTab(\\'tokens\\'); showTokenSubTab(\\'public\\');" class="text-sm px-3 py-1.5 rounded-lg public-only" style="background: var(--bg-input); border: 1px solid var(--border);">View public token pool</button>'}}
         `;
         return;
       }}
 
       if (keyCount === 0) {{
-        guideTitle.textContent = '只差一步：生成 API Key';
-        guideText.textContent = '你已经添加 Token，生成 Key 后即可调用接口。';
+        guideTitle.textContent = 'One more step: generate an API key';
+        guideText.textContent = 'You have added tokens; generate a key to start calling the API.';
         guideActions.innerHTML = `
-          <button type="button" onclick="showTab('keys'); generateKey();" class="btn-primary text-sm px-3 py-1.5">生成 API Key</button>
-          <a href="/playground" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">去测试</a>
+          <button type="button" onclick="showTab('keys'); generateKey();" class="btn-primary text-sm px-3 py-1.5">Generate API key</button>
+          <a href="/playground" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Open playground</a>
         `;
         return;
       }}
 
-      guideTitle.textContent = '准备就绪';
-      guideText.textContent = '你已具备调用条件，可以开始测试或继续管理 Token。';
+      guideTitle.textContent = 'All set';
+      guideText.textContent = 'You are ready to call the API. You can test or manage tokens.';
       guideActions.innerHTML = `
-        <a href="/playground" class="btn-primary text-sm px-3 py-1.5">去测试</a>
-        <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine');" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">管理 Token</button>
-        <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">查看文档</a>
+        <a href="/playground" class="btn-primary text-sm px-3 py-1.5">Open playground</a>
+        <button type="button" onclick="showTab('tokens'); showTokenSubTab('mine');" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Manage tokens</button>
+        <a href="/docs" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">View docs</a>
       `;
     }}
 
@@ -4748,14 +4745,14 @@ def render_user_page(user) -> str:
       document.getElementById('tab-' + tab).classList.add('active');
     }}
 
-    // 自定义确认对话框
+    // Custom confirmation dialog
     function showConfirmModal(options) {{
       return new Promise((resolve) => {{
         document.getElementById('confirmIcon').textContent = options.icon || '⚠️';
-        document.getElementById('confirmTitle').textContent = options.title || '确认操作';
+        document.getElementById('confirmTitle').textContent = options.title || 'Confirm action';
         document.getElementById('confirmMessage').textContent = options.message || '';
         const btn = document.getElementById('confirmBtn');
-        btn.textContent = options.confirmText || '确认';
+        btn.textContent = options.confirmText || 'Confirm';
         btn.style.background = options.danger ? '#ef4444' : '#6366f1';
         confirmCallback = resolve;
         document.getElementById('confirmModal').style.display = 'flex';
@@ -4865,7 +4862,7 @@ def render_user_page(user) -> str:
     function renderTokenTable(tokens) {{
       const tb = document.getElementById('tokenTable');
       if (!tokens || !tokens.length) {{
-        tb.innerHTML = '<tr><td colspan="7" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">还没有 Token，先添加一个吧</div><button type="button" onclick="showDonateModal()" class="btn-primary text-sm px-3 py-1.5">+ 添加 Token</button></td></tr>';
+        tb.innerHTML = '<tr><td colspan="7" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">No tokens yet, add one to get started.</div><button type="button" onclick="showDonateModal()" class="btn-primary text-sm px-3 py-1.5">+ Add token</button></td></tr>';
         document.getElementById('tokensPagination').style.display = 'none';
         document.getElementById('selectAllTokens').checked = false;
         return;
@@ -4873,7 +4870,7 @@ def render_user_page(user) -> str:
       tb.innerHTML = tokens.map(t => {{
         const canToggle = !SELF_USE_MODE || t.visibility === 'public';
         const toggleTarget = t.visibility === 'public' ? 'private' : 'public';
-        const toggleLabel = SELF_USE_MODE ? '设为私有' : '切换';
+        const toggleLabel = SELF_USE_MODE ? 'Set to private' : 'Toggle';
         const toggleBtn = canToggle
           ? `<button onclick="toggleVisibility(${{t.id}}, '${{toggleTarget}}')" class="text-xs px-2 py-1 rounded bg-indigo-500/20 text-indigo-400 mr-1">${{toggleLabel}}</button>`
           : '';
@@ -4883,13 +4880,13 @@ def render_user_page(user) -> str:
               <input type="checkbox" class="token-checkbox" data-token-id="${{t.id}}" onchange="toggleTokenSelection(${{t.id}}, this.checked)" ${{selectedTokenIds.has(t.id) ? 'checked' : ''}} style="cursor: pointer;">
             </td>
             <td class="py-3 px-3">#${{t.id}}</td>
-            <td class="py-3 px-3"><span class="${{t.visibility === 'public' ? 'text-green-400' : 'text-blue-400'}}">${{t.visibility === 'public' ? '公开' : '私有'}}</span></td>
+            <td class="py-3 px-3"><span class="${{t.visibility === 'public' ? 'text-green-400' : 'text-blue-400'}}">${{t.visibility === 'public' ? 'Public' : 'Private'}}</span></td>
             <td class="py-3 px-3">${{renderTokenStatus(t.status)}}</td>
             <td class="py-3 px-3">${{formatSuccessRate(t.success_rate)}}</td>
             <td class="py-3 px-3">${{t.last_used ? new Date(t.last_used).toLocaleString() : '-'}}</td>
             <td class="py-3 px-3">
               ${{toggleBtn}}
-              <button onclick="deleteToken(${{t.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400">删除</button>
+              <button onclick="deleteToken(${{t.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400">Delete</button>
             </td>
           </tr>
         `;
@@ -4912,10 +4909,10 @@ def render_user_page(user) -> str:
       pagination.style.display = 'flex';
       const start = (tokensCurrentPage - 1) * pageSize + 1;
       const end = Math.min(tokensCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (tokensCurrentPage > 1) html += `<button onclick="goTokensPage(${{tokensCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (tokensCurrentPage > 1) html += `<button onclick="goTokensPage(${{tokensCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= tokensCurrentPage - 1 && i <= tokensCurrentPage + 1)) {{
@@ -4925,7 +4922,7 @@ def render_user_page(user) -> str:
         }}
       }}
 
-      if (tokensCurrentPage < totalPages) html += `<button onclick="goTokensPage(${{tokensCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (tokensCurrentPage < totalPages) html += `<button onclick="goTokensPage(${{tokensCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
@@ -4959,7 +4956,7 @@ def render_user_page(user) -> str:
       const btn = document.getElementById('batchDeleteTokensBtn');
       if (selectedTokenIds.size > 0) {{
         btn.style.display = 'inline-block';
-        btn.textContent = `批量删除 (${{selectedTokenIds.size}})`;
+        btn.textContent = `Batch delete (${{selectedTokenIds.size}})`;
       }} else {{
         btn.style.display = 'none';
       }}
@@ -4969,9 +4966,9 @@ def render_user_page(user) -> str:
       if (selectedTokenIds.size === 0) return;
       const confirmed = await showConfirmModal({{
         icon: '🗑️',
-        title: '批量删除',
-        message: `确定要删除选中的 ${{selectedTokenIds.size}} 个 Token 吗？此操作不可恢复。`,
-        confirmText: '删除',
+        title: 'Batch delete',
+        message: `Are you sure you want to delete the selected ${{selectedTokenIds.size}} tokens? This action cannot be undone.`,
+        confirmText: 'Delete',
         danger: true
       }});
       if (!confirmed) return;
@@ -4984,7 +4981,7 @@ def render_user_page(user) -> str:
       loadProfile();
     }}
 
-    // API Keys 列表数据和状态
+    // API keys list data and state
     let allKeys = [];
     let keysCurrentPage = 1;
     let keysSortField = 'created_at';
@@ -5050,7 +5047,7 @@ def render_user_page(user) -> str:
     function renderKeysTable(keys) {{
       const tb = document.getElementById('keyTable');
       if (!keys || !keys.length) {{
-        tb.innerHTML = '<tr><td colspan="8" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">还没有 API Key，生成一个开始使用吧</div><button type="button" onclick="generateKey()" class="btn-primary text-sm px-3 py-1.5">+ 生成 API Key</button></td></tr>';
+        tb.innerHTML = '<tr><td colspan="8" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">No API keys yet, generate one to get started.</div><button type="button" onclick="generateKey()" class="btn-primary text-sm px-3 py-1.5">+ Generate API key</button></td></tr>';
         document.getElementById('keysPagination').style.display = 'none';
         return;
       }}
@@ -5060,10 +5057,10 @@ def render_user_page(user) -> str:
         const nameTitle = escapeHtml(k.name || '');
         const isActive = Boolean(k.is_active);
         const statusBadge = isActive
-          ? '<span class="text-green-400">启用</span>'
-          : '<span class="text-gray-400">停用</span>';
+          ? '<span class="text-green-400">Enabled</span>'
+          : '<span class="text-gray-400">Disabled</span>';
         const nextActive = isActive ? 'false' : 'true';
-        const toggleLabel = isActive ? '停用' : '启用';
+        const toggleLabel = isActive ? 'Disable' : 'Enable';
         const toggleClass = isActive
           ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30'
           : 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30';
@@ -5082,7 +5079,7 @@ def render_user_page(user) -> str:
           <td class="py-3 px-3">${{k.created_at ? new Date(k.created_at).toLocaleString() : '-'}}</td>
           <td class="py-3 px-3">
             <button onclick="setKeyActive(${{k.id}}, ${{nextActive}})" class="text-xs px-2 py-1 rounded ${{toggleClass}} mr-1">${{toggleLabel}}</button>
-            <button onclick="deleteKey(${{k.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">删除</button>
+            <button onclick="deleteKey(${{k.id}})" class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500/30">Delete</button>
           </td>
         </tr>
       `;
@@ -5102,10 +5099,10 @@ def render_user_page(user) -> str:
       pagination.style.display = 'flex';
       const start = (keysCurrentPage - 1) * pageSize + 1;
       const end = Math.min(keysCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (keysCurrentPage > 1) html += `<button onclick="goKeysPage(${{keysCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (keysCurrentPage > 1) html += `<button onclick="goKeysPage(${{keysCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= keysCurrentPage - 1 && i <= keysCurrentPage + 1)) {{
@@ -5115,7 +5112,7 @@ def render_user_page(user) -> str:
         }}
       }}
 
-      if (keysCurrentPage < totalPages) html += `<button onclick="goKeysPage(${{keysCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (keysCurrentPage < totalPages) html += `<button onclick="goKeysPage(${{keysCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
@@ -5170,7 +5167,7 @@ def render_user_page(user) -> str:
         if (enableBtn) enableBtn.style.display = 'inline-block';
         if (disableBtn) disableBtn.style.display = 'inline-block';
         countSpan.style.display = 'inline';
-        countSpan.textContent = `已选择 ${{count}} 个`;
+        countSpan.textContent = `Selected ${{count}} items`;
       }} else {{
         btn.style.display = 'none';
         if (enableBtn) enableBtn.style.display = 'none';
@@ -5188,10 +5185,10 @@ def render_user_page(user) -> str:
         loadProfile();
       }} catch (e) {{
         showConfirmModal({{
-          title: '失败',
-          message: e.error || e.message || '更新失败，请稍后重试',
+          title: 'Failed',
+          message: e.error || e.message || 'Update failed, please try again later.',
           icon: '❌',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
       }}
@@ -5199,10 +5196,10 @@ def render_user_page(user) -> str:
 
     async function batchSetKeysActive(isActive) {{
       if (selectedKeys.size === 0) return;
-      const actionLabel = isActive ? '启用' : '停用';
+      const actionLabel = isActive ? 'Enable' : 'Disable';
       const confirmed = await showConfirmModal({{
-        title: `批量${{actionLabel}} API Keys`,
-        message: `确定要${{actionLabel}}选中的 ${{selectedKeys.size}} 个 API Key 吗？`,
+        title: `Batch ${{actionLabel}} API keys`,
+        message: `Are you sure you want to ${{actionLabel.toLowerCase()}} the selected ${{selectedKeys.size}} API keys?`,
         icon: isActive ? '✅' : '⏸️',
         confirmText: actionLabel,
         danger: !isActive
@@ -5223,10 +5220,10 @@ def render_user_page(user) -> str:
     async function batchDeleteKeys() {{
       if (selectedKeys.size === 0) return;
       const confirmed = await showConfirmModal({{
-        title: '批量删除 API Keys',
-        message: `确定要删除选中的 ${{selectedKeys.size}} 个 API Key 吗？删除后使用这些 Key 的所有应用将无法继续访问。`,
+        title: 'Batch delete API keys',
+        message: `Are you sure you want to delete the selected ${{selectedKeys.size}} API keys? All applications using these keys will lose access.`,
         icon: '🗑️',
-        confirmText: '确认删除',
+        confirmText: 'Confirm delete',
         danger: true
       }});
       if (!confirmed) return;
@@ -5276,12 +5273,12 @@ def render_user_page(user) -> str:
       document.getElementById('copyStatus').style.display = 'none';
       const infoEl = document.getElementById('tokenSourceInfo');
       if (usePublicPool && !SELF_USE_MODE) {{
-        infoEl.innerHTML = '💡 <strong>提示：</strong>您尚未添加 Token，此 Key 将使用公开 Token 池。添加自己的 Token 可获得更稳定的服务。';
+        infoEl.innerHTML = '💡 <strong>Tip:</strong> You have not added any tokens yet. This key will use the public token pool. Adding your own tokens can provide more stable service.';
         infoEl.style.display = 'block';
         infoEl.style.background = 'rgba(245, 158, 11, 0.15)';
         infoEl.style.color = '#f59e0b';
       }} else {{
-        infoEl.innerHTML = '✅ <strong>提示：</strong>此 Key 将优先使用您添加的私有 Token。';
+        infoEl.innerHTML = '✅ <strong>Tip:</strong> This key will preferentially use the private tokens you have added.';
         infoEl.style.display = 'block';
         infoEl.style.background = 'rgba(34, 197, 94, 0.15)';
         infoEl.style.color = '#22c55e';
@@ -5307,36 +5304,36 @@ def render_user_page(user) -> str:
     }}
 
     async function submitTokens() {{
-      // 获取输入
+      // Get input
       const tokensText = document.getElementById('donateTokens').value.trim();
       const fileInput = document.getElementById('donateFile');
       const file = fileInput?.files?.[0] || null;
 
-      // 验证至少有一个输入
+      // Validate at least one input
       if (!tokensText && !file) {{
         return showConfirmModal({{
-          title: '提示',
-          message: '请粘贴 Token 或上传 JSON 文件',
+          title: 'Tip',
+          message: 'Please paste tokens or upload a JSON file.',
           icon: '💡',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
       }}
 
-      // 获取设置
+      // Get settings
       const visibility = document.getElementById('donateVisibility').value;
       if (SELF_USE_MODE && visibility === 'public') {{
         return showConfirmModal({{
-          title: '提示',
-          message: '自用模式下禁止公开 Token，请选择个人使用。',
+          title: 'Tip',
+          message: 'Public tokens are not allowed in self-use mode. Please choose private use.',
           icon: '🔒',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
       }}
       const anonymous = document.getElementById('donateAnonymous').checked;
 
-      // 构建请求
+      // Build request
       const fd = new FormData();
       if (file) {{
         fd.append('file', file);
@@ -5346,16 +5343,16 @@ def render_user_page(user) -> str:
       fd.append('visibility', visibility);
       if (visibility === 'public' && anonymous) fd.append('anonymous', 'true');
 
-      // 提交
+      // Submit
       try {{
         const r = await fetch('/user/api/tokens/import', {{ method: 'POST', body: fd }});
         const d = await r.json();
         if (r.ok && d.success) {{
           await showConfirmModal({{
-            title: '导入完成',
-            message: d.message || '导入成功',
+            title: 'Import complete',
+            message: d.message || 'Import successful.',
             icon: '🎉',
-            confirmText: '好的',
+            confirmText: 'OK',
             danger: false
           }});
           hideDonateModal();
@@ -5363,19 +5360,19 @@ def render_user_page(user) -> str:
           loadProfile();
         }} else {{
           showConfirmModal({{
-            title: '导入失败',
-            message: d.error || d.message || '导入失败',
+            title: 'Import failed',
+            message: d.error || d.message || 'Import failed.',
             icon: '❌',
-            confirmText: '好的',
+            confirmText: 'OK',
             danger: false
           }});
         }}
       }} catch (e) {{
         showConfirmModal({{
-          title: '错误',
-          message: '请求失败，请稍后重试',
+          title: 'Error',
+          message: 'Request failed, please try again later.',
           icon: '❌',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
       }}
@@ -5384,19 +5381,19 @@ def render_user_page(user) -> str:
     async function toggleVisibility(tokenId, newVisibility) {{
       if (SELF_USE_MODE && newVisibility === 'public') {{
         await showConfirmModal({{
-          title: '自用模式',
-          message: '自用模式下禁止将 Token 设为公开。',
+          title: 'Self-use mode',
+          message: 'In self-use mode, tokens cannot be set to public.',
           icon: '🔒',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
         return;
       }}
       const confirmed = await showConfirmModal({{
-        title: '切换可见性',
-        message: `确定将此 Token 切换为${{newVisibility === 'public' ? '公开' : '私有'}}吗？${{newVisibility === 'public' ? '\\n公开后将加入公共池供所有用户使用。' : ''}}`,
+        title: 'Change visibility',
+        message: `Are you sure you want to change this token to be ${{newVisibility === 'public' ? 'public' : 'private'}}?${{newVisibility === 'public' ? '\\nIf set to public, it will join the public pool and be available to all users.' : ''}}`,
         icon: '🔄',
-        confirmText: '确认切换',
+        confirmText: 'Confirm change',
         danger: false
       }});
       if (!confirmed) return;
@@ -5409,10 +5406,10 @@ def render_user_page(user) -> str:
 
     async function deleteToken(tokenId) {{
       const confirmed = await showConfirmModal({{
-        title: '删除 Token',
-        message: '确定要删除此 Token 吗？此操作不可恢复。',
+        title: 'Delete token',
+        message: 'Are you sure you want to delete this token? This action cannot be undone.',
         icon: '🗑️',
-        confirmText: '确认删除',
+        confirmText: 'Confirm delete',
         danger: true
       }});
       if (!confirmed) return;
@@ -5422,43 +5419,43 @@ def render_user_page(user) -> str:
     }}
 
     async function generateKey() {{
-      // 检查是否达到上限
+      // Check if limit is reached
       if (allKeys.length >= 10) {{
         showConfirmModal({{
-          title: '已达上限',
-          message: '每个账户最多可创建 10 个 API Key。\\n请删除不需要的 Key 后再试。',
+          title: 'Limit reached',
+          message: 'Each account can create up to 10 API keys.\\nPlease delete unused keys and try again.',
           icon: '⚠️',
-          confirmText: '好的',
+          confirmText: 'OK',
           danger: false
         }});
         return;
       }}
 
-      // 如果用户没有 Token，先提示
+      // If the user has no tokens, show a notice first
       if (!userHasTokens) {{
         if (SELF_USE_MODE) {{
           await showConfirmModal({{
-            title: '提示',
-            message: '自用模式下必须先添加私有 Token 才能生成 API Key。',
+            title: 'Tip',
+            message: 'In self-use mode you must add private tokens before generating an API key.',
             icon: '🔒',
-            confirmText: '好的',
+            confirmText: 'OK',
             danger: false
           }});
           return;
         }}
         const proceed = await showConfirmModal({{
-          title: '提示',
-          message: '您尚未添加任何 Token。生成的 API Key 将使用公开 Token 池，可能会有配额限制。\\n\\n建议先添加您的 Token 以获得更好的体验。\\n\\n是否继续生成？',
+          title: 'Tip',
+          message: 'You have not added any tokens. The generated API key will use the public token pool and may be subject to quota limits.\\n\\nAdding your own tokens is recommended for a better experience.\\n\\nDo you want to continue?',
           icon: '💡',
-          confirmText: '继续生成',
+          confirmText: 'Generate anyway',
           danger: false
         }});
         if (!proceed) return;
       }}
 
-      // 弹出输入名称的对话框
+      // Show dialog for entering a name
       const name = await showKeyNameModal('');
-      if (name === null) return; // 用户取消
+      if (name === null) return; // User cancelled
 
       const fd = new FormData();
       fd.append('name', name);
@@ -5470,19 +5467,19 @@ def render_user_page(user) -> str:
           loadKeys();
           loadProfile();
         }} else {{
-          showConfirmModal({{ title: '失败', message: d.error || d.message || '生成失败', icon: '❌', confirmText: '好的', danger: false }});
+          showConfirmModal({{ title: 'Failed', message: d.error || d.message || 'Generation failed.', icon: '❌', confirmText: 'OK', danger: false }});
         }}
       }} catch (e) {{
-        showConfirmModal({{ title: '错误', message: '请求失败，请稍后重试', icon: '❌', confirmText: '好的', danger: false }});
+        showConfirmModal({{ title: 'Error', message: 'Request failed, please try again later.', icon: '❌', confirmText: 'OK', danger: false }});
       }}
     }}
 
     async function deleteKey(keyId) {{
       const confirmed = await showConfirmModal({{
-        title: '删除 API Key',
-        message: '确定要删除此 API Key 吗？删除后使用该 Key 的所有应用将无法继续访问。',
+        title: 'Delete API key',
+        message: 'Are you sure you want to delete this API key? All applications using this key will lose access.',
         icon: '🗑️',
-        confirmText: '确认删除',
+        confirmText: 'Confirm delete',
         danger: true
       }});
       if (!confirmed) return;
@@ -5491,7 +5488,7 @@ def render_user_page(user) -> str:
       loadProfile();
     }}
 
-    // 公开 Token 池状态
+    // Public token pool state
     let allPublicTokens = [];
     let publicTokenCurrentPage = 1;
     let publicTokenSortField = 'success_rate';
@@ -5525,7 +5522,7 @@ def render_user_page(user) -> str:
         if (!r.ok) {{
           const tb = document.getElementById('publicTokenTable');
           if (tb) {{
-            tb.innerHTML = '<tr><td colspan="6" class="py-6 text-center" style="color: var(--text-muted);">自用模式下不开放公开 Token 池</td></tr>';
+            tb.innerHTML = '<tr><td colspan="6" class="py-6 text-center" style="color: var(--text-muted);">The public token pool is not available in self-use mode.</td></tr>';
           }}
           return;
         }}
@@ -5592,11 +5589,11 @@ def render_user_page(user) -> str:
     function renderPublicTokenTable(tokens) {{
       const tb = document.getElementById('publicTokenTable');
       if (!tokens.length) {{
-        tb.innerHTML = `<tr><td colspan="6" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">暂无公开 Token，欢迎一起贡献</div><button type="button" onclick="showTokenSubTab('mine'); showDonateModal();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">去添加 Token</button></td></tr>`;
+        tb.innerHTML = `<tr><td colspan="6" class="py-8 text-center" style="color: var(--text-muted);"><div class="mb-3">No public tokens yet. Contributions are welcome!</div><button type="button" onclick="showTokenSubTab('mine'); showDonateModal();" class="text-sm px-3 py-1.5 rounded-lg" style="background: var(--bg-input); border: 1px solid var(--border);">Add tokens</button></td></tr>`;
         return;
       }}
       tb.innerHTML = tokens.map((t, i) => {{
-        const username = escapeHtml(t.username || '匿名');
+        const username = escapeHtml(t.username || 'Anonymous');
         const rate = normalizeSuccessRate(t.success_rate) ?? 0;
         const rateClass = rate >= 80 ? 'text-green-400' : rate >= 50 ? 'text-yellow-400' : 'text-red-400';
         return `
@@ -5625,10 +5622,10 @@ def render_user_page(user) -> str:
       pagination.style.display = 'flex';
       const start = (publicTokenCurrentPage - 1) * pageSize + 1;
       const end = Math.min(publicTokenCurrentPage * pageSize, total);
-      info.textContent = `显示 ${{start}}-${{end}} 条，共 ${{total}} 条`;
+      info.textContent = `Showing ${{start}}-${{end}} of ${{total}} items`;
 
       let html = '';
-      if (publicTokenCurrentPage > 1) html += `<button onclick="goPublicTokensPage(${{publicTokenCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">上一页</button>`;
+      if (publicTokenCurrentPage > 1) html += `<button onclick="goPublicTokensPage(${{publicTokenCurrentPage - 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Previous</button>`;
 
       for (let i = 1; i <= totalPages; i++) {{
         if (i === 1 || i === totalPages || (i >= publicTokenCurrentPage - 1 && i <= publicTokenCurrentPage + 1)) {{
@@ -5638,7 +5635,7 @@ def render_user_page(user) -> str:
         }}
       }}
 
-      if (publicTokenCurrentPage < totalPages) html += `<button onclick="goPublicTokensPage(${{publicTokenCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">下一页</button>`;
+      if (publicTokenCurrentPage < totalPages) html += `<button onclick="goPublicTokensPage(${{publicTokenCurrentPage + 1}})" class="px-3 py-1 rounded text-sm" style="background: var(--bg-input);">Next</button>`;
       pages.innerHTML = html;
     }}
 
@@ -5681,10 +5678,10 @@ def render_tokens_page(user=None) -> str:
 
     self_use_enabled = metrics.is_self_use_enabled()
     body_self_use_attr = "true" if self_use_enabled else "false"
-    login_section = '<a href="/user" class="btn-primary">用户中心</a>' if user else '<a href="/login" class="btn-primary">登录添加</a>'
+    login_section = '<a href="/user" class="btn-primary">User center</a>' if user else '<a href="/login" class="btn-primary">Log in to add</a>'
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body data-self-use="{body_self_use_attr}">
   {COMMON_NAV}
@@ -5693,28 +5690,28 @@ def render_tokens_page(user=None) -> str:
       <div class="flex items-start gap-3">
         <div class="text-2xl">🔒</div>
         <div>
-          <h2 class="font-bold">自用模式已开启</h2>
-          <p class="text-sm mt-1" style="color: var(--text-muted);">公开 Token 池暂不开放，请使用私有 Token。</p>
+          <h2 class="font-bold">Self-use mode enabled</h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">The public token pool is temporarily unavailable. Please use private tokens.</p>
         </div>
       </div>
     </div>
     <div class="text-center mb-8 public-only">
-      <h1 class="text-3xl font-bold mb-2">🌐 公开 Token 池</h1>
-      <p style="color: var(--text-muted);">社区添加的 Refresh Token，供所有用户共享使用</p>
+      <h1 class="text-3xl font-bold mb-2">🌐 Public token pool</h1>
+      <p style="color: var(--text-muted);">Refresh tokens contributed by the community and shared by all users.</p>
     </div>
     <div class="grid grid-cols-2 gap-4 mb-8 public-only">
       <div class="card text-center">
         <div class="text-4xl font-bold text-green-400" id="poolCount">-</div>
-        <div style="color: var(--text-muted);">可用 Token</div>
+        <div style="color: var(--text-muted);">Available tokens</div>
       </div>
       <div class="card text-center">
         <div class="text-4xl font-bold text-indigo-400" id="avgRate">-</div>
-        <div style="color: var(--text-muted);">平均成功率</div>
+        <div style="color: var(--text-muted);">Average success rate</div>
       </div>
     </div>
     <div class="card mb-6 public-only">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold">Token 列表</h2>
+        <h2 class="text-lg font-bold">Token list</h2>
         {login_section}
       </div>
       <div class="table-responsive">
@@ -5722,9 +5719,9 @@ def render_tokens_page(user=None) -> str:
           <thead>
             <tr style="border-bottom: 1px solid var(--border);">
               <th class="text-left py-3 px-3">#</th>
-              <th class="text-left py-3 px-3">贡献者</th>
-              <th class="text-left py-3 px-3">成功率</th>
-              <th class="text-left py-3 px-3">最后使用</th>
+              <th class="text-left py-3 px-3">Contributor</th>
+              <th class="text-left py-3 px-3">Success rate</th>
+              <th class="text-left py-3 px-3">Last used</th>
             </tr>
           </thead>
           <tbody id="poolTable"></tbody>
@@ -5732,13 +5729,13 @@ def render_tokens_page(user=None) -> str:
       </div>
     </div>
     <div class="card public-only">
-      <h3 class="font-bold mb-3">💡 如何使用</h3>
+      <h3 class="font-bold mb-3">💡 How to use</h3>
       <ol class="list-decimal list-inside space-y-2" style="color: var(--text-muted);">
-        <li>通过 LinuxDo 或 GitHub 登录本站</li>
-        <li>在用户中心添加你的 Refresh Token</li>
-        <li>选择"公开"以加入公共池</li>
-        <li>生成 API Key (sk-xxx 格式)</li>
-        <li>使用 API Key 调用本站接口</li>
+        <li>Log in to this site via LinuxDo or GitHub.</li>
+        <li>Add your refresh token in the user center.</li>
+        <li>Select "Public" to join the public pool.</li>
+        <li>Generate an API key (sk-xxx format).</li>
+        <li>Use the API key to call this site&apos;s APIs.</li>
       </ol>
     </div>
   </main>
@@ -5762,7 +5759,7 @@ def render_tokens_page(user=None) -> str:
         if (!r.ok) {{
           const tb = document.getElementById('poolTable');
           if (tb) {{
-            tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center" style="color: var(--text-muted);">自用模式下不开放公开 Token 池</td></tr>';
+            tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center" style="color: var(--text-muted);">The public token pool is not available in self-use mode.</td></tr>';
           }}
           return;
         }}
@@ -5775,11 +5772,11 @@ def render_tokens_page(user=None) -> str:
         }} else {{ document.getElementById('avgRate').textContent = '-'; }}
         const tb = document.getElementById('poolTable');
         if (!tokens.length) {{
-          tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center" style="color: var(--text-muted);">暂无公开 Token</td></tr>';
+          tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center" style="color: var(--text-muted);">No public tokens yet.</td></tr>';
           return;
         }}
         tb.innerHTML = tokens.map((t, i) => {{
-          const username = escapeHtml(t.username || '匿名');
+          const username = escapeHtml(t.username || 'Anonymous');
           const rate = normalizeSuccessRate(t.success_rate) ?? 0;
           const rateClass = rate >= 80 ? 'text-green-400' : rate >= 50 ? 'text-yellow-400' : 'text-red-400';
           return `
@@ -5808,17 +5805,17 @@ def render_login_page() -> str:
     self_use_enabled = metrics.is_self_use_enabled()
     body_self_use_attr = "true" if self_use_enabled else "false"
 
-    # 检查哪些登录方式已配置
+    # Check which login methods are configured
     linuxdo_enabled = bool(OAUTH_CLIENT_ID)
     github_enabled = bool(GITHUB_CLIENT_ID)
 
-    # 生成登录按钮 HTML
+    # Generate login buttons HTML
     login_buttons = ""
     if linuxdo_enabled:
         login_buttons += '''
           <a href="/oauth2/login" class="btn-login btn-linuxdo">
             <img src="https://linux.do/uploads/default/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png" width="24" height="24" alt="LinuxDo" style="border-radius: 6px; background: white; padding: 2px;">
-            <span>LinuxDo 登录</span>
+            <span>Sign in with LinuxDo</span>
           </a>
         '''
 
@@ -5826,26 +5823,26 @@ def render_login_page() -> str:
         login_buttons += '''
           <a href="/oauth2/github/login" class="btn-login btn-github">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span>GitHub 登录</span>
+            <span>Sign in with GitHub</span>
           </a>
         '''
 
-    # 如果没有配置任何登录方式，显示提示
+    # If no login methods are configured, show a notice
     if not login_buttons:
         login_buttons = '''
           <div class="p-6 rounded-lg text-center" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);">
             <div class="text-3xl mb-3">⚠️</div>
-            <p class="font-medium mb-2" style="color: #d97706;">OAuth2 登录未配置</p>
-            <p class="text-sm" style="color: var(--text-muted);">请在 .env 文件中配置 LinuxDo 或 GitHub OAuth2 凭证</p>
+            <p class="font-medium mb-2" style="color: #d97706;">OAuth2 login is not configured.</p>
+            <p class="text-sm" style="color: var(--text-muted);">Please configure LinuxDo or GitHub OAuth2 credentials in the .env file.</p>
             <div class="mt-4 text-xs" style="color: var(--text-muted);">
-              参考文档：<a href="/docs" class="text-indigo-400 hover:underline">配置指南</a>
+              See the docs: <a href="/docs" class="text-indigo-400 hover:underline">Configuration guide</a>
             </div>
           </div>
         '''
 
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}
   <style>
     .login-card {{
@@ -5887,11 +5884,11 @@ def render_login_page() -> str:
       <div class="login-card p-8">
         <div class="text-center mb-8">
           <div class="logo-bounce inline-block text-6xl mb-4">⚡</div>
-          <h1 class="text-2xl font-bold mb-2">欢迎使用 KiroGate</h1>
-          <p style="color: var(--text-muted);">选择登录方式开始使用</p>
+          <h1 class="text-2xl font-bold mb-2">Welcome to KiroGate</h1>
+          <p style="color: var(--text-muted);">Choose a sign-in method to get started.</p>
         </div>
         <div class="self-use-only mb-6 px-4 py-3 rounded-lg text-sm" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #d97706;">
-          自用模式已开启：仅限已注册用户登录。
+          Self-use mode is enabled: only already registered users can sign in.
         </div>
 
         <div class="space-y-4">
@@ -5900,18 +5897,18 @@ def render_login_page() -> str:
 
         <div class="my-8 flex items-center">
           <div class="flex-1 h-px" style="background: var(--border);"></div>
-          <span class="px-4 text-sm" style="color: var(--text-muted);">登录后可以</span>
+          <span class="px-4 text-sm" style="color: var(--text-muted);">After signing in, you can</span>
           <div class="flex-1 h-px" style="background: var(--border);"></div>
         </div>
 
         <div class="grid grid-cols-2 gap-4 text-center text-sm">
           <div class="p-3 rounded-xl" style="background: var(--bg-main);">
             <div class="text-2xl mb-1">🎁</div>
-            <div style="color: var(--text-muted);">添加 Token</div>
+            <div style="color: var(--text-muted);">Add tokens</div>
           </div>
           <div class="p-3 rounded-xl" style="background: var(--bg-main);">
             <div class="text-2xl mb-1">🔑</div>
-            <div style="color: var(--text-muted);">生成 API Key</div>
+            <div style="color: var(--text-muted);">Generate API keys</div>
           </div>
         </div>
       </div>
@@ -5927,7 +5924,7 @@ def render_404_page() -> str:
     """Render the 404 Not Found page."""
     common_head = _render_common_head()
     return f'''<!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>{common_head}</head>
 <body>
   {COMMON_NAV}
@@ -5935,31 +5932,31 @@ def render_404_page() -> str:
     <div class="mb-8">
       <div class="text-9xl font-bold" style="background: linear-gradient(135deg, var(--primary) 0%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">404</div>
     </div>
-    <h1 class="text-3xl font-bold mb-4">页面未找到</h1>
+    <h1 class="text-3xl font-bold mb-4">Page not found</h1>
     <p class="text-lg mb-8" style="color: var(--text-muted);">
-      抱歉，您访问的页面不存在或已被移动。
+      Sorry, the page you are looking for does not exist or has been moved.
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="/" class="btn-primary inline-flex items-center gap-2">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
         </svg>
-        返回首页
+        Back to home
       </a>
       <a href="/docs" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all" style="background: var(--bg-card); border: 1px solid var(--border);">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
-        查看文档
+        View docs
       </a>
     </div>
     <div class="mt-12 p-6 rounded-lg" style="background: var(--bg-card); border: 1px solid var(--border);">
-      <h3 class="font-bold mb-3">💡 可能有帮助的链接</h3>
+      <h3 class="font-bold mb-3">💡 Helpful links</h3>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
         <a href="/playground" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">🎮 Playground</a>
-        <a href="/status" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">📊 系统状态</a>
-        <a href="/swagger" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">📚 API 文档</a>
-        <a href="/tokens" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">🌐 Token 池</a>
+        <a href="/status" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">📊 System status</a>
+        <a href="/swagger" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">📚 API docs</a>
+        <a href="/tokens" class="p-3 rounded-lg hover:bg-opacity-80 transition-all" style="background: var(--bg);">🌐 Token pool</a>
       </div>
     </div>
   </main>

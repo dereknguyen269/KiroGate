@@ -52,35 +52,28 @@ class GlobalHTTPClientManager:
     async def get_client(self) -> httpx.AsyncClient:
         """
         Get or create HTTP client.
-
+        
         Note: Timeout should be set per-request, not here, since the client is reused.
-
+        
         Returns:
             HTTP client instance
         """
         async with self._lock:
-            if self._client is None or self._client.is_closed:
-                limits = httpx.Limits(
-                    max_connections=100,
-                    max_keepalive_connections=20,
-                    keepalive_expiry=60.0  # Increased from 30.0 for long-running connections
-                )
-
+            if self._client is None:
                 self._client = httpx.AsyncClient(
-                    timeout=None,  # Timeout set per-request
-                    follow_redirects=True,
-                    limits=limits,
+                    timeout=None,
                     http2=False
                 )
                 logger.debug("Created new global HTTP client with connection pool")
-
+        
             return self._client
-
+    
     async def close(self) -> None:
         """Close global HTTP client."""
         async with self._lock:
-            if self._client and not self._client.is_closed:
+            if self._client is not None:
                 await self._client.aclose()
+                self._client = None
                 logger.debug("Closed global HTTP client")
 
 
@@ -209,10 +202,15 @@ class KiroHttpClient:
                     req = client.build_request(
                         method, url, json=json_data, headers=headers, timeout=request_timeout
                     )
-                    response = await client.send(req, stream=True)
+                    response = await client.send(req, stream=True, follow_redirects=True)
                 else:
                     response = await client.request(
-                        method, url, json=json_data, headers=headers, timeout=request_timeout
+                        method,
+                        url,
+                        json=json_data,
+                        headers=headers,
+                        timeout=request_timeout,
+                        follow_redirects=True,
                     )
 
                 if response.status_code == 200:
@@ -244,20 +242,20 @@ class KiroHttpClient:
                 # Other errors, return directly
                 return response
 
-            except httpx.TimeoutException as e:
+            except Exception as e:
                 last_error = e
                 if stream:
-                    logger.warning(f"First token timeout after {timeout}s for model {model} (attempt {attempt + 1}/{max_retries})")
+                    logger.warning(
+                        f"First token timeout or request error after {timeout}s for model {model} "
+                        f"(attempt {attempt + 1}/{max_retries}): {e}"
+                    )
                 else:
                     delay = settings.base_retry_delay * (2 ** attempt)
-                    logger.warning(f"Timeout after {timeout}s for model {model}, waiting {delay}s (attempt {attempt + 1}/{max_retries})")
+                    logger.warning(
+                        f"Request error for model {model}: {e}, waiting {delay}s "
+                        f"(attempt {attempt + 1}/{max_retries})"
+                    )
                     await asyncio.sleep(delay)
-
-            except httpx.RequestError as e:
-                last_error = e
-                delay = settings.base_retry_delay * (2 ** attempt)
-                logger.warning(f"Request error: {e}, waiting {delay}s (attempt {attempt + 1}/{max_retries})")
-                await asyncio.sleep(delay)
 
         # All retries failed
         if stream:

@@ -167,12 +167,8 @@ class KiroAuthManager:
                 except Exception as e:
                     logger.warning(f"Failed to parse expiresAt: {e}")
 
-        except httpx.HTTPStatusError as e:
-            logger.error(f"HTTP error loading credentials from URL: {e}")
-        except httpx.RequestError as e:
-            logger.error(f"Request error loading credentials from URL: {e}")
         except Exception as e:
-            logger.error(f"Error loading credentials: {e}")
+            logger.error(f"Error loading credentials from URL: {e}")
 
     def _save_credentials_to_file(
         self,
@@ -271,20 +267,7 @@ class KiroAuthManager:
                     response.raise_for_status()
                     data = response.json()
                 break  # 成功，退出重试循环
-            except httpx.HTTPStatusError as e:
-                last_error = e
-                if e.response.status_code in (429, 500, 502, 503, 504):
-                    # 可重试的错误
-                    delay = base_delay * (2 ** attempt)
-                    logger.warning(
-                        f"Token refresh failed (attempt {attempt + 1}/{max_retries}): "
-                        f"HTTP {e.response.status_code}, retrying in {delay}s"
-                    )
-                    await asyncio.sleep(delay)
-                else:
-                    # 不可重试的客户端错误 (4xx except 429)
-                    raise
-            except (httpx.ConnectError, httpx.TimeoutException) as e:
+            except Exception as e:
                 last_error = e
                 delay = base_delay * (2 ** attempt)
                 logger.warning(
